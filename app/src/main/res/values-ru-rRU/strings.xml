@@ -104,7 +104,11 @@
     <!-- Toast Long Texts -->
     <string name="provision_finished">Рабочий профиль готов. Если Shelter Plus не откроется сам, откройте его с главного экрана.</string>
     <string name="msg_device_unsupported">Доступ запрещён или устройство не поддерживается</string>
-    <string name="work_profile_not_found">Рабочий профиль не найден. Перезапустите приложение, чтобы пересоздать профиль.</string>
+    <string name="work_profile_not_found">Рабочего профиля больше нет. Откройте Shelter Plus, чтобы настроить его заново.</string>
+    <string name="work_locked_title">Рабочий профиль заблокирован</string>
+    <string name="work_locked_text">После перезагрузки телефона рабочий профиль ждёт ваш рабочий PIN-код, и до этого Shelter Plus не может с ним связаться. Нажмите «Разблокировать»: Android попросит рабочий PIN-код и откроет рабочее приложение. Затем снова откройте Shelter Plus.</string>
+    <string name="work_locked_unlock">Разблокировать</string>
+    <string name="work_locked_toast">Рабочий профиль заблокирован. Откройте рабочее приложение, введите рабочий PIN-код и попробуйте снова.</string>
     <string name="work_profile_provision_failed">Невозможно создать рабочий профиль. Вы можете попробовать снова, перезапустив Shelter.</string>
     <string name="work_mode_disabled">Похоже, что вы отключили рабочий режим, пока Shelter запускался. Если вы включили его сейчас, то перезапустите Shelter.</string>
     <string name="clone_success">Приложение «%s» скопировано</string>

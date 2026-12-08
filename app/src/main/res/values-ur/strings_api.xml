@@ -3,7 +3,7 @@
     <string name="api_receivers">جوابات اور ایونٹس کون وصول کر سکتا ہے</string>
     <string name="api_receivers_everyone">سب: اس فون کی کوئی بھی ایپ</string>
     <string name="api_receivers_only">صرف وہ ایپس جو میں چنوں</string>
-    <string name="api_receivers_sum_everyone">سب: اس فون کی کوئی بھی ایپ انہیں پڑھ سکتی ہے۔ جو کمانڈز ڈیٹا حذف یا ظاہر کر سکتی ہیں، ان کے جوابات صرف اسی ایپ کو جاتے ہیں جس نے کمانڈ بھیجی۔</string>
+    <string name="api_receivers_sum_everyone">سب: اس فون کی کوئی بھی ایپ انہیں پڑھ سکتی ہے۔ جو کمانڈز ڈیٹا حذف یا ظاہر کر سکتی ہیں، ان کے جوابات صرف اسی ایپ کو جاتے ہیں جس نے کمانڈ بھیجی، اور ہنگامی ایونٹس صرف ان ایپس کو جاتے ہیں جو آپ چنیں۔</string>
     <string name="api_receivers_sum_only">صرف یہ ایپس: %1$s</string>
     <string name="api_receivers_sum_none">صرف وہ ایپس جو آپ چنیں، مگر کوئی نہیں چنی گئی: کسی ایپ کو جوابات یا ایونٹس نہیں ملتے۔</string>
     <string name="api_receivers_pick">وہ ایپس جو جوابات اور ایونٹس وصول کر سکتی ہیں</string>

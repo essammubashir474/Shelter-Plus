@@ -96,7 +96,11 @@
     <!-- Toast Long Texts -->
     <string name="provision_finished">آپ کی دفتری پروفائل تیار ہے۔ اگر Shelter Plus خود نہ کھلے تو اسے ہوم اسکرین سے کھولیں۔</string>
     <string name="msg_device_unsupported">اجازت نہیں ملی یا یہ فون سپورٹ نہیں ہوتا</string>
-    <string name="work_profile_not_found">دفتری پروفائل نہیں ملی۔ پروفائل دوبارہ بنانے کے لیے ایپ دوبارہ شروع کریں۔</string>
+    <string name="work_profile_not_found">دفتری پروفائل اب موجود نہیں۔ اسے دوبارہ سیٹ اپ کرنے کے لیے Shelter Plus کھولیں۔</string>
+    <string name="work_locked_title">دفتری پروفائل لاک ہے</string>
+    <string name="work_locked_text">فون ری اسٹارٹ ہونے کے بعد سے دفتری پروفائل آپ کے دفتری PIN کا انتظار کر رہی ہے، اور تب تک Shelter Plus اس تک نہیں پہنچ سکتا۔ “ان لاک کریں” پر ٹیپ کریں: Android دفتری PIN مانگے گا اور ایک دفتری ایپ کھولے گا۔ پھر Shelter Plus دوبارہ کھولیں۔</string>
+    <string name="work_locked_unlock">ان لاک کریں</string>
+    <string name="work_locked_toast">دفتری پروفائل لاک ہے۔ کوئی دفتری ایپ کھولیں اور اپنا دفتری PIN ڈالیں، پھر دوبارہ کوشش کریں۔</string>
     <string name="work_profile_provision_failed">دفتری پروفائل نہیں بن سکی۔ Shelter دوبارہ شروع کر کے پھر کوشش کر سکتے ہیں۔</string>
     <string name="work_mode_disabled">لگتا ہے Shelter شروع کرتے وقت آپ نے ورک موڈ بند کیا ہوا تھا۔ اگر اب آن کر دیا ہے تو Shelter دوبارہ شروع کریں۔</string>
     <string name="clone_success">ایپ “%s” کامیابی سے کاپی ہو گئی</string>

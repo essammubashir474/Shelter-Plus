@@ -56,7 +56,11 @@
     <string name="settings_source_code">Código-fonte</string>
     <string name="provision_finished">Seu perfil de trabalho está pronto. Se o Shelter Plus não abrir sozinho, abra-o pela tela inicial.</string>
     <string name="msg_device_unsupported">Ou a permissão foi negada ou dispositivo não é suportado</string>
-    <string name="work_profile_not_found">O perfil de trabalho não foi encontrado. Reinicie o app para configurar o perfil de novo.</string>
+    <string name="work_profile_not_found">O perfil de trabalho não existe mais. Abra o Shelter Plus para configurá-lo de novo.</string>
+    <string name="work_locked_title">O perfil de trabalho está bloqueado</string>
+    <string name="work_locked_text">Desde que o celular reiniciou, o perfil de trabalho espera seu PIN de trabalho, e o Shelter Plus não consegue acessá-lo até lá. Toque em Desbloquear: o Android pede o PIN de trabalho e abre um app de trabalho. Depois abra o Shelter Plus de novo.</string>
+    <string name="work_locked_unlock">Desbloquear</string>
+    <string name="work_locked_toast">O perfil de trabalho está bloqueado. Abra um app de trabalho, digite seu PIN de trabalho e tente de novo.</string>
     <string name="work_profile_provision_failed">Não foi possível criar o perfil de trabalho. Você pode tentar novamente reiniciando o Shelter.</string>
     <string name="work_mode_disabled">Parece que o perfil de trabalho estava desativado ao iniciar o Shelter. Se você já o ativou, abra o Shelter de novo.</string>
     <string name="uninstall_success">O app \"%s\" foi desinstalado com sucesso</string>

@@ -4,7 +4,7 @@
     <string name="api_receivers">谁可以接收回复和事件</string>
     <string name="api_receivers_everyone">所有人：这台手机上的任何应用</string>
     <string name="api_receivers_only">仅限我选择的应用</string>
-    <string name="api_receivers_sum_everyone">所有人：这台手机上的任何应用都能读取。对于可能删除或泄露数据的命令，回复只会发给发出命令的应用。</string>
+    <string name="api_receivers_sum_everyone">所有人：这台手机上的任何应用都能读取。对于可能删除或泄露数据的命令，回复只会发给发出命令的应用，紧急事件只会发给你选择的应用。</string>
     <string name="api_receivers_sum_everyone_short">这台手机上的任何应用</string>
     <string name="api_receivers_sum_only">仅限这些应用：%1$s</string>
     <string name="api_receivers_sum_none">仅限你选择的应用，但还没有选择任何应用：没有应用会收到回复或事件。</string>

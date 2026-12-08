@@ -3196,15 +3196,35 @@
    "kind": "string",
    "text": "Shelter work apps"
   },
+  "work_locked_text": {
+   "hash": "1b66a0ec57e2186e",
+   "kind": "string",
+   "text": "Since the phone restarted, the work profile waits for your work PIN, and Shelter Plus cannot reach it until then. Tap Unlock: Android asks for the work PIN and opens a work app. Then open Shelter Plus again."
+  },
+  "work_locked_title": {
+   "hash": "3bab6853545d3c04",
+   "kind": "string",
+   "text": "The work profile is locked"
+  },
+  "work_locked_toast": {
+   "hash": "9b21ed790194fe60",
+   "kind": "string",
+   "text": "The work profile is locked. Open a work app and enter your work PIN, then try again."
+  },
+  "work_locked_unlock": {
+   "hash": "e3c83fa8e6a575d0",
+   "kind": "string",
+   "text": "Unlock"
+  },
   "work_mode_disabled": {
    "hash": "67ff49c92db7b32a",
    "kind": "string",
    "text": "It looks like you have disabled Work Mode while starting Shelter. If you have enabled it now, please start Shelter again."
   },
   "work_profile_not_found": {
-   "hash": "1d2b035db7bf5459",
+   "hash": "3f40f7319c1d9916",
    "kind": "string",
-   "text": "Work profile not found. Please restart the app to re-provision the profile."
+   "text": "The work profile is gone. Open Shelter Plus to set it up again."
   },
   "work_profile_provision_failed": {
    "hash": "7b16622caa7fea8e",
@@ -3269,9 +3289,9 @@
    "text": "%1$s (automation app)"
   },
   "api_receivers_sum_everyone": {
-   "hash": "116cc8e3bf26fc3e",
+   "hash": "fdfebd58f9d2c9a8",
    "kind": "string",
-   "text": "Everyone: any app on this phone can read them. Answers to commands that can delete or expose data go only to the app that sent the command."
+   "text": "Everyone: any app on this phone can read them. Answers to commands that can delete or expose data go only to the app that sent the command, and emergency events go only to apps you choose."
   },
   "api_receivers_sum_everyone_short": {
    "hash": "0d120f95f338797a",

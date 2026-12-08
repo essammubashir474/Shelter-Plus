@@ -3,7 +3,7 @@
     <string name="api_receivers">Quién puede recibir respuestas y eventos</string>
     <string name="api_receivers_everyone">Todos: cualquier app de este teléfono</string>
     <string name="api_receivers_only">Solo las apps que yo elija</string>
-    <string name="api_receivers_sum_everyone">Todos: cualquier app de este teléfono puede leerlos. Las respuestas a comandos que pueden borrar o exponer datos solo van a la app que envió el comando.</string>
+    <string name="api_receivers_sum_everyone">Todos: cualquier app de este teléfono puede leerlos. Las respuestas a comandos que pueden borrar o exponer datos solo van a la app que envió el comando, y los eventos de emergencia solo van a las apps que elijas.</string>
     <string name="api_receivers_sum_everyone_short">Cualquier app de este teléfono</string>
     <string name="api_receivers_sum_only">Solo estas apps: %1$s</string>
     <string name="api_receivers_sum_none">Solo las apps que elijas, pero no has elegido ninguna: ninguna app recibe respuestas ni eventos.</string>

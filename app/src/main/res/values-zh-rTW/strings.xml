@@ -101,7 +101,11 @@
     <!-- Toast Long Texts -->
     <string name="provision_finished">你的工作資料夾已準備就緒。如果 Shelter Plus 沒有自動開啟，請從主畫面開啟它。</string>
     <string name="msg_device_unsupported">權限遭拒或裝置不支援</string>
-    <string name="work_profile_not_found">找不到工作資料夾。請重新啟動應用程式，以重新建立工作資料夾。</string>
+    <string name="work_profile_not_found">工作資料夾已不存在。開啟 Shelter Plus 即可重新設定。</string>
+    <string name="work_locked_title">工作資料夾已鎖定</string>
+    <string name="work_locked_text">手機重新啟動後，工作資料夾正在等你輸入工作 PIN，在那之前 Shelter Plus 無法存取它。輕觸「解鎖」：Android 會要求輸入工作 PIN，並開啟一個工作應用程式。接著再次開啟 Shelter Plus。</string>
+    <string name="work_locked_unlock">解鎖</string>
+    <string name="work_locked_toast">工作資料夾已鎖定。請開啟任一工作應用程式並輸入工作 PIN，然後再試一次。</string>
     <string name="work_profile_provision_failed">無法建立工作資料夾。你可以重新啟動 Shelter 再試一次。</string>
     <string name="work_mode_disabled">你似乎在啟動 Shelter 時關閉了工作模式。如果現在已經開啟，請再次啟動 Shelter。</string>
     <string name="clone_success">已成功複製應用程式「%s」</string>

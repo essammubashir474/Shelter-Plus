@@ -100,7 +100,11 @@
     <!-- Toast Long Texts -->
     <string name="provision_finished">ملفك الشخصي للعمل جاهز. إذا لم يُفتح Shelter Plus وحده، فافتحه من الشاشة الرئيسية.</string>
     <string name="msg_device_unsupported">تم رفض الإذن أو جهاز غير مدعوم</string>
-    <string name="work_profile_not_found">لم يتم العثور على ملف العمل. يرجى إعادة تشغيل التطبيق لإعادة توفير الملف الشخصي.</string>
+    <string name="work_profile_not_found">لم يعد الملف الشخصي للعمل موجودًا. افتح Shelter Plus لإعداده مجددًا.</string>
+    <string name="work_locked_title">الملف الشخصي للعمل مقفل</string>
+    <string name="work_locked_text">منذ إعادة تشغيل الهاتف، ينتظر الملف الشخصي للعمل رمز PIN للعمل، ولا يستطيع Shelter Plus الوصول إليه حتى ذلك الحين. انقر «فتح القفل»: يطلب Android رمز PIN للعمل ويفتح تطبيق عمل. ثم افتح Shelter Plus مجددًا.</string>
+    <string name="work_locked_unlock">فتح القفل</string>
+    <string name="work_locked_toast">الملف الشخصي للعمل مقفل. افتح تطبيق عمل واكتب رمز PIN للعمل، ثم حاول مجددًا.</string>
     <string name="work_profile_provision_failed">لا يمكن توفير ملف العمل. يمكنك المحاولة مرة أخرى عن طريق إعادة تشغيل Shelter.</string>
     <string name="work_mode_disabled">يبدو أنك قمت بتعطيل وضع العمل أثناء تشغيل Shelter. إذا قمت بتفعيله الآن، يرجى بدء Shelter مرة أخرى.</string>
     <string name="clone_success">تم نسخ التطبيق \"%s\" بنجاح</string>

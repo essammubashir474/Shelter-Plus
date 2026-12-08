@@ -96,7 +96,11 @@
     <!-- Toast Long Texts -->
     <string name="provision_finished">आपकी वर्क प्रोफ़ाइल तैयार है। अगर Shelter Plus अपने-आप नहीं खुलता, तो इसे होम स्क्रीन से खोलें।</string>
     <string name="msg_device_unsupported">अनुमति नहीं मिली या यह डिवाइस सपोर्ट नहीं करता</string>
-    <string name="work_profile_not_found">वर्क प्रोफ़ाइल नहीं मिली। प्रोफ़ाइल फिर से बनाने के लिए कृपया ऐप रीस्टार्ट करें।</string>
+    <string name="work_profile_not_found">वर्क प्रोफ़ाइल अब नहीं है। इसे फिर से सेट करने के लिए Shelter Plus खोलें।</string>
+    <string name="work_locked_title">वर्क प्रोफ़ाइल लॉक है</string>
+    <string name="work_locked_text">फ़ोन रीस्टार्ट होने के बाद से वर्क प्रोफ़ाइल आपके वर्क PIN का इंतज़ार कर रही है, और तब तक Shelter Plus उस तक नहीं पहुंच सकता। “अनलॉक करें” पर टैप करें: Android वर्क PIN मांगेगा और एक वर्क ऐप खोलेगा। फिर Shelter Plus दोबारा खोलें।</string>
+    <string name="work_locked_unlock">अनलॉक करें</string>
+    <string name="work_locked_toast">वर्क प्रोफ़ाइल लॉक है। कोई वर्क ऐप खोलें और अपना वर्क PIN टाइप करें, फिर दोबारा कोशिश करें।</string>
     <string name="work_profile_provision_failed">वर्क प्रोफ़ाइल नहीं बन पाई। आप Shelter रीस्टार्ट करके फिर से कोशिश कर सकते हैं।</string>
     <string name="work_mode_disabled">लगता है Shelter शुरू करते समय आपने वर्क मोड बंद कर रखा था। अगर आपने अब इसे चालू कर दिया है, तो कृपया Shelter फिर से खोलें।</string>
     <string name="clone_success">ऐप \"%s\" कॉपी हो गया</string>

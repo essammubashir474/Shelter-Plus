@@ -4,7 +4,7 @@
     <string name="api_receivers">من يمكنه تلقي الردود والأحداث</string>
     <string name="api_receivers_everyone">الجميع: أي تطبيق على هذا الهاتف</string>
     <string name="api_receivers_only">التطبيقات التي أختارها فقط</string>
-    <string name="api_receivers_sum_everyone">الجميع: يستطيع أي تطبيق على هذا الهاتف قراءتها. ردود الأوامر التي يمكنها حذف البيانات أو كشفها تذهب فقط إلى التطبيق الذي أرسل الأمر.</string>
+    <string name="api_receivers_sum_everyone">الجميع: يستطيع أي تطبيق على هذا الهاتف قراءتها. ردود الأوامر التي يمكنها حذف البيانات أو كشفها تذهب فقط إلى التطبيق الذي أرسل الأمر، وأحداث الطوارئ تذهب فقط إلى التطبيقات التي تختارها.</string>
     <string name="api_receivers_sum_only">هذه التطبيقات فقط: %1$s</string>
     <string name="api_receivers_sum_none">التطبيقات التي تختارها فقط، لكنك لم تختر أي تطبيق: لن يتلقى أي تطبيق ردودًا أو أحداثًا.</string>
     <string name="api_receivers_pick">التطبيقات التي يمكنها تلقي الردود والأحداث</string>

@@ -3,7 +3,7 @@
     <string name="api_receivers">जवाब और इवेंट कौन पा सकता है</string>
     <string name="api_receivers_everyone">सब: इस फ़ोन का कोई भी ऐप</string>
     <string name="api_receivers_only">सिर्फ़ मेरे चुने ऐप</string>
-    <string name="api_receivers_sum_everyone">सब: इस फ़ोन का कोई भी ऐप इन्हें पढ़ सकता है। डेटा मिटा या उजागर कर सकने वाले कमांड के जवाब सिर्फ़ उसी ऐप को जाते हैं, जिसने कमांड भेजा।</string>
+    <string name="api_receivers_sum_everyone">सब: इस फ़ोन का कोई भी ऐप इन्हें पढ़ सकता है। डेटा मिटा या उजागर कर सकने वाले कमांड के जवाब सिर्फ़ उसी ऐप को जाते हैं, जिसने कमांड भेजा, और आपात इवेंट सिर्फ़ आपके चुने ऐप को जाते हैं।</string>
     <string name="api_receivers_sum_only">सिर्फ़ ये ऐप: %1$s</string>
     <string name="api_receivers_sum_none">सिर्फ़ आपके चुने ऐप, पर कोई चुना नहीं गया: किसी ऐप को जवाब या इवेंट नहीं मिलते।</string>
     <string name="api_receivers_pick">वे ऐप जो जवाब और इवेंट पा सकते हैं</string>

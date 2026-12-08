@@ -84,7 +84,11 @@
     <string name="miui_cannot_clone">MIUI yüklü cihazlarda sistem dışı uygulamaların başka bir profile kopyalanması henüz mümkün değildir. Lütfen sisteminizde yüklü olan uygulama mağazasını (örn. <b>Google Play Store</b>) diğer profile kopyalayın ve uygulamaları oradan yükleyin.</string>
     <string name="clone_fail_system_app">Shelter, yetkisi dışında kalan bir profile sistem uygulamalarını kopyalayamaz.</string>
     <string name="uninstall_fail_system_app">Shelter, yetkisi dışında kalan bir profilden sistem uygulamalarını kaldıramaz.</string>
-    <string name="work_profile_not_found">İş profili bulunamadı. İş profilini tekrar atamak için lütfen Shelter\'ı yeniden başlatın.</string>
+    <string name="work_profile_not_found">İş profili artık yok. Yeniden kurmak için Shelter Plus\'ı açın.</string>
+    <string name="work_locked_title">İş profili kilitli</string>
+    <string name="work_locked_text">Telefon yeniden başladığından beri iş profili iş PIN\'inizi bekliyor ve Shelter Plus o zamana kadar ona ulaşamaz. \"Kilidi aç\" düğmesine dokunun: Android iş PIN\'ini ister ve bir iş uygulaması açar. Ardından Shelter Plus\'ı yeniden açın.</string>
+    <string name="work_locked_unlock">Kilidi aç</string>
+    <string name="work_locked_toast">İş profili kilitli. Bir iş uygulaması açıp iş PIN\'inizi yazın, ardından yeniden deneyin.</string>
     <string name="setup_wizard_welcome_text">Shelter Plus telefonunuza ayrı bir iş profili ekler. Oraya kopyaladığınız uygulamalar kendi uygulamalarınızdan ayrı çalışır. Onları istediğiniz zaman kapatabilirsiniz.\n\nSonraki sayfalar neler olacağını anlatır. Ardından Shelter Plus iş profilini sizin için kurar.</string>
     <string name="setup_wizard_failed_text">Shelter Plus iş profilini oluşturamadı.\n\nTelefonunuzda başka bir uygulamadan veya önceki bir kurulumdan kalma bir iş profili var mı? Önce onu kaldırın: telefonun Ayarlar\'ında, Hesaplar bölümünde.\n\nAksi halde telefonun kendisi iş profillerini engelliyor olabilir ya da iş profillerini yöneten başka bir uygulama engel oluyor olabilir.\n\nKapatmak için \"İleri\" düğmesine dokunun.</string>
     <string name="setup_wizard_permissions_text">Shelter Plus iş profilinin yöneticisi olur. İş profilinin içinde uygulamaları yükleyebilir, dondurabilir ve ayarlayabilir.\n\nKendi uygulamalarınız üzerinde ek bir yetkisi olmaz. Birkaç ek özellik için daha fazla izin gerekir. Shelter Plus her birini, o özelliği açtığınızda ister.</string>

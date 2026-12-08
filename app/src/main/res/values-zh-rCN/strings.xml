@@ -101,7 +101,11 @@
     <!-- Toast Long Texts -->
     <string name="provision_finished">你的工作资料已准备好。如果 Shelter Plus 没有自动打开，请从主屏幕打开它。</string>
     <string name="msg_device_unsupported">权限不足 / 设备不兼容</string>
-    <string name="work_profile_not_found">工作资料不可用，请重新启动 Shelter 以重新初始化。</string>
+    <string name="work_profile_not_found">工作资料已不存在。打开 Shelter Plus 即可重新设置。</string>
+    <string name="work_locked_title">工作资料已锁定</string>
+    <string name="work_locked_text">手机重启后，工作资料在等你输入工作 PIN 码，在此之前 Shelter Plus 无法连接它。点按「解锁」：Android 会要求输入工作 PIN 码，并打开一个工作应用。然后再次打开 Shelter Plus。</string>
+    <string name="work_locked_unlock">解锁</string>
+    <string name="work_locked_toast">工作资料已锁定。请打开一个工作应用并输入工作 PIN 码，然后重试。</string>
     <string name="work_profile_provision_failed">无法创建工作资料，您可以重启 Shelter 并再试一次。</string>
     <string name="work_mode_disabled">工作模式 (Work Mode) 已被您关闭，请开启后再启动 Shelter。</string>
     <string name="clone_success">应用 \"%s\" 复制成功</string>

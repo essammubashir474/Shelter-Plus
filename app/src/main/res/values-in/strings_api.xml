@@ -3,7 +3,7 @@
     <string name="api_receivers">Siapa yang boleh menerima jawaban dan peristiwa</string>
     <string name="api_receivers_everyone">Semua: aplikasi apa pun di ponsel ini</string>
     <string name="api_receivers_only">Hanya aplikasi yang saya pilih</string>
-    <string name="api_receivers_sum_everyone">Semua: aplikasi apa pun di ponsel ini bisa membacanya. Jawaban untuk perintah yang bisa menghapus atau membocorkan data hanya dikirim ke aplikasi yang mengirim perintah itu.</string>
+    <string name="api_receivers_sum_everyone">Semua: aplikasi apa pun di ponsel ini bisa membacanya. Jawaban untuk perintah yang bisa menghapus atau membocorkan data hanya dikirim ke aplikasi yang mengirim perintah itu, dan peristiwa darurat hanya dikirim ke aplikasi yang Anda pilih.</string>
     <string name="api_receivers_sum_everyone_short">Semua aplikasi di ponsel ini</string>
     <string name="api_receivers_sum_only">Hanya aplikasi ini: %1$s</string>
     <string name="api_receivers_sum_none">Hanya aplikasi yang Anda pilih, tetapi belum ada yang dipilih: tidak ada aplikasi yang menerima jawaban atau peristiwa.</string>
