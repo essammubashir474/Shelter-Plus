@@ -37,6 +37,8 @@ public class ShelterApplication extends Application {
         ScreenshotSyncService.startIfEnabled(this);
         net.typeblog.shelter.plus.Plus.init(this);
         net.typeblog.shelter.ui.LookPage.applyTheme();
+        // Shelter's lock asks again when Shelter comes back after a while (util/AppLock)
+        net.typeblog.shelter.util.AppLock.install(this);
         // Shelter Plus: the feature groups, once per process (FeatureGroup.onProcessStart)
         startFeatureGroups();
     }

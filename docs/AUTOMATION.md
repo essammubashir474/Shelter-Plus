@@ -64,7 +64,7 @@ All of these are in Shelter Plus, **Automation** (the Automation card on the Plu
 |---|---|---|
 | **Let other apps control Shelter** | off | The master switch. While it is off, every command is refused, no events are sent, and the older actions, links and plugin do nothing. |
 | **Tell automation apps what happens** | on | Sends the [events](#events). Only matters while the master switch is on. |
-| **Who may receive answers and events** | Everyone | **Everyone**: any app on the phone can read answers and events (as in earlier versions). **Only the apps I choose**: they go only to the apps you pick. Answers to *delete/expose* commands never go to everyone. See [Who receives answers and events](#who-receives-answers-and-events). |
+| **Who may receive answers and events** | Everyone | **Everyone**: any app on the phone can read answers and events (as in earlier versions). **Only the apps I choose**: they go only to the apps you pick. Answers to *delete/expose* commands never go to everyone, and neither do the [emergency events](#emergency-events-go-only-to-chosen-apps). See [Who receives answers and events](#who-receives-answers-and-events). |
 | **Allow commands that can delete or expose data** | off | Unlocks the commands marked *delete/expose* below. Turning it on asks for a confirmation. |
 
 Events from the work profile, and the mode/focus state that `main.status` reports, also need **Settings → Copy work screenshots** to be on. That setting keeps the direct connection between the two profiles open (Shelter calls it "the link"); without it, the work profile has no way to tell the personal side what happened.
@@ -109,6 +109,10 @@ Choose it under Plus tab → Auto Freeze and rules → Other apps → **Who may 
 - While "Let other apps control Shelter" is on, **any app on the phone** can send commands. Shelter does not check who is asking. Leave *delete/expose* off unless you trust every app on the phone.
 - With **Who may receive answers and events** set to **Everyone** (the default), results and events are **broadcasts any app can receive**. A result can contain your list of work apps, screen time per app, notification counts, the apps that can see into the work profile (`main.exposure`; it names the spy apps it found only while `main.exposureEvents` is on) and so on. Choose **Only the apps I choose** to keep them to your automation apps. If you do not use events, switch off "Tell automation apps what happens".
 - Some answers are private or secret: the recovery code from `plus.lockRecoverySetup`, Android's network log (`plus.netActivity`), your public address (`plus.netPublicIp`). Those commands need delete/expose, and their answers never go to everyone (see [above](#who-receives-answers-and-events)).
+
+#### Emergency events go only to chosen apps
+
+Since 2.1.1 the events of the Emergencies page and of the spyware alert are never sent to everyone: `duress_code`, `panic`, `intruder`, `safety_reaction`, `safety_wipe`, `deadman_warning`, `border_mode`, `repair_mode` and `exposure_alert`. A broadcast to everyone reaches any app on the phone, also the spyware or the person these events are about. They go only to the apps chosen under **Who may receive answers and events** (**Only the apps I choose**). With **Everyone** they are not sent at all, and no notification says so, because a notice could give the emergency away. To react to them in MacroDroid or Tasker, choose that app there.
 
 ---
 

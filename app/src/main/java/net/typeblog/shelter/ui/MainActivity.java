@@ -192,6 +192,12 @@ public class MainActivity extends AppCompatActivity {
     // Set once the user has passed the lock (if one is set) for this instance
     private boolean mUnlocked = false;
 
+    // A main screen that has not passed its own check yet asks by itself (init()); AppLock
+    // must not ask a second time over it
+    public static boolean asksItself(android.app.Activity activity) {
+        return activity instanceof MainActivity && !((MainActivity) activity).mUnlocked;
+    }
+
     private void init() {
         if (isFinishing() || isDestroyed()) return;
         if (!mUnlocked && net.typeblog.shelter.util.AppLock.isShelterLocked()
@@ -309,8 +315,21 @@ public class MainActivity extends AppCompatActivity {
             // which means that the work profile does not even exist
             // in the first place.
             mStorage.setBoolean(LocalStorageManager.PREF_HAS_SETUP, false);
-            Toast.makeText(this, getString(R.string.work_profile_not_found), Toast.LENGTH_LONG).show();
+            if (Utility.isWorkProfileAvailable(this)) {
+                // Not gone after all (this check marks it set up again): never restart in a loop
+                Toast.makeText(this, getString(R.string.work_profile_not_found), Toast.LENGTH_LONG).show();
+                finish();
+                return;
+            }
+            // The work profile was removed (in Android's settings, for example). Before, Shelter
+            // closed with a toast and the set-up wizard came only on the next opening; now a
+            // fresh main screen, with its task rebuilt as in onResume(), opens the wizard at once
+            DebugLog.d("MainActivity: the work profile is gone, opening the set-up wizard");
+            Intent restart = new Intent(this, MainScreenActivity.class);
+            restart.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK
+                    | Intent.FLAG_ACTIVITY_NO_ANIMATION);
             finish();
+            startActivity(restart);
             return;
         }
         mTryStartWorkService.launch(intent);
@@ -336,6 +355,11 @@ public class MainActivity extends AppCompatActivity {
             return false;
         }
 
+        if (Utility.lockedWorkProfile(this) != null) {
+            // Locked until the work PIN is entered: repeating cannot help (showWorkProfileLocked())
+            return false;
+        }
+
         if (mRequestRetries < MAX_REQUEST_RETRIES) {
             // The profile may still be starting up, or busy with an earlier request
             mRequestRetries++;
@@ -345,6 +369,26 @@ public class MainActivity extends AppCompatActivity {
         }
 
         return false;
+    }
+
+    // The work profile is on but locked (after a restart, with its own work PIN). Before, Shelter
+    // tried four times, said work mode was switched off, and closed. Now it says what is going
+    // on, and Unlock opens a work app the way the launcher does, so Android asks for the work PIN.
+    private void showWorkProfileLocked(UserHandle work) {
+        if (isFinishing() || isDestroyed()) return;
+        DebugLog.d("MainActivity: the work profile is locked");
+        new AlertDialog.Builder(this)
+                .setTitle(R.string.work_locked_title)
+                .setMessage(R.string.work_locked_text)
+                .setPositiveButton(R.string.work_locked_unlock, (d, w) -> {
+                    if (!Utility.openWorkAppToUnlock(this, work)) {
+                        Toast.makeText(this, R.string.work_locked_toast, Toast.LENGTH_LONG).show();
+                    }
+                    finish();
+                })
+                .setNegativeButton(android.R.string.cancel, (d, w) -> finish())
+                .setOnCancelListener(d -> finish())
+                .show();
     }
 
     private boolean isWorkModeDisabled() {
@@ -367,6 +411,11 @@ public class MainActivity extends AppCompatActivity {
             // RESULT_OK is from DummyActivity. The work profile is enabled!
             bindWorkService();
         } else if (!retryWorkProfileRequest(result.getResultCode(), this::tryStartWorkService)) {
+            UserHandle locked = Utility.lockedWorkProfile(this);
+            if (locked != null) {
+                showWorkProfileLocked(locked);
+                return;
+            }
             // In this case, the user has been presented with a prompt
             // to enable work mode, but we have no means to distinguish
             // "ok" and "cancel", so the only way is to tell the user

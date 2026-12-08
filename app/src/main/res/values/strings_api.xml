@@ -4,7 +4,7 @@
     <string name="api_receivers">Who may receive answers and events</string>
     <string name="api_receivers_everyone">Everyone: any app on this phone</string>
     <string name="api_receivers_only">Only the apps I choose</string>
-    <string name="api_receivers_sum_everyone">Everyone: any app on this phone can read them. Answers to commands that can delete or expose data go only to the app that sent the command.</string>
+    <string name="api_receivers_sum_everyone">Everyone: any app on this phone can read them. Answers to commands that can delete or expose data go only to the app that sent the command, and emergency events go only to apps you choose.</string>
     <!-- max 40: summary of "Who may get answers" set to everyone; the sentence above is its details -->
     <string name="api_receivers_sum_everyone_short">Any app on this phone</string>
     <string name="api_receivers_sum_only">Only these apps: %1$s</string>

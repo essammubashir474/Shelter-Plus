@@ -173,6 +173,15 @@ public class HubFragment extends Fragment {
             new Card(R.drawable.ic_p_settings, R.color.cat_settings, R.string.hub_settings, 0, R.string.hub_settings_desc, R.string.hub_settings_desc_short, P + "SettingsFragment", GROUP_HELP),
     };
 
+    // A card's title as the Plus tab shows it (the short one where there is one), for any
+    // place that names the page by the card's long title id, such as the search results
+    static CharSequence cardTitle(Context c, int title) {
+        for (Card card : CARDS) {
+            if (card.title == title) return ShortText.pick(c, card.titleShort, card.title);
+        }
+        return c.getText(title);
+    }
+
     private static Card card(String name) {
         for (Card c : CARDS) if (c.name().equals(name)) return c;
         throw new IllegalArgumentException(name);

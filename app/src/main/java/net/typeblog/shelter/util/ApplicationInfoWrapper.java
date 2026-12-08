@@ -30,6 +30,7 @@ public class ApplicationInfoWrapper implements Parcelable {
             info.mIsHidden = source.readByte() != 0;
             info.mVersionName = source.readString();
             info.mLastUpdateTime = source.readLong();
+            info.mCopiedBuiltIn = source.readByte() != 0;
             return info;
         }
     };
@@ -43,6 +44,7 @@ public class ApplicationInfoWrapper implements Parcelable {
     private boolean mIsHidden = false;
     private String mVersionName = null;
     private long mLastUpdateTime = 0;
+    private boolean mCopiedBuiltIn = false;
 
     private ApplicationInfoWrapper() {}
 
@@ -78,6 +80,17 @@ public class ApplicationInfoWrapper implements Parcelable {
         mVersionName = versionName;
         mLastUpdateTime = lastUpdateTime;
         return this;
+    }
+
+    // Only used from ShelterService: a built-in app the user copied into this profile
+    // (Plus.copiedBuiltIn())
+    public ApplicationInfoWrapper setCopiedBuiltIn(boolean copied) {
+        mCopiedBuiltIn = copied;
+        return this;
+    }
+
+    public boolean isCopiedBuiltIn() {
+        return mCopiedBuiltIn;
     }
 
     public String getVersionName() {
@@ -145,6 +158,7 @@ public class ApplicationInfoWrapper implements Parcelable {
         dest.writeByte((byte) (mIsHidden ? 1 : 0));
         dest.writeString(mVersionName);
         dest.writeLong(mLastUpdateTime);
+        dest.writeByte((byte) (mCopiedBuiltIn ? 1 : 0));
     }
 
     @Override

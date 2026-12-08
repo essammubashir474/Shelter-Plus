@@ -496,6 +496,8 @@ Sent as `net.typeblog.shelter.api.EVENT` broadcasts while "Let other apps contro
 
 With **Who may receive answers and events** set to **Everyone** (the default), these broadcasts reach every app on the phone that listens for them, not only your automation app. That is why the names of finds are only sent while [`main.exposureEvents`](#mainexposureevents) is on (it is off by default; Shelter's page has the same switch, "Tell automation apps what was found").
 
+Since 2.1.1 `exposure_alert` is **never sent to everyone**, whatever `main.exposureEvents` says: it goes only to the apps chosen under **Only the apps I choose**, and with **Everyone** it is not sent (the app it names could be listening). `exposure_checked` and `stalkerware_checked` answer a check an automation app asked for, and follow the usual rules.
+
 The work-profile parts of this page ([`plus.disguise`](#plusdisguise), the [contacts exceptions](#pluscontactsapps), the [local network switch](#pluslocalnetwork)) send no events.
 
 | `event` | When | Extras |

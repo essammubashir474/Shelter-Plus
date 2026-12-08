@@ -895,6 +895,8 @@ public class AppListFragment extends BaseFragment {
                             LocalStorageManager.PREF_AUTO_FREEZE_LIST_WORK_PROFILE, mSelectedApp.getPackageName());
                 }
                 syncAutoFreezeList();
+                // The widget shows the Auto Freeze list: update it now, not at the next reload
+                if (mIsRemote && mAdapter != null) updateWidgetData(mAdapter.getAllItems());
                 return true;
             case MENU_ITEM_ALLOW_CROSS_PROFILE_WIDGET: {
                 boolean newState = !item.isChecked();
@@ -1154,9 +1156,13 @@ public class AppListFragment extends BaseFragment {
         try {
             net.typeblog.shelter.util.WidgetData.saveApps(appContext, apps);
             int requested = 0;
+            java.util.List<String> autoFreeze = java.util.Arrays.asList(LocalStorageManager.getInstance()
+                    .getStringList(LocalStorageManager.PREF_AUTO_FREEZE_LIST_WORK_PROFILE));
             for (final ApplicationInfoWrapper app : apps) {
-                if (!net.typeblog.shelter.plus.Plus.isAdded(app)
-                        || net.typeblog.shelter.util.WidgetData.hasIcon(appContext, app.getPackageName())) continue;
+                // The same apps WidgetData.saveApps() keeps: added ones and the Auto Freeze list
+                boolean wanted = net.typeblog.shelter.plus.Plus.isAdded(app)
+                        || autoFreeze.contains(app.getPackageName());
+                if (!wanted || net.typeblog.shelter.util.WidgetData.hasIcon(appContext, app.getPackageName())) continue;
                 if (++requested > 48) break;
                 mService.loadIcon(app, new ILoadIconCallback.Stub() {
                     @Override

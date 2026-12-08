@@ -91,7 +91,7 @@ public class UpdatesPage extends PlusPage {
                     R.string.update_new_desc_short, R.string.update_new_desc), R.drawable.ic_p_download, this::confirmInstall);
             if (mRelease.notes != null && !mRelease.notes.isEmpty()) {
                 item(now, R.string.update_whats_new, 0, R.drawable.ic_p_sparkle,
-                        () -> longMessage(mRelease.name, mRelease.notes));
+                        () -> longMessage(mRelease.name, readable(mRelease.notes)));
             }
         } else if (mRelease != null) {
             item(now, getString(R.string.update_latest), getString(R.string.update_latest_desc, mRelease.tag),
@@ -223,5 +223,58 @@ public class UpdatesPage extends PlusPage {
                 }
             });
         }, "UpdateInstall").start();
+    }
+
+    // The release text is written for GitHub (Markdown). Shown as it is, its "## " headings,
+    // "**" and "- " marks were plain to see. Here headings and **words** turn bold, list items
+    // get a bullet, and [text](address) keeps its text with the address in brackets.
+    private static final java.util.regex.Pattern MD_HEADING = java.util.regex.Pattern.compile("^#{1,6}\\s+(.*)$");
+    private static final java.util.regex.Pattern MD_ITEM = java.util.regex.Pattern.compile("^\\s*[-*]\\s+(.*)$");
+    private static final java.util.regex.Pattern MD_LINK = java.util.regex.Pattern.compile("\\[([^\\]]+)\\]\\(([^)\\s]+)\\)");
+    private static final java.util.regex.Pattern MD_BOLD = java.util.regex.Pattern.compile("\\*\\*(.+?)\\*\\*");
+
+    static CharSequence readable(String markdown) {
+        android.text.SpannableStringBuilder out = new android.text.SpannableStringBuilder();
+        if (markdown == null) return out;
+        String[] lines = markdown.replace("\r", "").split("\n", -1);
+        for (int i = 0; i < lines.length; i++) {
+            String line = lines[i];
+            boolean heading = false;
+            java.util.regex.Matcher h = MD_HEADING.matcher(line);
+            java.util.regex.Matcher item = MD_ITEM.matcher(line);
+            if (h.matches()) {
+                line = h.group(1);
+                heading = true;
+            } else if (item.matches()) {
+                line = "• " + item.group(1);
+            }
+            java.util.regex.Matcher link = MD_LINK.matcher(line);
+            StringBuffer plain = new StringBuffer();
+            while (link.find()) {
+                String text = link.group(1), url = link.group(2);
+                link.appendReplacement(plain, java.util.regex.Matcher.quoteReplacement(
+                        text.equals(url) ? url : text + " (" + url + ")"));
+            }
+            link.appendTail(plain);
+            line = plain.toString().replace("`", "");
+            int start = out.length();
+            java.util.regex.Matcher bold = MD_BOLD.matcher(line);
+            int last = 0;
+            while (bold.find()) {
+                out.append(line, last, bold.start());
+                int b = out.length();
+                out.append(bold.group(1));
+                out.setSpan(new android.text.style.StyleSpan(android.graphics.Typeface.BOLD), b, out.length(),
+                        android.text.Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+                last = bold.end();
+            }
+            out.append(line.substring(last));
+            if (heading && out.length() > start) {
+                out.setSpan(new android.text.style.StyleSpan(android.graphics.Typeface.BOLD), start, out.length(),
+                        android.text.Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+            }
+            if (i < lines.length - 1) out.append('\n');
+        }
+        return out;
     }
 }

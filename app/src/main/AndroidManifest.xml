@@ -138,12 +138,16 @@
         android:allowBackup="false"
         android:icon="@mipmap/ic_launcher_egg"
         android:label="@string/app_name"
+        android:localeConfig="@xml/locales_config"
         android:roundIcon="@mipmap/ic_launcher_egg_round"
         android:supportsRtl="true"
         android:theme="@style/AppTheme">
 
         <!-- The main activity for UI -->
+        <!-- Turning the phone does not rebuild it: a new main screen has to reach the work -->
+        <!-- profile again, which left it empty for seconds after every turn -->
         <activity android:name=".ui.MainScreenActivity"
+            android:configChanges="orientation|screenSize|screenLayout|keyboardHidden"
             android:launchMode="singleTask"
             android:exported="false" />
 
@@ -397,7 +401,11 @@
             android:exported="false"/>
 
         <!-- The Settings activity -->
+        <!-- Turning the phone does not rebuild it either: a rebuilt settings window starts over -->
+        <!-- from its first page (it keeps no state, see SettingsActivity), so a page opened -->
+        <!-- from another one fell back to the page before it -->
         <activity android:name=".ui.SettingsActivity"
+            android:configChanges="orientation|screenSize|screenLayout|keyboardHidden"
             android:label="@string/settings" />
 
         <!-- An activity that wraps intents that cross the profile boundary -->

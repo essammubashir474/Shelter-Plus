@@ -220,9 +220,12 @@ public class FocusPage extends PlusPage {
 
         // ---- bedtime ----
         PreferenceCategory bed = section(screen, R.string.focus_bedtime);
+        // The times sit in the answer's "settings" bundle (ServiceCommands.GET_AUTOMATION); read
+        // from the top they were always missing, so Bedtime said "Off" while it was set
         Bundle auto = workQuiet(ServiceCommands.GET_AUTOMATION, null);
-        int freezeAt = auto == null ? -1 : auto.getInt(FreezeAutomation.PREF_SCHEDULE_FREEZE, -1);
-        int unfreezeAt = auto == null ? -1 : auto.getInt(FreezeAutomation.PREF_SCHEDULE_UNFREEZE, -1);
+        Bundle autoSettings = auto == null ? null : auto.getBundle("settings");
+        int freezeAt = autoSettings == null ? -1 : autoSettings.getInt(FreezeAutomation.PREF_SCHEDULE_FREEZE, -1);
+        int unfreezeAt = autoSettings == null ? -1 : autoSettings.getInt(FreezeAutomation.PREF_SCHEDULE_UNFREEZE, -1);
         String bedSummary = freezeAt < 0 ? getString(R.string.focus_bedtime_off)
                 : getString(R.string.focus_bedtime_on, timeOfDay(freezeAt), unfreezeAt < 0 ? "-" : timeOfDay(unfreezeAt));
         mBedtimeSet = freezeAt >= 0;

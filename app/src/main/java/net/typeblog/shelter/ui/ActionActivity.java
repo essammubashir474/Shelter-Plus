@@ -225,6 +225,13 @@ public class ActionActivity extends Activity {
         }
         DebugLog.d("ActionActivity: " + action + (external ? " (from another app)" : ""));
 
+        // Locked after a restart (its own work PIN): the request would be lost without a word
+        if (Utility.lockedWorkProfile(this) != null) {
+            DebugLog.d("ActionActivity: the work profile is locked");
+            toast(R.string.work_locked_toast);
+            return;
+        }
+
         String pkg = intent.getStringExtra(EXTRA_PACKAGE);
         String group = intent.getStringExtra(EXTRA_GROUP);
         Bundle args = new Bundle();

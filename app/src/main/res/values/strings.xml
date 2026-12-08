@@ -119,7 +119,13 @@
     <!-- Toast Long Texts -->
     <string name="provision_finished">Your work profile is ready. If Shelter Plus does not open by itself, open it from your home screen.</string>
     <string name="msg_device_unsupported">Permission is denied or Unsupported device</string>
-    <string name="work_profile_not_found">Work profile not found. Please restart the app to re-provision the profile.</string>
+    <string name="work_profile_not_found">The work profile is gone. Open Shelter Plus to set it up again.</string>
+    <!-- Shelter Plus 2.1.1: the work profile is on but locked (after a restart, with its own work PIN) -->
+    <string name="work_locked_title">The work profile is locked</string>
+    <string name="work_locked_text">Since the phone restarted, the work profile waits for your work PIN, and Shelter Plus cannot reach it until then. Tap Unlock: Android asks for the work PIN and opens a work app. Then open Shelter Plus again.</string>
+    <!-- max 20: button -->
+    <string name="work_locked_unlock">Unlock</string>
+    <string name="work_locked_toast">The work profile is locked. Open a work app and enter your work PIN, then try again.</string>
     <string name="work_profile_provision_failed">Cannot provision work profile. You may try again by restarting Shelter.</string>
     <string name="work_mode_disabled">It looks like you have disabled Work Mode while starting Shelter. If you have enabled it now, please start Shelter again.</string>
     <string name="clone_success">Application \"%s\" copied successfully</string>

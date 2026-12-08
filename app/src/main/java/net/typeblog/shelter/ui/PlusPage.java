@@ -55,12 +55,40 @@ public abstract class PlusPage extends WorkSettingsFragments.Base {
                     Runnable after = mAfterNotifPermission;
                     mAfterNotifPermission = null;
                     if (!granted && isAdded()) {
-                        message(getString(R.string.plus_notifications_needed),
-                                getString(R.string.plus_notifications_needed_desc));
+                        // After two refusals Android stops asking; then only its settings can
+                        // allow notifications, so the card leads there
+                        card(getString(R.string.plus_notifications_needed),
+                                getString(R.string.plus_notifications_needed_desc), pageIcon(), pageColor())
+                                .setPositiveButton(R.string.access_open_settings, (d, w) -> openOwnNotificationSettings())
+                                .setNegativeButton(android.R.string.cancel, null)
+                                .show();
                     }
                     if (after != null) after.run();
                 });
         super.onCreate(savedInstanceState);
+    }
+
+    // Android's notification settings for Shelter Plus itself (this profile)
+    protected void openOwnNotificationSettings() {
+        if (!isAdded()) return;
+        expectReturn();
+        String self = requireContext().getPackageName();
+        try {
+            startActivity(new android.content.Intent(android.provider.Settings.ACTION_APP_NOTIFICATION_SETTINGS)
+                    .putExtra(android.provider.Settings.EXTRA_APP_PACKAGE, self)
+                    // Android 7 knows this screen only by these older names
+                    .putExtra("app_package", self)
+                    .putExtra("app_uid", requireContext().getApplicationInfo().uid));
+        } catch (RuntimeException e) {
+            // No such screen on this phone: the app's own page has the notification switches
+            try {
+                startActivity(new android.content.Intent(android.provider.Settings.ACTION_APPLICATION_DETAILS_SETTINGS,
+                        android.net.Uri.parse("package:" + self)));
+            } catch (RuntimeException e2) {
+                android.widget.Toast.makeText(requireContext(), R.string.settings_screen_unavailable,
+                        android.widget.Toast.LENGTH_LONG).show();
+            }
+        }
     }
 
     // Features that notify in the personal profile ask first

@@ -87,6 +87,7 @@ final class GuideChecks {
         r.putBoolean("relay", Plus.store().getBoolean(WorkNotificationService.PREF_RELAY, false));
         r.putInt("muted", Plus.getSet(WorkNotificationService.PREF_MUTED).size());
         r.putBoolean("listener", PlusCommands.hasListenerAccess(context));
+        r.putBoolean("link", Link.available());
         r.putBoolean("filter", Plus.store().getBoolean(DnsFilter.PREF_ON, false));
         int modes = 0;
         boolean kids = false;

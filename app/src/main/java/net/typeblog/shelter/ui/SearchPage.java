@@ -59,10 +59,12 @@ public class SearchPage extends Fragment {
             String section = e.section != 0 ? c.getString(e.section) : "";
             // The page of all settings is named as its own title says ("All settings")
             String pageTitle = e.pageTitle == R.string.settings ? SettingsFragment.title(c).toString()
-                    : e.pageTitle != 0 ? c.getString(e.pageTitle) : "";
+                    : e.pageTitle != 0 ? HubFragment.cardTitle(c, e.pageTitle).toString() : "";
             page = section.isEmpty() || pageTitle.isEmpty() ? pageTitle + section
                     : c.getString(R.string.search_crumb, pageTitle, section);
-            haystack = fold(title + " " + summary + " " + pageTitle + " " + section);
+            // The long name of a card ("Apps and installing") still finds its page
+            String longTitle = e.pageTitle != 0 && e.pageTitle != R.string.settings ? c.getString(e.pageTitle) : "";
+            haystack = fold(title + " " + summary + " " + pageTitle + " " + longTitle + " " + section);
         }
     }
 

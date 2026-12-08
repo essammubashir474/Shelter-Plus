@@ -48,6 +48,25 @@ public class LockPlusPage extends PlusPage {
     private Bundle mStatus = null;
     private Bundle mPause = null;
 
+    // Back from Android's own screens (setting a work PIN, the work lock settings): show what
+    // changed there. The page said "Same lock as the phone" until it was opened again.
+    private boolean mAway = false;
+
+    @Override
+    public void onPause() {
+        super.onPause();
+        mAway = true;
+    }
+
+    @Override
+    public void onResume() {
+        super.onResume();
+        if (mAway) {
+            mAway = false;
+            refresh();
+        }
+    }
+
     @Override
     protected int getTitle() {
         return R.string.hub_lockplus;

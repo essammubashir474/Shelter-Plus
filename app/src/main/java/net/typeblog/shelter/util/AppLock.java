@@ -1,12 +1,17 @@
 package net.typeblog.shelter.util;
 
 import android.app.Activity;
+import android.app.Application;
 import android.app.KeyguardManager;
 import android.content.Context;
 import android.hardware.biometrics.BiometricManager;
 import android.hardware.biometrics.BiometricPrompt;
 import android.os.Build;
+import android.os.Bundle;
 import android.os.CancellationSignal;
+import android.os.SystemClock;
+import android.view.View;
+import android.view.WindowManager;
 
 import androidx.annotation.RequiresApi;
 
@@ -34,6 +39,89 @@ public class AppLock {
         return System.currentTimeMillis() - sLastUnlock < GRACE_PERIOD;
     }
 
+    // ---- asking again when Shelter comes back ----
+    // The main screen asked once per screen: back from the home screen or the recent apps,
+    // even an hour later, Shelter showed everything without asking. Now, when none of Shelter's
+    // screens was on view for longer than the grace period, the screen that comes back is
+    // covered and asks first. Not after a system screen Shelter opened itself (a permission, a
+    // file picker: MainActivity.isOperationInProgress()), and not for a rotation.
+    private static int sShown = 0;
+    // When the last of Shelter's screens left the view (elapsed time); 1 until one was shown, so
+    // a page opened from outside (a notification, a tile) in a new process asks too
+    private static long sAwaySince = 1;
+    private static boolean sPrompting = false;
+
+    public static void install(Application app) {
+        app.registerActivityLifecycleCallbacks(new Application.ActivityLifecycleCallbacks() {
+            @Override
+            public void onActivityStarted(Activity activity) {
+                if (!guarded(activity)) return;
+                sShown++;
+                if (sShown != 1) return;
+                long away = sAwaySince == 0 ? 0 : SystemClock.elapsedRealtime() - sAwaySince;
+                sAwaySince = 0;
+                if (away > GRACE_PERIOD && isShelterLocked() && !recentlyUnlocked() && !sPrompting
+                        && !net.typeblog.shelter.ui.MainActivity.isOperationInProgress()
+                        && !net.typeblog.shelter.ui.MainActivity.asksItself(activity)) {
+                    relock(activity);
+                }
+            }
+
+            @Override
+            public void onActivityStopped(Activity activity) {
+                if (!guarded(activity)) return;
+                if (--sShown <= 0) {
+                    sShown = 0;
+                    sAwaySince = SystemClock.elapsedRealtime();
+                }
+            }
+
+            @Override
+            public void onActivityCreated(Activity activity, Bundle savedInstanceState) {
+            }
+
+            @Override
+            public void onActivityResumed(Activity activity) {
+            }
+
+            @Override
+            public void onActivityPaused(Activity activity) {
+            }
+
+            @Override
+            public void onActivitySaveInstanceState(Activity activity, Bundle outState) {
+            }
+
+            @Override
+            public void onActivityDestroyed(Activity activity) {
+            }
+        });
+    }
+
+    // The screens that show what Shelter holds: the main screen and the settings pages
+    private static boolean guarded(Activity activity) {
+        return activity instanceof net.typeblog.shelter.ui.MainActivity
+                || activity instanceof net.typeblog.shelter.ui.SettingsActivity;
+    }
+
+    // Cover the screen and ask; nobody passing: every screen of Shelter closes (the decoy
+    // calculator opens instead if it is set)
+    private static void relock(Activity activity) {
+        DebugLog.d("App lock: Shelter was away, asking again");
+        final View content = activity.getWindow().getDecorView();
+        activity.getWindow().addFlags(WindowManager.LayoutParams.FLAG_SECURE);
+        content.setVisibility(View.INVISIBLE);
+        authenticate(activity, activity.getString(R.string.app_lock_title),
+                () -> content.setVisibility(View.VISIBLE),
+                () -> {
+                    if (LocalStorageManager.getInstance().getBoolean(net.typeblog.shelter.ui.LookPage.PREF_DECOY, false)) {
+                        activity.startActivity(new android.content.Intent(activity,
+                                net.typeblog.shelter.ui.CalculatorActivity.class));
+                    }
+                    activity.finishAffinity();
+                });
+    }
+
     // Without a screen lock there is nothing to check against
     public static boolean isAvailable(Context context) {
         if (Build.VERSION.SDK_INT < Build.VERSION_CODES.P) return false;
@@ -49,7 +137,14 @@ public class AppLock {
             onSuccess.run();
             return;
         }
-        prompt(activity, title, onSuccess, onFailure);
+        sPrompting = true;
+        prompt(activity, title, () -> {
+            sPrompting = false;
+            onSuccess.run();
+        }, () -> {
+            sPrompting = false;
+            onFailure.run();
+        });
     }
 
     @RequiresApi(Build.VERSION_CODES.P)

@@ -488,8 +488,8 @@ public final class PlusCommands {
         PackageManager pm = context.getPackageManager();
         List<Object[]> rows = new ArrayList<>();
         for (ApplicationInfo info : Plus.userApps(context)) {
-            // Android Device Policy runs the profile for an employer: not an app to pick
-            if (Plus.DEVICE_POLICY.equals(info.packageName)) continue;
+            // Android Device Policy stays in the list (as in 2.0.0): settings made for it earlier
+            // (a mode, internet hours) must stay visible, or OK in a picker would drop them unseen
             rows.add(new Object[]{info.packageName, net.typeblog.shelter.util.AppLocales.label(pm, info).toString(),
                     Plus.isFrozen(context, info.packageName), Plus.isPaused(context, info.packageName)});
         }

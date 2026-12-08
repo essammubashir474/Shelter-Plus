@@ -32,12 +32,18 @@ public class WidgetData {
         return new File(new File(context.getFilesDir(), ICON_DIR), pkg + ".png");
     }
 
-    // Remember the apps the user put into the work profile (the ones the Plus tab counts)
+    // Remember the apps the user put into the work profile (the ones the Plus tab counts), and
+    // the apps on the Auto Freeze list: the user chose those, also an app that came with the
+    // phone and was never updated (Clock, Calculator), which the count leaves out
     public static void saveApps(Context context, List<ApplicationInfoWrapper> apps) {
         try {
+            List<String> autoFreeze = Arrays.asList(LocalStorageManager.getInstance()
+                    .getStringList(LocalStorageManager.PREF_AUTO_FREEZE_LIST_WORK_PROFILE));
             JSONArray array = new JSONArray();
             for (ApplicationInfoWrapper app : apps) {
-                if (!net.typeblog.shelter.plus.Plus.isAdded(app) || array.length() >= MAX_APPS) continue;
+                boolean wanted = net.typeblog.shelter.plus.Plus.isAdded(app)
+                        || autoFreeze.contains(app.getPackageName());
+                if (!wanted || array.length() >= MAX_APPS) continue;
                 JSONObject item = new JSONObject();
                 item.put("p", app.getPackageName());
                 item.put("l", app.getLabel());

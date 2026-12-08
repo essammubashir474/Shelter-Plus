@@ -487,6 +487,15 @@ public final class Api {
         out.putExtra("json", toJson(data).toString());
         out.putExtra("time", System.currentTimeMillis());
         out.putExtra("api_version", VERSION);
+        if (SECRET_EVENTS.contains(event)) {
+            // Only to the apps the user chose; otherwise not at all, and without a notice
+            if (receiversRestricted()) {
+                for (String p : receivers()) context.sendBroadcast(new Intent(out).setPackage(p));
+            } else {
+                DebugLog.d("API: event " + event + " not sent: only chosen apps get it, and none are chosen");
+            }
+            return;
+        }
         boolean isPrivate = PRIVATE_EVENTS.contains(event);
         if (!deliver(context, out, isPrivate, isPrivate ? recentPrivateCaller() : null)) {
             askToChoose(context, event);
@@ -525,6 +534,16 @@ public final class Api {
     // (plus.netPublicIp; main.netPublicIp answers with the address itself). They follow the rule
     // of private answers.
     private static final Set<String> PRIVATE_EVENTS = new HashSet<>(Collections.singletonList("net_public_ip"));
+
+    // Events of what happens in secret: the Emergencies page (the emergency code, the panic app,
+    // wrong unlocks, border and repair-shop mode, its reactions and wipes) and the spyware alert.
+    // A broadcast to everyone reaches any app, also the spyware or the person they are about.
+    // These go only to the apps the user chose (receivers), never to everyone, and when no app
+    // is chosen they are not sent and nothing shows. (The answers to a check an automation app
+    // asked for, exposure_checked and stalkerware_checked, follow the usual rules.)
+    private static final Set<String> SECRET_EVENTS = new HashSet<>(java.util.Arrays.asList(
+            "duress_code", "panic", "intruder", "safety_reaction", "safety_wipe", "deadman_warning",
+            "border_mode", "repair_mode", "exposure_alert"));
 
     // The app that last sent a private request that ran, or got a private answer, with the
     // "everyone" setting: a private event that follows within this time goes to it

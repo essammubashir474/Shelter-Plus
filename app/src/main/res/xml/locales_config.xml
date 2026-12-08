@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The languages Android offers for Shelter Plus alone (Settings, Apps, Shelter Plus, Language;
+     Android 13 and later). Without this list Android refused to show that screen for the app.
+     English and the twelve languages kept complete (docs/TRANSLATING.md); the others hold only
+     the original Shelter's texts and still show when the whole phone uses them. Indonesian is
+     "id" here; Android reads its texts from values-in. -->
+<locale-config xmlns:android="http://schemas.android.com/apk/res/android">
+    <locale android:name="en" />
+    <locale android:name="ar" />
+    <locale android:name="bn" />
+    <locale android:name="es" />
+    <locale android:name="hi" />
+    <locale android:name="id" />
+    <locale android:name="pt-BR" />
+    <locale android:name="ru-RU" />
+    <locale android:name="tr" />
+    <locale android:name="uk" />
+    <locale android:name="ur" />
+    <locale android:name="zh-CN" />
+    <locale android:name="zh-TW" />
+</locale-config>

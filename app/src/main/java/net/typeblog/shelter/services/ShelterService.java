@@ -115,20 +115,26 @@ public class ShelterService extends Service {
                             if (!isSystem && !isInstalled && !isHidden) continue;
 
                             String versionName = null;
-                            long lastUpdate = 0;
+                            long lastUpdate = 0, firstInstall = 0;
                             try {
                                 android.content.pm.PackageInfo pkg = mPackageManager.getPackageInfo(
                                         it.packageName, PackageManager.MATCH_UNINSTALLED_PACKAGES);
                                 versionName = pkg.versionName;
                                 lastUpdate = pkg.lastUpdateTime;
+                                firstInstall = pkg.firstInstallTime;
                             } catch (PackageManager.NameNotFoundException | RuntimeException e) {
                                 // Not essential
                             }
 
+                            // A built-in app the user copied here (Plus.copiedBuiltIn()): the
+                            // widget and the work folders show it, as the Plus tab counts it
+                            boolean copied = isSystem && (it.flags & ApplicationInfo.FLAG_UPDATED_SYSTEM_APP) == 0
+                                    && net.typeblog.shelter.plus.Plus.cameAfterProfile(ShelterService.this, firstInstall);
                             list.add(new ApplicationInfoWrapper(it)
                                     .loadLabel(mPackageManager, it)
                                     .setHidden(isHidden)
-                                    .setVersion(versionName, lastUpdate));
+                                    .setVersion(versionName, lastUpdate)
+                                    .setCopiedBuiltIn(copied));
                         } catch (RuntimeException e) {
                             // One misbehaving package must not take the whole list down
                             DebugLog.e("getApps: skipping " + it.packageName, e);

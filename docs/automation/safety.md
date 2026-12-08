@@ -437,6 +437,8 @@ adb shell am start -a net.typeblog.shelter.api.COMMAND -n net.typeblog.shelter/.
 
 Broadcast `net.typeblog.shelter.api.EVENT` with the extra `event`. Events from the work profile need the link (**Settings → Copy work screenshots**), as described in the main guide.
 
+These events are **never sent to everyone** (since 2.1.1). They go only to the apps chosen under Plus tab → Auto Freeze and rules → Other apps → **Who may receive answers and events** → **Only the apps I choose**. With **Everyone** they are not sent, and nothing shows that they were held back: a notice could give away the emergency. See [Emergency events go only to chosen apps](../AUTOMATION.md#emergency-events-go-only-to-chosen-apps).
+
 | Event | When | Extras | From the work profile (needs the link) |
 |---|---|---|---|
 | `safety_reaction` | An emergency response ran: panic, emergency code, a panic app, a theft trigger, too many wrong unlocks, "If I don't unlock for days". Sent just before the lock. | `reason` (text), `count` (whole number: apps frozen), `frozen` (boolean) | yes |

@@ -212,6 +212,8 @@ public final class Quarantine {
         for (ApplicationInfo info : Plus.userApps(context)) {
             now.add(info.packageName);
             if (seen.contains(info.packageName)) continue;
+            // A built-in app copied before 2.1.1 listed such apps is not new
+            if (Plus.builtInCopiedEarlier(context, info.packageName)) continue;
             if (strict) {
                 // Refused the way the user would refuse them, not as a rule of ours: enforce()
                 // only hands back what a rule took (plus_touched_), so these stay refused when a

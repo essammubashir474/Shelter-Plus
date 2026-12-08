@@ -49,6 +49,25 @@ public class HealthPage extends PlusPage {
                 : new int[]{R.string.health_checks};
     }
 
+    // Back from a system screen a fix opened (usage access, notification access, battery):
+    // check again, so the fixed row and the count show it without "Check again"
+    private boolean mAway = false;
+
+    @Override
+    public void onPause() {
+        super.onPause();
+        mAway = true;
+    }
+
+    @Override
+    public void onResume() {
+        super.onResume();
+        if (mAway) {
+            mAway = false;
+            refresh();
+        }
+    }
+
     private final StringBuilder mReport = new StringBuilder();
     private int mProblems = 0;
     private boolean mA17Reports = false;

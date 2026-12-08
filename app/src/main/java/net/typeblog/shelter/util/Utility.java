@@ -149,6 +149,50 @@ public class Utility {
     // If so, return true and set all the corresponding flags to true
     // This is for scenarios where the asynchronous part of the
     // setup process might be finished before the synchronous part
+    // The work profile when it is switched on but still locked: after a restart a work profile
+    // with its own work PIN keeps its apps closed until that PIN is entered, so Shelter cannot
+    // reach its copy there. Null when it is unlocked, paused or not there.
+    public static android.os.UserHandle lockedWorkProfile(Context context) {
+        try {
+            android.os.UserManager um = context.getSystemService(android.os.UserManager.class);
+            for (android.os.UserHandle profile : um.getUserProfiles()) {
+                if (profile.equals(android.os.Process.myUserHandle())) continue;
+                if (!um.isQuietModeEnabled(profile) && !um.isUserUnlocked(profile)) return profile;
+            }
+        } catch (RuntimeException e) {
+            DebugLog.e("Could not tell whether the work profile is locked", e);
+        }
+        return null;
+    }
+
+    // Opens an app of the locked work profile the way the launcher does: Android first asks for
+    // the work PIN, which unlocks the profile. The profile's own Files or Contacts if it has them
+    // (they come with every work profile), any app with an icon otherwise. False: none to open.
+    public static boolean openWorkAppToUnlock(Context context, android.os.UserHandle work) {
+        try {
+            android.content.pm.LauncherApps launcher = context.getSystemService(android.content.pm.LauncherApps.class);
+            java.util.List<android.content.pm.LauncherActivityInfo> apps = launcher.getActivityList(null, work);
+            if (apps == null || apps.isEmpty()) return false;
+            android.content.pm.LauncherActivityInfo pick = apps.get(0);
+            String[] preferred = {"com.google.android.documentsui", "com.android.documentsui",
+                    "com.google.android.contacts", "com.android.contacts"};
+            outer:
+            for (String pkg : preferred) {
+                for (android.content.pm.LauncherActivityInfo app : apps) {
+                    if (pkg.equals(app.getComponentName().getPackageName())) {
+                        pick = app;
+                        break outer;
+                    }
+                }
+            }
+            launcher.startMainActivity(pick.getComponentName(), work, null, null);
+            return true;
+        } catch (RuntimeException e) {
+            DebugLog.e("Could not open a work app to unlock the work profile", e);
+            return false;
+        }
+    }
+
     public static boolean isWorkProfileAvailable(Context context) {
         LocalStorageManager storage = LocalStorageManager.getInstance();
         Intent intent = new Intent(DummyActivity.TRY_START_SERVICE);

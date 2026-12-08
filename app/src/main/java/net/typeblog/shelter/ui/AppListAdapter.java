@@ -327,6 +327,11 @@ public class AppListAdapter extends RecyclerView.Adapter<AppListAdapter.ViewHold
         notifyDataSetChanged();
     }
 
+    // Every app of the list, whatever the search shows (for the widget's remembered list)
+    List<ApplicationInfoWrapper> getAllItems() {
+        return new ArrayList<>(mOrigList);
+    }
+
     List<ApplicationInfoWrapper> getSelectedItems() {
         if (!mMultiSelectMode) return null;
         if (mSelectedIndices.size() == 0) return null;

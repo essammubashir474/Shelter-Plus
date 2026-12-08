@@ -169,13 +169,20 @@ public class GuideGoalPage extends PlusPage {
             case "freeze":
                 return s.getInt("frozen") > 0 ? 1 : 0;
             case "codes":
-                return net.typeblog.shelter.plus.CodeRelay.enabled() ? 1 : 0;
+                // The switch alone copies nothing: Shelter also needs notification access
+                return net.typeblog.shelter.plus.CodeRelay.enabled()
+                        && net.typeblog.shelter.plus.CodeRelay.hasAccess(context) ? 1 : 0;
             case "keyboard":
                 return s.getString("keyboard", "").isEmpty() ? 0 : 1;
             case "passwords":
                 return s.getString("passwords", "").isEmpty() ? 0 : 1;
-            case "notify":
-                return s.getBoolean("relay") || s.getInt("muted") > 0 ? 1 : 0;
+            case "notify": {
+                if (!s.getBoolean("relay") && s.getInt("muted") <= 0) return 0;
+                // Done only when it can work: the work copy may read notifications, and the
+                // relay has its link to the personal side (the Health check names both)
+                if (!s.getBoolean("listener", true)) return 0;
+                return s.getBoolean("relay") && !s.getBoolean("link", true) ? 0 : 1;
+            }
             case "battery": {
                 PowerManager pm = context.getSystemService(PowerManager.class);
                 return pm == null || pm.isIgnoringBatteryOptimizations(context.getPackageName()) ? 1 : 0;
@@ -380,24 +387,45 @@ public class GuideGoalPage extends PlusPage {
         return (SettingsActivity) requireActivity();
     }
 
+    // How to put an app into the work profile: the Personal tab, or the other ways
+    private void showCopyCard() {
+        PlusDialogs.card(requireContext(), R.drawable.ic_p_apps, pageColor(),
+                        getString(R.string.guide_step_apps), getString(R.string.guide_step_apps_how))
+                .setPositiveButton(R.string.guide_step_apps_open,
+                        (d, w) -> FirstRun.openTab(requireActivity(), 0))
+                // Stacked buttons run positive, negative, neutral: Cancel comes last
+                .setNegativeButton(R.string.guide_step_apps_other, (d, w) -> activity().openPage(new AppsPage()))
+                .setNeutralButton(android.R.string.cancel, null)
+                .show();
+    }
+
+    private boolean hasWhatsApp() {
+        android.content.pm.PackageManager pm = requireContext().getPackageManager();
+        for (String pkg : new String[]{"com.whatsapp", "com.whatsapp.w4b"}) {
+            try {
+                pm.getApplicationInfo(pkg, 0);
+                return true;
+            } catch (android.content.pm.PackageManager.NameNotFoundException e) {
+                // not this one
+            }
+        }
+        return false;
+    }
+
     // Each step opens exactly the one section it needs
     private void run(String step) {
         switch (step) {
             case "dual":
-                openSection(activity(), DualPage.class, R.string.dual_whatsapp);
+                // Without WhatsApp that section only says to install it: any app can be the
+                // second account, so the step offers the Personal tab like "apps"
+                if (hasWhatsApp()) openSection(activity(), DualPage.class, R.string.dual_whatsapp);
+                else showCopyCard();
                 break;
             case "codes":
                 openSection(activity(), DualPage.class, R.string.dual_codes);
                 break;
             case "apps":
-                PlusDialogs.card(requireContext(), R.drawable.ic_p_apps, pageColor(),
-                                getString(R.string.guide_step_apps), getString(R.string.guide_step_apps_how))
-                        .setPositiveButton(R.string.guide_step_apps_open,
-                                (d, w) -> FirstRun.openTab(requireActivity(), 0))
-                        // Stacked buttons run positive, negative, neutral: Cancel comes last
-                        .setNegativeButton(R.string.guide_step_apps_other, (d, w) -> activity().openPage(new AppsPage()))
-                        .setNeutralButton(android.R.string.cancel, null)
-                        .show();
+                showCopyCard();
                 break;
             case "freeze":
                 PlusDialogs.card(requireContext(), R.drawable.ic_p_freeze, pageColor(),
@@ -589,9 +617,11 @@ public class GuideGoalPage extends PlusPage {
         PreferenceCategory yours = section(screen, R.string.guide_goal_yours);
         item(yours, getString(R.string.guide_goal_choose), getString(R.string.guide_goal_choose_desc),
                 R.drawable.ic_p_sparkle, () -> chooseGoal(goal));
-        // Last: the words Shelter uses (the goal "Just looking around" has it as a step)
+        // Last: the words Shelter uses (the goal "Just looking around" has it as a step). In
+        // this section: a row of its own at the end of the page was drawn inside the card of
+        // the steps above it, as if it were one more step
         if (!Arrays.asList(steps(goal)).contains("help")) {
-            item(screen, getString(R.string.term_title), getString(R.string.term_title_desc),
+            item(yours, getString(R.string.term_title), getString(R.string.term_title_desc),
                     R.drawable.ic_p_help, this::showGlossary);
         }
     }

@@ -346,6 +346,12 @@ final class AppCareTemplate {
             }
             // Removed again, or a preinstalled app that changed
             if (!userApps.contains(pkg)) continue;
+            // A built-in app copied before 2.1.1 listed such apps is not new: known from now on
+            if (Plus.builtInCopiedEarlier(context, pkg)) {
+                seen.add(pkg);
+                changed = true;
+                continue;
+            }
             seen.add(pkg);
             changed = true;
             try {
