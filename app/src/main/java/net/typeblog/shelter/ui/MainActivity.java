@@ -232,6 +232,12 @@ public class MainActivity extends AppCompatActivity {
         return mUnlocked;
     }
 
+    // Still asking and nothing loaded yet: being away from it hides nothing (AppLock). Not an old
+    // screen waiting to be rebuilt (relock()): that one still holds what it showed.
+    public boolean holdsNothing() {
+        return !mUnlocked && !mRelocking;
+    }
+
     // AppLock: back after being away. This screen is rebuilt in place, in its own task, and the
     // new one asks before it shows anything. (A new task instead made Android take the question
     // away again at once: the screens changing over counted as leaving the app.)
@@ -248,6 +254,7 @@ public class MainActivity extends AppCompatActivity {
         if (isFinishing() || isDestroyed()) return;
         if (!mUnlocked && net.typeblog.shelter.util.AppLock.isShelterLocked()
                 && mStorage.getBoolean(LocalStorageManager.PREF_HAS_SETUP)
+                && net.typeblog.shelter.util.AppLock.isAvailable(this)
                 && !net.typeblog.shelter.util.AppLock.recentlyUnlocked()) {
             // Nothing is loaded or shown before the phone's own check has passed
             getWindow().addFlags(android.view.WindowManager.LayoutParams.FLAG_SECURE);
@@ -293,6 +300,17 @@ public class MainActivity extends AppCompatActivity {
 
     private void askNow() {
         if (!mAskPending || mAsking || mUnlocked || isFinishing() || isDestroyed()) return;
+        // Only while this screen is in front; onWindowFocusChanged() comes back here. Put up for
+        // a screen in the background, the question was taken away and Shelter closed.
+        if (!hasWindowFocus()) return;
+        if (net.typeblog.shelter.util.AppLock.recentlyUnlocked()) {
+            // Passed a moment ago: another of Shelter's questions, or this screen's own before
+            // Android rebuilt it. Asking twice in a row only gets in the way.
+            mAskPending = false;
+            mUnlocked = true;
+            init();
+            return;
+        }
         mAskPending = false;
         mAsking = true;
         net.typeblog.shelter.util.AppLock.authenticate(this, getString(R.string.app_lock_title), () -> {
@@ -309,10 +327,17 @@ public class MainActivity extends AppCompatActivity {
             finish();
         }, () -> {
             // Taken away by Android, not by the person: ask again when this screen has the focus
-            // back (nothing is shown meanwhile); a few times in a row at most
+            // back (nothing is shown meanwhile)
             mAsking = false;
+            if (++mAskInterrupted > 3) {
+                // Taken away again and again: close, as after a refusal (no decoy: nobody refused).
+                // A screen left waiting would only be an empty one with a working menu.
+                DebugLog.d("MainActivity: the lock's question was taken away too often, closing");
+                finish();
+                return;
+            }
             mAskPending = true;
-            if (++mAskInterrupted <= 3 && hasWindowFocus()) mHandler.postDelayed(this::askNow, 500);
+            if (hasWindowFocus()) mHandler.postDelayed(this::askNow, 500);
         });
     }
 
@@ -320,7 +345,7 @@ public class MainActivity extends AppCompatActivity {
     public void onWindowFocusChanged(boolean hasFocus) {
         super.onWindowFocusChanged(hasFocus);
         // The lock's question (init()), or asked again after Android took it away
-        if (hasFocus && mAskPending && !mUnlocked && !mRelocking && mAskInterrupted <= 3) askNow();
+        if (hasFocus && mAskPending && !mUnlocked && !mRelocking) askNow();
     }
 
     @Override
@@ -928,8 +953,17 @@ public class MainActivity extends AppCompatActivity {
     @Override
     protected void onResume() {
         super.onResume();
+        if (mRelocking) {
+            // Android 10 and 11 drop a rebuild asked for while a see-through screen of Shelter's
+            // was on top (this screen started, not resumed): ask for it again now. Normally the
+            // rebuild has run before this and taken the post with it (onDestroy()).
+            mHandler.post(() -> {
+                if (mRelocking && !isFinishing() && !isDestroyed()) recreate();
+            });
+            return;
+        }
         // Not past the lock yet: nothing to do until it is (the question: onWindowFocusChanged())
-        if (mRelocking || !mUnlocked) return;
+        if (!mUnlocked) return;
         if (mServiceMain != null && mServiceWork != null && !servicesAlive()) {
             DebugLog.d("MainActivity: services are gone on resume, restarting");
             // The process in the work profile may have died together with the operation
@@ -1059,6 +1093,9 @@ public class MainActivity extends AppCompatActivity {
 
     @Override
     public boolean onOptionsItemSelected(MenuItem item) {
+        // Not past the lock: the toolbar is there, but nothing behind it may open (groups list
+        // work apps; settings and installing need the work profile, not reached yet)
+        if (!mUnlocked) return true;
         int itemId = item.getItemId();
         if (itemId == R.id.main_menu_freeze_all) {
             // This is the same as clicking on the batch freeze shortcut

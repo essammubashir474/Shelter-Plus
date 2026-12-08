@@ -125,10 +125,19 @@ public class AppLock {
                 if (!counted(activity)) return;
                 if (--sShown <= 0) {
                     sShown = 0;
+                    sHandler.removeCallbacks(sCloseAway);
+                    if (!holdsContent()) {
+                        // Only a main screen that is still asking: nothing to hide. On Android 10
+                        // the question is a screen of its own, which stopped Shelter: a minute
+                        // spent on the PIN closed Shelter behind it, and the PIN had to be typed
+                        // twice. The clock starts once it has passed (markPassed()).
+                        sAwaySince = 0;
+                        sAwayForOperation = false;
+                        return;
+                    }
                     sAwaySince = SystemClock.elapsedRealtime();
                     // Left for a system screen Shelter opened a moment ago and is waiting for
                     sAwayForOperation = net.typeblog.shelter.ui.MainActivity.operationPendingWithin(30_000);
-                    sHandler.removeCallbacks(sCloseAway);
                     if (sScreenWentOff || !interactive()) sHandler.post(sCloseAway);
                     else sHandler.postDelayed(sCloseAway, GRACE_PERIOD);
                 }
@@ -169,7 +178,19 @@ public class AppLock {
     private static boolean dueToClose() {
         return isShelterLocked() && sApp != null && isAvailable(sApp)
                 && LocalStorageManager.getInstance().getBoolean(LocalStorageManager.PREF_HAS_SETUP)
-                && !sGuarded.isEmpty();
+                && holdsContent();
+    }
+
+    // A screen of Shelter's that shows, or showed, what Shelter holds: not a main screen that is
+    // still asking (it has loaded nothing)
+    private static boolean holdsContent() {
+        for (Activity a : new java.util.ArrayList<>(sGuarded)) {
+            if (a.isFinishing() || a.isDestroyed()) continue;
+            if (a instanceof net.typeblog.shelter.ui.MainActivity
+                    && ((net.typeblog.shelter.ui.MainActivity) a).holdsNothing()) continue;
+            return true;
+        }
+        return false;
     }
 
     private static boolean interactive() {
@@ -194,9 +215,20 @@ public class AppLock {
         }
     }
 
-    // A check passed in this process
+    // A check passed in this process (MainActivity.init(), main thread). The screen shows what
+    // Shelter holds from now on: time away counts from here, not from before the question.
     public static void markPassed() {
         sPassed = true;
+        sScreenWentOff = false;
+        sAwayForOperation = false;
+        sHandler.removeCallbacks(sCloseAway);
+        if (sShown > 0) {
+            sAwaySince = 0;
+        } else {
+            // Passed while not in front (Android 10's own PIN screen was): normally back at once
+            sAwaySince = SystemClock.elapsedRealtime();
+            sHandler.postDelayed(sCloseAway, GRACE_PERIOD);
+        }
     }
 
     public static boolean passedHere() {
