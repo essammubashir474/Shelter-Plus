@@ -112,7 +112,7 @@ Choose it under Plus tab → Auto Freeze and rules → Other apps → **Who may 
 
 #### Emergency events go only to chosen apps
 
-Since 2.1.1 the events of the Emergencies page and of the spyware alert are never sent to everyone: `duress_code`, `panic`, `intruder`, `safety_reaction`, `safety_wipe`, `deadman_warning`, `border_mode`, `repair_mode` and `exposure_alert`. A broadcast to everyone reaches any app on the phone, also the spyware or the person these events are about. They go only to the apps chosen under **Who may receive answers and events** (**Only the apps I choose**). With **Everyone** they are not sent at all, and no notification says so, because a notice could give the emergency away. To react to them in MacroDroid or Tasker, choose that app there.
+Since 2.1.1 the events of the Emergencies page and of the spyware alert are never sent to everyone: `duress_code`, `panic`, `intruder`, `safety_reaction`, `safety_wipe`, `deadman_warning`, `border_mode`, `repair_mode` and `exposure_alert`. A broadcast to everyone reaches any app on the phone, also the spyware or the person these events are about. They go only to the apps chosen under **Who may receive answers and events** (**Only the apps I choose**). With **Everyone** they are not sent at all, and no notification says so, because a notice could give the emergency away. To react to them in MacroDroid or Tasker, choose that app there. The status answers [`plus.safety`](automation/safety.md#plussafety) and [`main.safety`](automation/safety.md#mainsafety) follow the same rule: with **Everyone** they carry only `ok` and `hidden` (true); the chosen apps get the whole answer.
 
 ---
 

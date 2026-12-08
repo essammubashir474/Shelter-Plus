@@ -228,11 +228,11 @@ public class ActionActivity extends Activity {
         // Locked after a restart (its own work PIN). Up to Android 13 Android asks for the work
         // PIN itself and then runs the request; from Android 14 the request is lost without a
         // word, so say so, and for Shelter's own tiles and shortcuts bring up the PIN screen
-        android.os.UserHandle locked = Utility.lockedWorkProfile(this);
-        if (locked != null && android.os.Build.VERSION.SDK_INT >= 34) {
+        // (Locking a locked profile has nothing to do, so it needs no word either)
+        if (!LOCK.equals(action) && Utility.lockedWorkProfile(this) != null
+                && android.os.Build.VERSION.SDK_INT >= 34) {
             DebugLog.d("ActionActivity: the work profile is locked");
             toast(R.string.work_locked_toast);
-            if (!external) Utility.openWorkAppToUnlock(this, locked);
             return;
         }
 

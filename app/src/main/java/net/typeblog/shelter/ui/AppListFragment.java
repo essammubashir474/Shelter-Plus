@@ -1170,21 +1170,25 @@ public class AppListFragment extends BaseFragment {
         }
     }
 
-    // Columns for this width. Turning the phone no longer rebuilds the screen (manifest), so
-    // onConfigurationChanged() sets them again
-    private int mLayoutWidthDp = -1;
-
+    // Columns for this width and style (grid: one tile per 100 dp; rows: two columns on tablets
+    // and unfolded foldables). Turning the phone no longer rebuilds the screen (manifest), so
+    // onConfigurationChanged() sets them again: the same kind of layout only changes its span,
+    // another kind keeps the place in the list.
     private void applyLayoutManager(int widthDp) {
-        if (mList == null || widthDp == mLayoutWidthDp) return;
-        mLayoutWidthDp = widthDp;
-        if (ListStyle.grid()) {
-            mList.setLayoutManager(new androidx.recyclerview.widget.GridLayoutManager(getActivity(), Math.max(3, widthDp / 100)));
-        } else if (widthDp >= 600) {
-            // Tablets and unfolded foldables: two columns of rows
-            mList.setLayoutManager(new androidx.recyclerview.widget.GridLayoutManager(getActivity(), 2));
-        } else {
-            mList.setLayoutManager(new LinearLayoutManager(getActivity()));
+        if (mList == null) return;
+        int span = ListStyle.grid() ? Math.max(3, widthDp / 100) : widthDp >= 600 ? 2 : 1;
+        RecyclerView.LayoutManager current = mList.getLayoutManager();
+        if (current instanceof androidx.recyclerview.widget.GridLayoutManager && span > 1) {
+            ((androidx.recyclerview.widget.GridLayoutManager) current).setSpanCount(span);
+            return;
         }
+        if (current instanceof LinearLayoutManager && !(current instanceof androidx.recyclerview.widget.GridLayoutManager)
+                && span == 1) return;
+        int first = current instanceof LinearLayoutManager
+                ? ((LinearLayoutManager) current).findFirstVisibleItemPosition() : RecyclerView.NO_POSITION;
+        mList.setLayoutManager(span > 1 ? new androidx.recyclerview.widget.GridLayoutManager(getActivity(), span)
+                : new LinearLayoutManager(getActivity()));
+        if (first != RecyclerView.NO_POSITION) mList.scrollToPosition(first);
     }
 
     @Override

@@ -437,7 +437,7 @@ adb shell am start -a net.typeblog.shelter.api.COMMAND -n net.typeblog.shelter/.
 
 Broadcast `net.typeblog.shelter.api.EVENT` with the extra `event`. Events from the work profile need the link (**Settings → Copy work screenshots**), as described in the main guide.
 
-These events are **never sent to everyone** (since 2.1.1). They go only to the apps chosen under Plus tab → Auto Freeze and rules → Other apps → **Who may receive answers and events** → **Only the apps I choose**. With **Everyone** they are not sent, and nothing shows that they were held back: a notice could give away the emergency. See [Emergency events go only to chosen apps](../AUTOMATION.md#emergency-events-go-only-to-chosen-apps).
+These events are **never sent to everyone** (since 2.1.1). They go only to the apps chosen under Plus tab → Auto Freeze and rules → Other apps → **Who may receive answers and events** → **Only the apps I choose**. With **Everyone** they are not sent, and nothing shows that they were held back: a notice could give away the emergency. See [Emergency events go only to chosen apps](../AUTOMATION.md#emergency-events-go-only-to-chosen-apps). The answers of `plus.safety` and `main.safety` likewise carry only `ok` and `hidden` (true) with **Everyone**; the apps chosen there get every field listed below.
 
 | Event | When | Extras | From the work profile (needs the link) |
 |---|---|---|---|

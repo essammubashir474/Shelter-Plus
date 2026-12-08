@@ -243,6 +243,11 @@ public final class PlusCommands {
                 }
                 long next = FreezeAutomation.nextScheduledFreeze();
                 if (next < 0) return error("No bedtime is set");
+                // Tonight's freeze has run already (it is after bedtime): skipping would skip
+                // tomorrow's
+                if (next - System.currentTimeMillis() > 12 * 60 * 60 * 1000L) {
+                    return error("Tonight's bedtime freeze has already run");
+                }
                 Plus.store().setLong(Focus.S_BEDTIME_SKIP_AT, next);
                 return ok();
             }

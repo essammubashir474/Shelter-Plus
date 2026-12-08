@@ -111,12 +111,6 @@ public class MainActivity extends AppCompatActivity {
         sOperationStartedAt = -1;
     }
 
-    // A system screen Shelter opened in the last ms milliseconds and is not back from yet
-    public static boolean operationStartedWithin(long ms) {
-        long startedAt = sOperationStartedAt;
-        return startedAt != -1 && System.currentTimeMillis() - startedAt < ms;
-    }
-
     public static boolean isOperationInProgress() {
         long now = System.currentTimeMillis();
         long startedAt = sOperationStartedAt;
@@ -212,12 +206,6 @@ public class MainActivity extends AppCompatActivity {
 
     // Set once the user has passed the lock (if one is set) for this instance
     private boolean mUnlocked = false;
-
-    // A main screen that has not passed its own check yet asks by itself (init()); AppLock
-    // must not ask a second time over it
-    public static boolean asksItself(android.app.Activity activity) {
-        return activity instanceof MainActivity && !((MainActivity) activity).mUnlocked;
-    }
 
     private void init() {
         if (isFinishing() || isDestroyed()) return;
