@@ -414,6 +414,7 @@ Tamam\'a dokunun, listede varsa <b>İş</b> sekmesini açın, <b>Shelter</b> iç
     <string name="app_lock_launch">Shelter üzerinden açılan iş uygulamalarını kilitle</string>
     <string name="app_lock_launch_desc">Bir kısayol, kutucuk veya başka bir uygulama bir iş uygulamasını aktifleştirmeden ya da açmadan önce sorar. Otomatik Dondur ile birlikte bu bir uygulama kilidi gibi çalışır: dondurulmuş bir uygulama başka bir yolla açılamaz.</string>
     <string name="app_lock_unavailable">Önce telefonda bir ekran kilidi ayarlayın. Shelter, telefonun kendi doğrulamasını kullanır.</string>
+    <string name="app_lock_needs_fingerprint">Önce telefonda bir parmak izi ayarlayın. Android 9\'da telefonun uygulamalar için doğrulaması yalnızca parmak izi kabul eder.</string>
     <string name="disguise">Shelter\'ı ana ekranda kamufle et</string>
     <string name="disguise_desc">Shelter\'ı ana ekran uygulamasında hesap makinesi simgesiyle \"Hesap Makinesi\" olarak gösterir. Sistemin uygulama listesi yine de gerçek adını gösterir ve kamufle edilmişken simgedeki kısayollar gizlenir.</string>
     <string name="disguise_changed">Tamam. Shelter şimdi kapanıyor: yeni simgesinden yeniden açın. Ana ekran uygulamasının değişikliği göstermesi birkaç saniye sürebilir ve ana ekranınızdaki simgeyi yeniden yerleştirmeniz gerekebilir.</string>

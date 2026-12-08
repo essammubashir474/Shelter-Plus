@@ -491,6 +491,7 @@ Tap OK, open the <b>Work</b> tab if the list has one, allow it for <b>Shelter</b
     <!-- max 70 -->
     <string name="app_lock_launch_desc_short">Asks for your unlock before a shortcut or tile opens a work app</string>
     <string name="app_lock_unavailable">Set a screen lock on the phone first. Shelter uses the phone\'s own check.</string>
+    <string name="app_lock_needs_fingerprint">Set up a fingerprint on the phone first. On Android 9 the phone\'s check for apps takes only a fingerprint.</string>
     <string name="disguise">Disguise Shelter on the home screen</string>
     <string name="disguise_desc">Shows Shelter as \"Calculator\" with a calculator icon in the launcher. The system\'s app list still shows its real name, and the shortcuts on the icon are hidden while disguised.</string>
     <!-- max 70 -->

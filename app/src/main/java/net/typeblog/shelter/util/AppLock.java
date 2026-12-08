@@ -80,8 +80,11 @@ public class AppLock {
                 @Override
                 public void onReceive(Context context, android.content.Intent intent) {
                     // The phone was put away: the next return asks, and the screens close now if
-                    // none is in front any more (otherwise when the last one stops)
+                    // none is in front any more (otherwise when the last one stops). A check
+                    // passed before does not count any more: someone else may pick the phone up
+                    // (with Smart Lock, or a lock screen that waits, it opens without a PIN).
                     sScreenWentOff = true;
+                    forget();
                     if (sShown == 0) {
                         sHandler.removeCallbacks(sCloseAway);
                         sHandler.post(sCloseAway);
@@ -246,8 +249,59 @@ public class AppLock {
         DebugLog.d("App lock: Shelter was away, closing its screens (the next opening asks)");
         forget();
         for (Activity a : new java.util.ArrayList<>(sGuarded)) {
+            // Not a main screen that is still asking (Android 10's PIN screen in front of it):
+            // its answer would find nothing, and the PIN would have to be typed again
+            if (a instanceof net.typeblog.shelter.ui.MainActivity
+                    && ((net.typeblog.shelter.ui.MainActivity) a).holdsNothing()) continue;
             if (!a.isFinishing()) a.finish();
         }
+    }
+
+    // The dialogs and menus of a screen that is about to be rebuilt (MainActivity.relock()):
+    // out of sight at once. Until the rebuild has run (seconds behind a see-through screen of
+    // Shelter's on Android 10 and 11) they still showed what they held. Android has no list of
+    // an app's windows for apps; when this one cannot be read, the rebuild still takes them away.
+    public static void hideDialogsOf(Activity activity) {
+        try {
+            Class<?> global = Class.forName("android.view.WindowManagerGlobal");
+            Object instance = global.getMethod("getInstance").invoke(null);
+            java.lang.reflect.Field field = global.getDeclaredField("mViews");
+            field.setAccessible(true);
+            Object list = field.get(instance);
+            if (!(list instanceof java.util.List)) return;
+            View own = activity.getWindow().peekDecorView();
+            int hidden = 0;
+            for (Object o : new java.util.ArrayList<>((java.util.List<?>) list)) {
+                if (!(o instanceof View) || o == own) continue;
+                View root = (View) o;
+                if (ownerOf(root) != activity) continue;
+                root.setVisibility(View.INVISIBLE);
+                if (root instanceof android.view.ViewGroup) {
+                    // A window's root gets the touches whatever it looks like; its children
+                    // only while they are visible
+                    android.view.ViewGroup group = (android.view.ViewGroup) root;
+                    for (int i = 0; i < group.getChildCount(); i++) group.getChildAt(i).setVisibility(View.INVISIBLE);
+                }
+                hidden++;
+            }
+            if (hidden > 0) DebugLog.d("App lock: hid " + hidden + " dialog(s) of the screen being rebuilt");
+        } catch (ReflectiveOperationException | RuntimeException | LinkageError e) {
+            DebugLog.d("App lock: could not reach the dialogs (" + e + ")");
+        }
+    }
+
+    private static Activity ownerOf(View root) {
+        Context c = root.getContext();
+        if (root instanceof android.view.ViewGroup && ((android.view.ViewGroup) root).getChildCount() > 0) {
+            // A window's own root may carry a context of its own; its content carries the screen's
+            c = ((android.view.ViewGroup) root).getChildAt(0).getContext();
+        }
+        for (int i = 0; i < 20 && c != null; i++) {
+            if (c instanceof Activity) return (Activity) c;
+            if (!(c instanceof android.content.ContextWrapper)) return null;
+            c = ((android.content.ContextWrapper) c).getBaseContext();
+        }
+        return null;
     }
 
     // Back after being away, but the screens are still there. The settings windows close; the
@@ -295,7 +349,23 @@ public class AppLock {
     public static boolean isAvailable(Context context) {
         if (Build.VERSION.SDK_INT < Build.VERSION_CODES.P) return false;
         KeyguardManager keyguard = context.getSystemService(KeyguardManager.class);
-        return keyguard != null && keyguard.isDeviceSecure();
+        if (keyguard == null || !keyguard.isDeviceSecure()) return false;
+        // Android 9's prompt takes only a fingerprint, never the PIN: without one set up it can
+        // only fail, and the lock kept the owner out of Shelter for good
+        return Build.VERSION.SDK_INT != Build.VERSION_CODES.P || fingerprintReady(context);
+    }
+
+    @SuppressWarnings("deprecation")
+    @android.annotation.SuppressLint("MissingPermission")
+    private static boolean fingerprintReady(Context context) {
+        try {
+            android.hardware.fingerprint.FingerprintManager fingerprints =
+                    context.getSystemService(android.hardware.fingerprint.FingerprintManager.class);
+            return fingerprints != null && fingerprints.isHardwareDetected() && fingerprints.hasEnrolledFingerprints();
+        } catch (RuntimeException e) {
+            // Could not tell: the prompt itself lets the owner through if it cannot work (prompt())
+            return true;
+        }
     }
 
     // Runs onSuccess after the user has proven who they are (or right away if the check is not
@@ -365,6 +435,13 @@ public class AppLock {
                             }
                             if (errorCode == BiometricPrompt.BIOMETRIC_ERROR_CANCELED && mFailures == 0) {
                                 onInterrupted.run();
+                            } else if (Build.VERSION.SDK_INT == Build.VERSION_CODES.P && mFailures == 0
+                                    && (errorCode == BiometricPrompt.BIOMETRIC_ERROR_NO_BIOMETRICS
+                                    || errorCode == BiometricPrompt.BIOMETRIC_ERROR_HW_NOT_PRESENT)) {
+                                // Android 9 without a usable fingerprint: the check cannot be made
+                                // (no PIN there). Never lock the owner out of their own app.
+                                DebugLog.d("App lock: Android 9 cannot check without a fingerprint, letting through");
+                                onSuccess.run();
                             } else {
                                 onFailure.run();
                             }

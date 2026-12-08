@@ -247,6 +247,7 @@ public class MainActivity extends AppCompatActivity {
         mUnlocked = false;
         android.view.View content = findViewById(android.R.id.content);
         if (content != null) content.setVisibility(android.view.View.INVISIBLE);
+        net.typeblog.shelter.util.AppLock.hideDialogsOf(this);
         recreate();
     }
 
@@ -769,7 +770,10 @@ public class MainActivity extends AppCompatActivity {
             return;
         }
         if (!NOTIFICATION_PAGES.contains(plusPage)) return;
-        if (mServiceWork != null) {
+        if (mRelocking) {
+            // Being rebuilt to ask again (relock()): the new screen opens it once it has passed
+            reopenPage(plusPage, null);
+        } else if (mServiceWork != null && mUnlocked) {
             openPage(plusPage, null);
         } else {
             mPendingPage = plusPage;
@@ -859,7 +863,7 @@ public class MainActivity extends AppCompatActivity {
 
     // Open one page of the settings window (any PreferenceFragmentCompat in this package)
     void openPage(String fragmentClass, @Nullable Bundle args) {
-        if (mServiceWork == null) return;
+        if (mServiceWork == null || !mUnlocked) return;
         Intent intent = new Intent(this, SettingsActivity.class);
         Bundle extras = new Bundle();
         extras.putBinder("profile_service", mServiceWork.asBinder());
@@ -982,6 +986,10 @@ public class MainActivity extends AppCompatActivity {
             // Restart the activity if the services are no longer alive
             // This might be caused by KillerService being destroyed and
             // bringing all the other services with it
+            // Shelter Plus: Android stops that service a minute after Shelter left the screen
+            // (Android 8 to 11 at least), also while the file picker was open. This screen has
+            // passed the lock and AppLock let it back: the new one must not ask again.
+            if (mUnlocked) net.typeblog.shelter.util.AppLock.ownerPresent();
             // Note: simply starting our own (singleTask) intent again while finishing does not
             // create a new instance; the task has to be rebuilt explicitly, otherwise the app
             // just disappears.
