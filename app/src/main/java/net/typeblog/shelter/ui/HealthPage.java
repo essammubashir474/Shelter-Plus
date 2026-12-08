@@ -244,11 +244,16 @@ public class HealthPage extends PlusPage {
                 () -> requestWorkAccess("notification_listener", R.string.notif_access_explain, this::refresh));
         boolean relay = notif != null && notif.getBoolean("relay");
         boolean link = notif != null && notif.getBoolean("link");
-        check(checks, !relay || link, getString(R.string.health_link),
-                !relay ? notNeeded(R.string.health_link_desc)
-                        : link ? fine(R.string.health_link_ok, R.string.health_link_desc)
-                        : getString(R.string.health_link_desc),
-                this::openScreenshotSetting);
+        if (relay && !net.typeblog.shelter.services.ScreenshotSyncService.isSupported()) {
+            // No link before Android 10: nothing to fix here, only to know
+            check(checks, false, getString(R.string.health_link), getString(R.string.plus_needs_android, "10"), null);
+        } else {
+            check(checks, !relay || link, getString(R.string.health_link),
+                    !relay ? notNeeded(R.string.health_link_desc)
+                            : link ? fine(R.string.health_link_ok, R.string.health_link_desc)
+                            : getString(R.string.health_link_desc),
+                    this::openScreenshotSetting);
+        }
 
         // The personal side
         boolean canNotify = Build.VERSION.SDK_INT < 33 || requireContext().checkSelfPermission(

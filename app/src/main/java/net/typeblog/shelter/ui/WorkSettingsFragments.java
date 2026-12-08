@@ -372,6 +372,13 @@ public class WorkSettingsFragments {
             Utility.openWorkProfileSettings(requireContext(), target, null);
         }
 
+        // Whether Android's notification access screen lets the user allow Shelter's listener in
+        // the work profile: Android 8 to 11 (Android 7 lists the personal side's entries there,
+        // and from Android 12 on the screen refuses work profile apps)
+        static boolean workListenerScreenWorks() {
+            return android.os.Build.VERSION.SDK_INT >= 26 && android.os.Build.VERSION.SDK_INT < 31;
+        }
+
         // A few features need a special access for the Shelter inside the work profile ("usage",
         // "all_files", "overlay", "write_settings", "notification_listener": the names
         // DummyActivity's settings screens know). With Shizuku Shelter takes it itself and
@@ -412,6 +419,18 @@ public class WorkSettingsFragments {
         }
 
         private void showAccessDialog(final String access, int explanation) {
+            if ("notification_listener".equals(access) && !workListenerScreenWorks()) {
+                // Android's screen for it closes at once in the work profile (Android 12 and
+                // later: "NLSes aren't allowed in work profiles"), or lists the wrong entry
+                // (Android 7). Only Shizuku can allow it there.
+                new AlertDialog.Builder(requireContext())
+                        .setMessage(getString(R.string.notif_access_work_blocked, getString(R.string.settings_shizuku_clone)))
+                        .setPositiveButton(R.string.settings, (dialog, which) ->
+                                ((SettingsActivity) requireActivity()).openPage(new SettingsFragment()))
+                        .setNegativeButton(android.R.string.cancel, null)
+                        .show();
+                return;
+            }
             new AlertDialog.Builder(requireContext())
                     .setMessage(explanation)
                     .setPositiveButton(R.string.access_open_settings, (dialog, which) -> openWorkSettings(access))

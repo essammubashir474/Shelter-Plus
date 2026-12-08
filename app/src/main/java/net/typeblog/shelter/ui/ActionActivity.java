@@ -297,6 +297,12 @@ public class ActionActivity extends Activity {
             boolean enabled = SCREENSHOT_SYNC_TOGGLE.equals(action)
                     ? !SettingsManager.getInstance().getScreenshotSyncEnabled()
                     : SCREENSHOT_SYNC_ON.equals(action);
+            if (enabled && !net.typeblog.shelter.services.ScreenshotSyncService.isSupported()) {
+                // The tile or a command would switch on what cannot run before Android 10
+                android.widget.Toast.makeText(this, getString(R.string.settings_screenshot_sync) + ": "
+                        + getString(R.string.plus_needs_android, "10"), android.widget.Toast.LENGTH_LONG).show();
+                return;
+            }
             args.putBoolean("enabled", enabled);
             sent = run(ServiceCommands.SET_SCREENSHOT_SYNC, args,
                     getString(enabled ? R.string.api_screenshot_sync_on : R.string.api_screenshot_sync_off));

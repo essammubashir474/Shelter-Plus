@@ -254,14 +254,44 @@ public class FreezeAutomation {
         return calendar.getTimeInMillis();
     }
 
+    // When a daily time was last armed for (momentary state, never exported: "plus_state_")
+    private static String armedKey(String pref) {
+        return "plus_state_armed_" + pref;
+    }
+
+    // How late Android may deliver an alarm that is not exact (up to an hour on Android 12)
+    private static final long LATE_MS = 2 * 60 * 60 * 1000L;
+
     private static void armDaily(Context context, String pref, String action) {
         int minute = storage().getInt(pref, -1);
         PendingIntent pending = pending(context, action, null);
         if (minute < 0) {
             cancelAlarm(context, pending);
-        } else {
-            setAlarm(context, nextTimeOfDay(minute), pending);
+            storage().remove(armedKey(pref));
+            return;
         }
+        // Settings are applied again whenever the Auto Freeze page opens. When today's time has
+        // just passed but Android has not delivered its alarm yet (it may come late), arming
+        // "the next time" would move it to tomorrow and today's run would never happen. Keep it:
+        // an alarm in the past runs at once.
+        long armed = storage().getLong(armedKey(pref), 0);
+        long now = System.currentTimeMillis();
+        long next = armed > 0 && armed <= now && now - armed < LATE_MS && minuteOfDay(armed) == minute
+                ? armed : nextTimeOfDay(minute);
+        storage().setLong(armedKey(pref), next);
+        setAlarm(context, next, pending);
+    }
+
+    // After a daily time ran: arm the next day's
+    private static void armNextDaily(Context context, String pref, String action) {
+        storage().remove(armedKey(pref));
+        armDaily(context, pref, action);
+    }
+
+    private static int minuteOfDay(long time) {
+        Calendar calendar = Calendar.getInstance();
+        calendar.setTimeInMillis(time);
+        return calendar.get(Calendar.HOUR_OF_DAY) * 60 + calendar.get(Calendar.MINUTE);
     }
 
     // Bring every alarm and the screen watcher in line with the stored settings. Safe to call
@@ -384,18 +414,18 @@ public class FreezeAutomation {
                 if (net.typeblog.shelter.plus.Plus.today().equals(
                         storage().getString(net.typeblog.shelter.plus.Focus.PREF_BEDTIME_SKIP, ""))) {
                     DebugLog.d("Automation: scheduled freeze skipped for today");
-                    armDaily(context, PREF_SCHEDULE_FREEZE, ACTION_SCHEDULE_FREEZE);
+                    armNextDaily(context, PREF_SCHEDULE_FREEZE, ACTION_SCHEDULE_FREEZE);
                     break;
                 }
                 int count = setFrozen(context, autoPackages(context), true);
                 DebugLog.d("Automation: scheduled freeze, " + count + " apps frozen");
-                armDaily(context, PREF_SCHEDULE_FREEZE, ACTION_SCHEDULE_FREEZE);
+                armNextDaily(context, PREF_SCHEDULE_FREEZE, ACTION_SCHEDULE_FREEZE);
                 break;
             }
             case ACTION_SCHEDULE_UNFREEZE: {
                 int count = setFrozen(context, scopePackages(context), false);
                 DebugLog.d("Automation: scheduled unfreeze, " + count + " apps unfrozen");
-                armDaily(context, PREF_SCHEDULE_UNFREEZE, ACTION_SCHEDULE_UNFREEZE);
+                armNextDaily(context, PREF_SCHEDULE_UNFREEZE, ACTION_SCHEDULE_UNFREEZE);
                 break;
             }
             case ACTION_SCREEN_OFF: {

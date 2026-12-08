@@ -97,8 +97,9 @@ public class Tiles {
         public void onStartListening() {
             Tile tile = getQsTile();
             if (tile == null) return;
-            tile.setState(SettingsManager.getInstance().getScreenshotSyncEnabled()
-                    ? Tile.STATE_ACTIVE : Tile.STATE_INACTIVE);
+            // Before Android 10 there is no screenshot sync to switch on
+            tile.setState(!ScreenshotSyncService.isSupported() ? Tile.STATE_UNAVAILABLE
+                    : SettingsManager.getInstance().getScreenshotSyncEnabled() ? Tile.STATE_ACTIVE : Tile.STATE_INACTIVE);
             tile.updateTile();
         }
     }

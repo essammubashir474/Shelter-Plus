@@ -193,6 +193,10 @@ public class SettingsFragment extends PreferenceFragmentCompat implements Prefer
         mPrefScreenshotSync.setChecked(mManager.getScreenshotSyncEnabled());
         mPrefScreenshotSync.setOnPreferenceChangeListener(this);
         mPrefScreenshotSync.setEnabled(ScreenshotSyncService.isSupported());
+        if (!ScreenshotSyncService.isSupported()) {
+            // Greyed out: say why
+            mPrefScreenshotSync.setSummary(getString(R.string.plus_needs_android, "10"));
+        }
 
         // === Services ===
         mPrefAutoFreezeService = (CheckBoxPreference) findPreference(SETTINGS_AUTO_FREEZE_SERVICE);

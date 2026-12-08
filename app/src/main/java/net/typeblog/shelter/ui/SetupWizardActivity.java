@@ -219,6 +219,12 @@ public class SetupWizardActivity extends AppCompatActivity {
             Intent intent = new Intent(DevicePolicyManager.ACTION_PROVISION_MANAGED_PROFILE);
             intent.putExtra(DevicePolicyManager.EXTRA_PROVISIONING_SKIP_ENCRYPTION, true);
             intent.putExtra(DevicePolicyManager.EXTRA_PROVISIONING_DEVICE_ADMIN_COMPONENT_NAME, admin);
+            if (android.os.Build.VERSION.SDK_INT >= 33) {
+                // Android 13+ first tries to update its device policy app (from the Play Store).
+                // Without this, a phone that cannot (no Play Store, no internet) stops with
+                // "Can't set up device"; Shelter needs nothing from that app.
+                intent.putExtra(DevicePolicyManager.EXTRA_PROVISIONING_ALLOW_OFFLINE, true);
+            }
             return intent;
         }
 

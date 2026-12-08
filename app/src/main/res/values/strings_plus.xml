@@ -460,6 +460,8 @@
     <string name="notif_access_give">Give Shelter notification access in the work profile</string>
     <string name="notif_access_desc">With Shizuku running, Shelter does it itself</string>
     <string name="notif_access_explain">On the next screen, switch on \"Shelter Plus: work notifications\" (the one with the work badge).</string>
+    <!-- Shelter Plus 2.1.1: Android 7, and 12 or later, give no way to allow this by hand. %1$s: the name of the setting "Copy apps with Shizuku" -->
+    <string name="notif_access_work_blocked">On this phone Android does not let you allow notification access for apps in the work profile. Shelter Plus can allow it itself with Shizuku: switch on \"%1$s\" in Settings, then try again.</string>
     <string name="notif_watch">On your watch and car</string>
     <string name="notif_relay">Show work notifications in the personal profile</string>
     <string name="notif_relay_desc">Watch apps, car apps and other readers of the personal profile then see them too. Tapping one opens the work app.</string>

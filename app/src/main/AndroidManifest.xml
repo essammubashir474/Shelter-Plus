@@ -48,6 +48,10 @@
     <uses-permission android:name="android.permission.USE_BIOMETRIC" />
     <!-- Scheduled and timed freezing should happen at the time the user picked -->
     <uses-permission android:name="android.permission.USE_EXACT_ALARM" />
+    <!-- Android 12 does not know USE_EXACT_ALARM: there this one (granted on install) keeps -->
+    <!-- timers and daily times on the minute instead of up to an hour late -->
+    <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM"
+        android:maxSdkVersion="32" />
     <!-- Several vendor ROMs (MIUI, MagicOS, ...) put the list of installed apps behind this runtime permission -->
     <uses-permission android:name="com.android.permission.GET_INSTALLED_APPS"
         tools:ignore="CustomPermissionTypo" />

@@ -136,6 +136,12 @@ public class NotificationsPage extends PlusPage {
         PreferenceCategory watch = section(screen, R.string.notif_watch);
         CheckBoxPreference relayPref = toggle(watch, R.string.notif_relay, R.string.notif_relay_desc,
                 R.string.notif_relay_desc_short, R.drawable.ic_p_watch, n.getBoolean("relay"), value -> {
+            // The relay passes notifications over the link "Copy work screenshots" keeps open,
+            // which needs Android 10
+            if (value && !net.typeblog.shelter.services.ScreenshotSyncService.isSupported()) {
+                message(getString(R.string.notif_relay), getString(R.string.plus_needs_android, "10"));
+                return false;
+            }
             Bundle r = work(PlusCommands.N_SET, args("key", "relay", "value", value));
             if (value) ensureNotifications(null);
             if (value && !SettingsManager.getInstance().getScreenshotSyncEnabled()) {

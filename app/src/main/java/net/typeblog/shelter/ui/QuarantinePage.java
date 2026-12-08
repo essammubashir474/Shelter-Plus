@@ -229,6 +229,14 @@ public class QuarantinePage extends PlusPage {
     }
 
     private void addGroupSwitch(PreferenceCategory parent, Set<String> denied, String group, int title, int icon) {
+        // Permissions newer than this phone's Android: the switch would do nothing, so it says so
+        int needs = "notifications".equals(group) ? 33 : "nearby".equals(group) ? 31 : "activity".equals(group) ? 29 : 0;
+        if (android.os.Build.VERSION.SDK_INT < needs && !denied.contains(group)) {
+            androidx.preference.Preference row = item(parent, getString(title),
+                    getString(R.string.plus_needs_android, needs == 33 ? "13" : needs == 31 ? "12" : "10"), icon, null);
+            row.setEnabled(false);
+            return;
+        }
         toggle(parent, getString(title), null, icon, denied.contains(group), value -> {
             Bundle r = work(PlusCommands.Q_GROUP, args("group", group, "denied", value));
             return r != null && r.getBoolean("ok");
