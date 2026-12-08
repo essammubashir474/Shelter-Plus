@@ -1,3 +1,37 @@
+2.1.1: fixes from testing on Android 7 to 16
+===
+
+Tested on emulators with Android 7.0, 8.0, 10, 11, 12, 13, 14, 15 and 16, also as an update from 2.1.0 through the app's own update check, from 2.0.0 with many settings, and from 1.9.1-honor7. Not tested on a real phone yet.
+
+Safety
+- Shelter's lock asks again. While "Lock Shelter" is on, Shelter closes its screens when none was in front for a minute or when the screen goes off, so the next opening asks. Before, a Shelter left open showed everything again from the recent apps, even an hour later. While the lock is on, Shelter also stays out of screenshots and of the pictures in the recent apps.
+- Emergency events (the emergency code, the panic app, wrong unlocks, border and repair-shop mode, emergency reactions and wipes, the spyware alert), and the freezing they cause, go only to the apps you choose under "Who may receive answers and events", never to every app. The answers of plus.safety and main.safety too: every other app gets only "ok" and "hidden".
+- "Hide apps and lock" hides every work app with an icon: also a built-in app copied into the work profile (before Android 13 it stayed visible) and the profile's own Contacts or Files.
+
+Work profile
+- After a restart with its own work PIN, Shelter says the work profile is locked and offers Unlock, which brings up Android's work PIN screen. Before, it said work mode was switched off and closed.
+- When the work profile was removed in Android's settings, the set-up wizard opens at once instead of on the second try.
+- Setting up the work profile no longer fails with "Can't set up device" on phones without the Play Store (Android 13 and later).
+- Built-in apps you copy into the work profile (Clock, Calculator, the phone's own camera) count as work apps on Android 13 and later: on the Plus tab, in the app pickers, the widget and the work folders. Strict start and the template for new apps leave the ones copied before this version alone.
+- Android Device Policy is back in the app pickers, as in 2.0.0: settings made for it then stay visible, and pressing OK no longer drops them unseen.
+
+Older Android versions
+- Android 12: timers and daily times run on the minute (exact alarms). Opening the Auto Freeze page just after a daily time no longer moves that day's run to the next day.
+- Android 7 to 9: sending work notifications to the watch, copying work screenshots and its tile say they need Android 10 instead of switching on. Shelter's lock says it needs Android 9.
+- Untrusted apps: switches for permissions newer than the phone say which Android they need.
+- Notification access for work apps: where Android does not let you allow it by hand (Android 7, and 12 or later), Shelter says so and points to Shizuku, which can allow it.
+- The Android 7 set-up notification uses the app's name.
+
+Pages
+- Shelter Plus is listed in Android's own "App languages" screen (Android 13 and later), to choose a language for it alone.
+- Bedtime shows its times (it always said "Off"); "Skip tonight" also works for a bedtime after midnight.
+- The set-up checklist ticks verification codes and notifications only when they can work, and "Second account" without WhatsApp leads to copying any app.
+- Health check and Lock and pause show what changed when you come back to them; the "Notifications are off" card opens Android's notification settings.
+- Search names pages the way the Plus tab does ("Apps", not "Apps and installing").
+- The work apps widget shows a built-in app on the Auto Freeze list, and a change to the list at once.
+- Turning the phone no longer empties the main screen for seconds or drops an open sub-page; the lists keep their place.
+- Release notes in the update dialog show without their Markdown marks.
+
 2.1.0: a simpler Plus tab, and much more on it
 ===
 

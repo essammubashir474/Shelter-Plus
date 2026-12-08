@@ -427,6 +427,7 @@
     <string name="notif_access_give">Shelter کو دفتری پروفائل میں اطلاع تک رسائی دیں</string>
     <string name="notif_access_desc">Shizuku چل رہا ہو تو Shelter یہ خود کر لیتا ہے</string>
     <string name="notif_access_explain">اگلی اسکرین پر “Shelter Plus: دفتری اطلاعات” آن کریں (جس پر دفتری بیج ہو)۔</string>
+    <string name="notif_access_work_blocked">اس فون پر Android دفتری پروفائل کی ایپس کو اطلاع تک رسائی دینے نہیں دیتا۔ Shelter Plus یہ رسائی Shizuku سے خود دے سکتا ہے: ترتیبات میں “%1$s” آن کریں، پھر دوبارہ کوشش کریں۔</string>
     <string name="notif_watch">آپ کی گھڑی اور گاڑی پر</string>
     <string name="notif_relay">دفتری اطلاعات ذاتی پروفائل میں دکھائیں</string>
     <string name="notif_relay_desc">پھر واچ ایپس، کار ایپس اور ذاتی پروفائل کے دوسرے ریڈرز بھی انہیں دیکھ سکتے ہیں۔ کسی پر ٹیپ کرنے سے دفتری ایپ کھلتی ہے۔</string>

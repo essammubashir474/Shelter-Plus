@@ -25,8 +25,8 @@
 
     <!-- Notifications -->
     <string name="notifications_important">Shelter: важливе</string>
-    <string name="finish_provision_title">Натисніть тут, щоб завершити налаштування Shelter</string>
-    <string name="finish_provision_desc">Вітаємо! До завершення налаштування Shelter залишився один дотик.</string>
+    <string name="finish_provision_title">Торкніться тут, щоб завершити налаштування Shelter Plus</string>
+    <string name="finish_provision_desc">Робочий профіль майже готовий. Торкніться тут, і Shelter Plus завершить його налаштування.</string>
     <string name="service_title">Shelter Plus відкрито</string>
     <string name="service_desc">Це сповіщення зникне, коли ви закриєте Shelter Plus.</string>
     <string name="service_auto_freeze_title">Очікує автозаморожування</string>

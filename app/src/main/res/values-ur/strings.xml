@@ -25,8 +25,8 @@
 
     <!-- Notifications -->
     <string name="notifications_important">Shelter اہم</string>
-    <string name="finish_provision_title">Shelter کا سیٹ اپ مکمل کرنے کے لیے یہاں کلک کریں</string>
-    <string name="finish_provision_desc">مبارک ہو! Shelter کا سیٹ اپ مکمل ہونے میں بس ایک کلک باقی ہے۔</string>
+    <string name="finish_provision_title">Shelter Plus کا سیٹ اپ مکمل کرنے کے لیے یہاں ٹیپ کریں</string>
+    <string name="finish_provision_desc">دفتری پروفائل تقریباً تیار ہے۔ یہاں ٹیپ کریں، Shelter Plus اس کا سیٹ اپ مکمل کر دے گا۔</string>
     <string name="service_title">Shelter Plus کھلا ہے</string>
     <string name="service_desc">Shelter Plus بند کرنے پر یہ اطلاع ہٹ جاتی ہے۔</string>
     <string name="service_auto_freeze_title">آٹو فریز زیر التوا</string>

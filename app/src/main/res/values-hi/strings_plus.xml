@@ -427,6 +427,7 @@
     <string name="notif_access_give">Shelter को वर्क प्रोफ़ाइल में सूचना ऐक्सेस दें</string>
     <string name="notif_access_desc">Shizuku चल रहा हो, तो Shelter यह खुद कर लेता है</string>
     <string name="notif_access_explain">अगली स्क्रीन पर “Shelter Plus: वर्क सूचनाएं” चालू करें (जिस पर वर्क बैज है)।</string>
+    <string name="notif_access_work_blocked">इस फ़ोन पर Android वर्क प्रोफ़ाइल के ऐप को सूचना ऐक्सेस देने नहीं देता। Shelter Plus यह ऐक्सेस Shizuku से खुद दे सकता है: सेटिंग में “%1$s” चालू करें और फिर से कोशिश करें।</string>
     <string name="notif_watch">आपकी घड़ी और कार पर</string>
     <string name="notif_relay">वर्क सूचनाएं निजी प्रोफ़ाइल में दिखाएं</string>
     <string name="notif_relay_desc">तब घड़ी वाले ऐप, कार वाले ऐप और निजी प्रोफ़ाइल के दूसरे रीडर भी इन्हें देख पाते हैं। किसी पर टैप करने से वर्क ऐप खुलता है।</string>

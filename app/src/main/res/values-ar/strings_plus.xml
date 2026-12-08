@@ -443,6 +443,7 @@
     <string name="notif_access_give">امنح Shelter الوصول إلى الإشعارات في الملف الشخصي للعمل</string>
     <string name="notif_access_desc">عندما يكون Shizuku قيد التشغيل، يفعل Shelter ذلك بنفسه</string>
     <string name="notif_access_explain">في الشاشة التالية، شغّل «Shelter Plus: إشعارات العمل» (الذي يحمل شارة العمل).</string>
+    <string name="notif_access_work_blocked">في هذا الهاتف، لا يسمح Android بمنح الوصول إلى الإشعارات للتطبيقات في الملف الشخصي للعمل. يستطيع Shelter Plus أن يمنحه بنفسه عبر Shizuku: فعّل «%1$s» في الإعدادات، ثم حاول مجددًا.</string>
     <string name="notif_watch">على ساعتك وسيارتك</string>
     <string name="notif_relay">عرض إشعارات العمل في الملف الشخصي</string>
     <string name="notif_relay_desc">عندها تراها أيضًا تطبيقات الساعات والسيارات وغيرها من القارئات في الملف الشخصي. النقر على أحدها يفتح تطبيق العمل.</string>

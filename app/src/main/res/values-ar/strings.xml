@@ -25,8 +25,8 @@
 
     <!-- Notifications -->
     <string name="notifications_important">&#x200F;Shelter: مهم</string>
-    <string name="finish_provision_title">اضغط هنا لإنهاء إعداد Shelter</string>
-    <string name="finish_provision_desc">تهانينا! أنت على بعد ضغطة واحدة من إنهاء إعداد Shelter.</string>
+    <string name="finish_provision_title">انقر هنا لإنهاء إعداد Shelter Plus</string>
+    <string name="finish_provision_desc">الملف الشخصي للعمل جاهز تقريبًا. انقر هنا وسيُنهي Shelter Plus إعداده.</string>
     <string name="service_title">&#x200F;Shelter Plus مفتوح</string>
     <string name="service_desc">يختفي هذا الإشعار عندما تغلق Shelter Plus.</string>
     <string name="service_auto_freeze_title">التجميد التلقائي معلق</string>

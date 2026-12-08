@@ -33,7 +33,12 @@ public class SettingsActivity extends AppCompatActivity
 
         Bundle extras = getIntent().getParcelableExtra("extras");
         IBinder binder = extras != null ? extras.getBinder("profile_service") : null;
-        if (binder == null || !binder.pingBinder()) {
+        // Brought back by Android in a new process (from the recent apps) while Shelter's lock is
+        // on: no check has passed here, so it goes through the main screen, which asks
+        boolean unchecked = net.typeblog.shelter.util.AppLock.isShelterLocked()
+                && net.typeblog.shelter.util.AppLock.isAvailable(this)
+                && !net.typeblog.shelter.util.AppLock.passedHere();
+        if (binder == null || !binder.pingBinder() || unchecked) {
             // Nothing in here works without the work profile; let MainActivity reconnect, and
             // open the page asked for once it has
             if (binder != null) {

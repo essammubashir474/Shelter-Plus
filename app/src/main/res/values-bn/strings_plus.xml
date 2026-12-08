@@ -455,6 +455,7 @@
     <string name="notif_access_give">অফিস প্রোফাইলে Shelter-কে বিজ্ঞপ্তির অ্যাক্সেস দিন</string>
     <string name="notif_access_desc">Shizuku চালু থাকলে Shelter নিজেই তা করে নেয়</string>
     <string name="notif_access_explain">পরের স্ক্রিনে “Shelter Plus: অফিসের বিজ্ঞপ্তি” চালু করুন (অফিস ব্যাজওয়ালাটি)।</string>
+    <string name="notif_access_work_blocked">এই ফোনে Android অফিস প্রোফাইলের অ্যাপকে বিজ্ঞপ্তির অ্যাক্সেস দিতে দেয় না। Shizuku দিয়ে Shelter Plus নিজেই তা দিতে পারে: সেটিংসে “%1$s” চালু করুন, তারপর আবার চেষ্টা করুন।</string>
     <string name="notif_watch">আপনার ঘড়ি ও গাড়িতে</string>
     <string name="notif_relay">ব্যক্তিগত প্রোফাইলে অফিসের বিজ্ঞপ্তি দেখান</string>
     <string name="notif_relay_desc">তখন ঘড়ির অ্যাপ, গাড়ির অ্যাপ ও ব্যক্তিগত প্রোফাইলের অন্য রিডাররাও সেগুলো দেখতে পায়। কোনোটিতে ট্যাপ করলে অফিস অ্যাপটি খোলে।</string>

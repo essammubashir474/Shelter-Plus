@@ -461,6 +461,7 @@
     <string name="notif_access_give">Dar a Shelter acceso a notificaciones en el perfil de trabajo</string>
     <string name="notif_access_desc">Si Shizuku está en ejecución, Shelter lo hace solo</string>
     <string name="notif_access_explain">En la siguiente pantalla, activa \"Shelter Plus: notificaciones de trabajo\" (la que tiene la insignia de trabajo).</string>
+    <string name="notif_access_work_blocked">En este teléfono, Android no deja dar acceso a notificaciones a las apps del perfil de trabajo. Shelter Plus puede darlo por sí mismo con Shizuku: activa \"%1$s\" en Ajustes e inténtalo de nuevo.</string>
     <string name="notif_watch">En tu reloj y en el coche</string>
     <string name="notif_relay">Mostrar notificaciones de trabajo en el perfil personal</string>
     <string name="notif_relay_desc">Así también las ven las apps de reloj, las del coche y otros lectores del perfil personal. Al tocar una se abre la app de trabajo.</string>

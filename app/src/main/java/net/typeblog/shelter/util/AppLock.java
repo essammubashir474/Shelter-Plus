@@ -48,31 +48,44 @@ public class AppLock {
 
     // ---- asking again when Shelter comes back ----
     // The main screen asks once, when it opens; back from the home screen or the recent apps,
-    // even an hour later, Shelter showed everything without asking. Now, while the lock is on,
-    // Shelter closes its own screens when none of them was in front for the grace period, or
-    // when the phone's screen goes off: the next opening is a new main screen, which asks
-    // (MainActivity.init()). Closed screens take their dialogs and menus with them, and while the
-    // lock is on Shelter's windows stay out of screenshots and of the recent apps' pictures. Not
-    // while a system screen Shelter opened itself is up (a permission, a file picker): its answer
-    // must find Shelter's screen still there.
+    // even an hour later, Shelter showed everything without asking. Now, while the lock is on and
+    // can ask (a screen lock, Android 9 or later), a return after more than the grace period
+    // away, or after the screen went off, brings a new main screen that asks (MainActivity.init())
+    // instead of the screens left open. It is decided when Shelter comes back, on the elapsed
+    // clock, so a timer the sleeping phone held back cannot let it through; a timer also closes
+    // Shelter's screens while it is away, which takes their dialogs with them. Not after leaving
+    // for a system screen Shelter opened a moment before (a permission, a file picker, an
+    // installer) and is still waiting for: its answer must find Shelter's screen still there.
+    // While the lock is on, Shelter's windows stay out of screenshots and the recent apps' pictures.
 
     // Shelter's screens in front: the guarded ones and the set-up wizard
     private static int sShown = 0;
     // When the last of them left (elapsed time); 0 while one is shown
     private static long sAwaySince = 0;
+    private static boolean sScreenWentOff = false;
+    private static boolean sAwayForOperation = false;
+    // A check passed in this process (MainActivity.init()): a settings page brought back by
+    // Android in a new process has had none
+    private static volatile boolean sPassed = false;
+    private static Context sApp = null;
     private static final android.os.Handler sHandler = new android.os.Handler(android.os.Looper.getMainLooper());
-    private static final Runnable sCloseAway = AppLock::closeIfAway;
+    private static final Runnable sCloseAway = AppLock::closeWhileAway;
     private static final java.util.Set<Activity> sGuarded =
             java.util.Collections.newSetFromMap(new java.util.WeakHashMap<>());
 
     public static void install(Application app) {
+        sApp = app;
         try {
             androidx.core.content.ContextCompat.registerReceiver(app, new android.content.BroadcastReceiver() {
                 @Override
                 public void onReceive(Context context, android.content.Intent intent) {
-                    // The phone was put away: close at once (once Shelter's screens have stopped)
-                    sHandler.removeCallbacks(sCloseAway);
-                    sHandler.post(sCloseAway);
+                    // The phone was put away: the next return asks, and the screens close now if
+                    // none is in front any more (otherwise when the last one stops)
+                    sScreenWentOff = true;
+                    if (sShown == 0) {
+                        sHandler.removeCallbacks(sCloseAway);
+                        sHandler.post(sCloseAway);
+                    }
                 }
             }, new android.content.IntentFilter(android.content.Intent.ACTION_SCREEN_OFF),
                     androidx.core.content.ContextCompat.RECEIVER_NOT_EXPORTED);
@@ -92,11 +105,18 @@ public class AppLock {
                 if (!counted(activity)) return;
                 if (sShown++ == 0) {
                     sHandler.removeCallbacks(sCloseAway);
-                    // Back after the grace period without the close having run (the process was
-                    // held still meanwhile): the same, now
                     long away = sAwaySince == 0 ? 0 : SystemClock.elapsedRealtime() - sAwaySince;
+                    boolean screenOff = sScreenWentOff;
+                    boolean forOperation = sAwayForOperation && net.typeblog.shelter.ui.MainActivity.operationPending();
                     sAwaySince = 0;
-                    if (away > GRACE_PERIOD && dueToClose()) sHandler.post(sCloseAway);
+                    sScreenWentOff = false;
+                    sAwayForOperation = false;
+                    if ((screenOff || away > GRACE_PERIOD) && !forOperation && dueToClose()) {
+                        // The screens left open must not show: a new main screen asks instead
+                        DebugLog.d("App lock: back after being away, a new main screen asks");
+                        restartForCheck(activity);
+                        return;
+                    }
                 }
                 if (guarded(activity)) secure(activity);
             }
@@ -107,8 +127,11 @@ public class AppLock {
                 if (--sShown <= 0) {
                     sShown = 0;
                     sAwaySince = SystemClock.elapsedRealtime();
+                    // Left for a system screen Shelter opened a moment ago and is waiting for
+                    sAwayForOperation = net.typeblog.shelter.ui.MainActivity.operationPendingWithin(30_000);
                     sHandler.removeCallbacks(sCloseAway);
-                    sHandler.postDelayed(sCloseAway, GRACE_PERIOD);
+                    if (sScreenWentOff || !interactive()) sHandler.post(sCloseAway);
+                    else sHandler.postDelayed(sCloseAway, GRACE_PERIOD);
                 }
             }
 
@@ -142,9 +165,22 @@ public class AppLock {
         return guarded(activity) || activity instanceof net.typeblog.shelter.ui.SetupWizardActivity;
     }
 
+    // Closing only helps when the next opening really asks: without a screen lock (or before
+    // Android 9) the check lets everyone through, and closing would only lose the page
     private static boolean dueToClose() {
-        return isShelterLocked() && LocalStorageManager.getInstance().getBoolean(LocalStorageManager.PREF_HAS_SETUP)
+        return isShelterLocked() && sApp != null && isAvailable(sApp)
+                && LocalStorageManager.getInstance().getBoolean(LocalStorageManager.PREF_HAS_SETUP)
                 && !sGuarded.isEmpty();
+    }
+
+    private static boolean interactive() {
+        try {
+            android.os.PowerManager power = sApp == null ? null
+                    : (android.os.PowerManager) sApp.getSystemService(Context.POWER_SERVICE);
+            return power == null || power.isInteractive();
+        } catch (RuntimeException e) {
+            return true;
+        }
     }
 
     // While the lock is on: no screenshots, no picture in the recent apps
@@ -152,40 +188,57 @@ public class AppLock {
         if (isShelterLocked()) activity.getWindow().addFlags(WindowManager.LayoutParams.FLAG_SECURE);
     }
 
-    private static void closeIfAway() {
-        if (!dueToClose()) return;
-        boolean screenOff = false;
-        try {
-            android.os.PowerManager power = (android.os.PowerManager) sAnyContext().getSystemService(Context.POWER_SERVICE);
-            screenOff = power != null && !power.isInteractive();
-        } catch (RuntimeException e) {
-            // Treat as on
+    // The lock was just switched on: the screens already open get the flag too
+    public static void secureOpenScreens() {
+        for (Activity a : new java.util.ArrayList<>(sGuarded)) {
+            if (!a.isFinishing() && !a.isDestroyed()) secure(a);
         }
-        // Still in front (and the screen on): nothing to do
-        if (sShown > 0 && !screenOff) return;
-        // A system screen Shelter opened is up: its answer must find Shelter's screen. Look again
-        // later (the operation runs out after a few minutes by itself)
-        if (net.typeblog.shelter.ui.MainActivity.isOperationInProgress()) {
-            sHandler.removeCallbacks(sCloseAway);
+    }
+
+    // A check passed in this process
+    public static void markPassed() {
+        sPassed = true;
+    }
+
+    public static boolean passedHere() {
+        return sPassed;
+    }
+
+    // Away: close Shelter's screens (they take their dialogs with them); the next opening asks
+    private static void closeWhileAway() {
+        if (sShown > 0 || !dueToClose()) return;
+        if (sAwayForOperation && net.typeblog.shelter.ui.MainActivity.operationPending()) {
+            // Waiting for a system screen Shelter opened: look again later
             sHandler.postDelayed(sCloseAway, GRACE_PERIOD);
             return;
         }
-        // With the screen off a shown screen stops a moment later; close once it has
-        if (sShown > 0) {
-            sHandler.removeCallbacks(sCloseAway);
-            sHandler.postDelayed(sCloseAway, 1000);
-            return;
-        }
         DebugLog.d("App lock: Shelter was away, closing its screens (the next opening asks)");
-        sLastUnlock = 0;
+        forget();
         for (Activity a : new java.util.ArrayList<>(sGuarded)) {
             if (!a.isFinishing()) a.finish();
         }
     }
 
-    private static Context sAnyContext() {
-        for (Activity a : sGuarded) return a.getApplicationContext();
-        throw new IllegalStateException("no screen");
+    // Back after being away, but the screens are still there: replace them with a new main
+    // screen, which asks. A settings page reopens after the check (MainActivity.reopenPage()).
+    private static void restartForCheck(Activity started) {
+        forget();
+        try {
+            android.content.Intent intent = new android.content.Intent(started, net.typeblog.shelter.ui.MainScreenActivity.class)
+                    .addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK | android.content.Intent.FLAG_ACTIVITY_CLEAR_TASK
+                            | android.content.Intent.FLAG_ACTIVITY_NO_ANIMATION);
+            for (Activity a : new java.util.ArrayList<>(sGuarded)) {
+                if (!a.isFinishing()) a.finish();
+            }
+            started.startActivity(intent);
+        } catch (RuntimeException e) {
+            DebugLog.e("App lock: could not start a new main screen", e);
+        }
+    }
+
+    private static void forget() {
+        sLastUnlock = 0;
+        sPassed = false;
     }
 
     // Without a screen lock there is nothing to check against

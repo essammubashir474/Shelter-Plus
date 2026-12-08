@@ -5,8 +5,8 @@
     <string name="device_admin_desc">Serviço de isolamento</string>
     <string name="device_admin_explanation">Shelter precisa tornar-se o Administrador do seu dispositivo para poder executar as tarefas de isolamento.</string>
     <string name="notifications_important">Importante (Shelter)</string>
-    <string name="finish_provision_title">Clique aqui para concluir a configuração do Shelter</string>
-    <string name="finish_provision_desc">Parabéns! Você está a um clique para concluir a configuração do Shelter.</string>
+    <string name="finish_provision_title">Toque aqui para terminar de configurar o Shelter Plus</string>
+    <string name="finish_provision_desc">O perfil de trabalho está quase pronto. Toque aqui e o Shelter Plus termina de configurá-lo.</string>
     <string name="service_title">O Shelter Plus está aberto</string>
     <string name="service_desc">Esta notificação some quando você fecha o Shelter Plus.</string>
     <string name="service_auto_freeze_title">Auto-Suspensão pendente</string>

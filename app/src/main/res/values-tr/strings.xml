@@ -60,10 +60,10 @@
     <string name="install_app_to_profile">İş profiline uygulama dosyası yükle</string>
     <string name="batch_operation">Çoklu İşlem</string>
     <string name="install_app_to_profile_success">Uygulama iş profiline yüklendi.</string>
-    <string name="finish_provision_title">Shelter kurulumunu tamamlamak için buraya tıklayın</string>
+    <string name="finish_provision_title">Shelter Plus kurulumunu tamamlamak için buraya dokunun</string>
     <string name="settings_interaction">Etkileşim</string>
     <string name="documents_ui">Dosyalar uygulamasını aç</string>
-    <string name="finish_provision_desc">Tebrikler! Shelter kurulumu bitmek üzere.</string>
+    <string name="finish_provision_desc">İş profili neredeyse hazır. Buraya dokunduğunuzda Shelter Plus kurulumunu tamamlar.</string>
     <string name="service_auto_freeze_now">Şimdi Dondur</string>
     <string name="create_freeze_all_shortcut">\"Listemi dondur\" kısayolu ekle</string>
     <string name="freeze_all">Listemi dondur</string>

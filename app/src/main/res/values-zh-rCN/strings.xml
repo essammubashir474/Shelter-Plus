@@ -25,8 +25,8 @@
 
     <!-- Notifications -->
     <string name="notifications_important">Shelter 重要通知</string>
-    <string name="finish_provision_title">点击这里完成 Shelter 初始化</string>
-    <string name="finish_provision_desc">您距离使用 Shelter 仅有一步之遥。</string>
+    <string name="finish_provision_title">点按这里完成 Shelter Plus 的设置</string>
+    <string name="finish_provision_desc">工作资料快要准备好了。点按这里，Shelter Plus 就会完成设置。</string>
     <string name="service_title">Shelter Plus 已打开</string>
     <string name="service_desc">关闭 Shelter Plus 后，这条通知会消失。</string>
     <string name="service_auto_freeze_title">自动冻结等待中</string>

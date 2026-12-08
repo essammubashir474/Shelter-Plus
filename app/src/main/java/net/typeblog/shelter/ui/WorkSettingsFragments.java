@@ -373,10 +373,10 @@ public class WorkSettingsFragments {
         }
 
         // Whether Android's notification access screen lets the user allow Shelter's listener in
-        // the work profile: Android 8 to 11 (Android 7 lists the personal side's entries there,
-        // and from Android 12 on the screen refuses work profile apps)
+        // the work profile: on no version tested. Android 7 to 9 list the personal side's entries
+        // there, and Android 10 and later close the screen for work profile apps.
         static boolean workListenerScreenWorks() {
-            return android.os.Build.VERSION.SDK_INT >= 26 && android.os.Build.VERSION.SDK_INT < 31;
+            return false;
         }
 
         // A few features need a special access for the Shelter inside the work profile ("usage",
@@ -425,8 +425,14 @@ public class WorkSettingsFragments {
                 // (Android 7). Only Shizuku can allow it there.
                 new AlertDialog.Builder(requireContext())
                         .setMessage(getString(R.string.notif_access_work_blocked, getString(R.string.settings_shizuku_clone)))
-                        .setPositiveButton(R.string.settings, (dialog, which) ->
-                                ((SettingsActivity) requireActivity()).openPage(new SettingsFragment()))
+                        .setPositiveButton(R.string.settings, (dialog, which) -> {
+                            // All settings, scrolled to the Shizuku switch
+                            SettingsFragment page = new SettingsFragment();
+                            Bundle at = new Bundle();
+                            at.putInt(SearchPage.ARG_HIGHLIGHT, R.string.settings_shizuku_clone);
+                            page.setArguments(at);
+                            ((SettingsActivity) requireActivity()).openPage(page);
+                        })
                         .setNegativeButton(android.R.string.cancel, null)
                         .show();
                 return;
@@ -2067,6 +2073,7 @@ public class WorkSettingsFragments {
                 net.typeblog.shelter.util.AppLock.authenticate(requireActivity(),
                         getString(R.string.app_lock_title), () -> {
                             net.typeblog.shelter.util.LocalStorageManager.getInstance().setBoolean(pref, enabled);
+                            if (enabled) net.typeblog.shelter.util.AppLock.secureOpenScreens();
                             lock.setChecked(enabled);
                         }, () -> {
                         });

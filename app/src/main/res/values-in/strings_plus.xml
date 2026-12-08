@@ -443,6 +443,7 @@
     <string name="notif_access_give">Beri Shelter akses notifikasi di profil kerja</string>
     <string name="notif_access_desc">Jika Shizuku berjalan, Shelter melakukannya sendiri</string>
     <string name="notif_access_explain">Di layar berikutnya, aktifkan \"Shelter Plus: notifikasi kerja\" (yang berlencana kerja).</string>
+    <string name="notif_access_work_blocked">Di ponsel ini, Android tidak mengizinkan Anda memberi akses notifikasi ke aplikasi di profil kerja. Shelter Plus bisa memberikannya sendiri dengan Shizuku: aktifkan \"%1$s\" di Pengaturan, lalu coba lagi.</string>
     <string name="notif_watch">Di jam tangan dan mobil Anda</string>
     <string name="notif_relay">Tampilkan notifikasi kerja di profil pribadi</string>
     <string name="notif_relay_desc">Aplikasi jam tangan, aplikasi mobil, dan pembaca lain di profil pribadi juga akan melihatnya. Mengetuk salah satunya akan membuka aplikasi kerja.</string>

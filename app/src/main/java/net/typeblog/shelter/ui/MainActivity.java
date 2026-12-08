@@ -102,17 +102,30 @@ public class MainActivity extends AppCompatActivity {
     private static volatile long sOperationStartedAt = -1;
     private static volatile long sOperationEndedAt = -1;
 
+    // On the elapsed clock: setting the phone's date back must not change how long they last
     static void beginOperation() {
-        sOperationStartedAt = System.currentTimeMillis();
+        sOperationStartedAt = android.os.SystemClock.elapsedRealtime();
     }
 
     static void endOperation() {
-        if (sOperationStartedAt != -1) sOperationEndedAt = System.currentTimeMillis();
+        if (sOperationStartedAt != -1) sOperationEndedAt = android.os.SystemClock.elapsedRealtime();
         sOperationStartedAt = -1;
     }
 
+    // A system screen Shelter opened and is still waiting for (not ended, not timed out)
+    public static boolean operationPending() {
+        long startedAt = sOperationStartedAt;
+        return startedAt != -1 && android.os.SystemClock.elapsedRealtime() - startedAt < OPERATION_TIMEOUT;
+    }
+
+    // The same, opened in the last ms milliseconds
+    public static boolean operationPendingWithin(long ms) {
+        long startedAt = sOperationStartedAt;
+        return startedAt != -1 && android.os.SystemClock.elapsedRealtime() - startedAt < Math.min(ms, OPERATION_TIMEOUT);
+    }
+
     public static boolean isOperationInProgress() {
-        long now = System.currentTimeMillis();
+        long now = android.os.SystemClock.elapsedRealtime();
         long startedAt = sOperationStartedAt;
         long endedAt = sOperationEndedAt;
         return (startedAt != -1 && now - startedAt < OPERATION_TIMEOUT)
@@ -227,6 +240,7 @@ public class MainActivity extends AppCompatActivity {
             return;
         }
         mUnlocked = true;
+        net.typeblog.shelter.util.AppLock.markPassed();
         if (mStorage.getBoolean(LocalStorageManager.PREF_IS_SETTING_UP) && !Utility.isWorkProfileAvailable(this)) {
             // System has already finished provisioning, but Shelter still
             // needs to be brought up inside the work profile
@@ -1024,7 +1038,14 @@ public class MainActivity extends AppCompatActivity {
                     "shelter-freeze-all", getString(R.string.freeze_all_shortcut));
             return true;
         } else if (itemId == R.id.main_menu_install_app_to_profile) {
-            mSelectApk.launch(null);
+            // Shelter waits for the picker's answer (Shelter's lock and onTrimMemory too)
+            beginOperation();
+            try {
+                mSelectApk.launch(null);
+            } catch (RuntimeException e) {
+                endOperation();
+                Toast.makeText(this, R.string.settings_screen_unavailable, Toast.LENGTH_LONG).show();
+            }
             return true;
         } else if (itemId == R.id.main_menu_show_all) {
             Runnable update = () -> {
@@ -1056,6 +1077,7 @@ public class MainActivity extends AppCompatActivity {
     }
 
     private void onApkSelected(Uri uri) {
+        endOperation();
         if (uri == null) return;
         String name = net.typeblog.shelter.util.ApkInstaller.displayName(this, uri);
         boolean bundle = net.typeblog.shelter.util.ApkInstaller.isBundle(name);
@@ -1072,6 +1094,7 @@ public class MainActivity extends AppCompatActivity {
                 Toast.makeText(this, R.string.work_profile_unreachable, Toast.LENGTH_LONG).show();
                 return;
             }
+            beginOperation();
             net.typeblog.shelter.util.ApkInstaller.install(this, uri, userId, () -> {
                 try {
                     mServiceWork.setShellAccessAllowed(true);
@@ -1079,6 +1102,14 @@ public class MainActivity extends AppCompatActivity {
                     DebugLog.e("Could not prepare the work profile for Shizuku", e);
                 }
             }, (success, message) -> {
+                endOperation();
+                if (isFinishing() || isDestroyed()) {
+                    // This screen was closed meanwhile: no window for a dialog, a toast says it
+                    android.content.Context app = getApplicationContext();
+                    Toast.makeText(app, success ? app.getString(R.string.install_app_to_profile_success)
+                            : app.getString(R.string.apk_install_failed) + ": " + message, Toast.LENGTH_LONG).show();
+                    return;
+                }
                 if (success) {
                     Toast.makeText(this, R.string.install_app_to_profile_success, Toast.LENGTH_LONG).show();
                     LocalBroadcastManager.getInstance(this)

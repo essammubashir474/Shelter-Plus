@@ -443,6 +443,7 @@
     <string name="notif_access_give">授予 Shelter 工作资料中的通知使用权</string>
     <string name="notif_access_desc">Shizuku 运行时，Shelter 会自行完成</string>
     <string name="notif_access_explain">在下一个界面中，开启「Shelter Plus：工作通知」（带工作标志的那个）。</string>
+    <string name="notif_access_work_blocked">在这部手机上，Android 不允许你为工作资料中的应用开启通知使用权。Shelter Plus 可以通过 Shizuku 自行授予：请在设置中开启「%1$s」，然后重试。</string>
     <string name="notif_watch">在手表和车机上</string>
     <string name="notif_relay">在个人资料中显示工作通知</string>
     <string name="notif_relay_desc">这样手表应用、车载应用和个人资料中其他读取通知的应用也能看到它们。点按通知会打开对应的工作应用。</string>

@@ -436,6 +436,7 @@
     <string name="notif_access_give">Надати Shelter доступ до сповіщень у робочому профілі</string>
     <string name="notif_access_desc">Якщо запущено Shizuku, Shelter зробить це сам</string>
     <string name="notif_access_explain">На наступному екрані ввімкніть «Shelter Plus: робочі сповіщення» (той пункт, що з робочою позначкою).</string>
+    <string name="notif_access_work_blocked">На цьому телефоні Android не дозволяє надати програмам у робочому профілі доступ до сповіщень. Shelter Plus може надати його сам через Shizuku: увімкніть «%1$s» в Налаштуваннях і спробуйте ще раз.</string>
     <string name="notif_watch">На годиннику й в авто</string>
     <string name="notif_relay">Показувати робочі сповіщення в особистому профілі</string>
     <string name="notif_relay_desc">Тоді їх бачать і програми для годинників, автомобілів та інші програми особистого профілю, що читають сповіщення. Дотик до сповіщення відкриває робочу програму.</string>

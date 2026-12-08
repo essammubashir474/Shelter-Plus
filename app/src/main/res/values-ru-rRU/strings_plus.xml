@@ -436,6 +436,7 @@
     <string name="notif_access_give">Дать Shelter доступ к уведомлениям в рабочем профиле</string>
     <string name="notif_access_desc">Если работает Shizuku, Shelter сделает это сам</string>
     <string name="notif_access_explain">На следующем экране включите «Shelter Plus: рабочие уведомления» (тот, что с пометкой рабочего профиля).</string>
+    <string name="notif_access_work_blocked">На этом телефоне Android не позволяет разрешить приложениям в рабочем профиле доступ к уведомлениям. Shelter Plus может выдать его сам через Shizuku: включите «%1$s» в настройках и попробуйте снова.</string>
     <string name="notif_watch">На часах и в машине</string>
     <string name="notif_relay">Показывать рабочие уведомления в личном профиле</string>
     <string name="notif_relay_desc">Тогда их увидят и приложения для часов, автомобиля и другие приложения личного профиля, читающие уведомления. Нажатие на уведомление открывает рабочее приложение.</string>

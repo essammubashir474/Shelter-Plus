@@ -43,6 +43,8 @@ PATTERNS = [
     # link(group, R.string.title, R.string.summary, icon, Page.class, R.string.section)
     re.compile(r"\blink\(\s*(\w+),\s*" + S + r",\s*" + ARG),
     re.compile(r"addEntrySwitch\(\s*(\w+),\s*[^,]+,\s*\"[^\"]*\",\s*\w+,\s*" + S + r",\s*" + ARG),
+    # addLockSwitch(section, AppLock.PREF_..., R.string.title, R.string.summary, short)
+    re.compile(r"addLockSwitch\(\s*(\w+),\s*[^,]+,\s*" + S + r",\s*" + ARG),
     # ExposurePage: contactsApps(section, chosen, "argument", R.string.title, R.string.summary)
     re.compile(r"\bcontactsApps\(\s*(\w+),\s*[^,]+,\s*\"[^\"]*\",\s*" + S + r",\s*" + ARG),
     # A needs() row that replaced an old row keeps the old title for the search (no summary):

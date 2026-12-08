@@ -428,6 +428,7 @@
     <string name="notif_access_give">Shelter\'a iş profilinde bildirim erişimi verin</string>
     <string name="notif_access_desc">Shizuku çalışıyorsa Shelter bunu kendisi yapar</string>
     <string name="notif_access_explain">Sonraki ekranda \"Shelter Plus: iş bildirimleri\" seçeneğini açın (iş rozetli olanı).</string>
+    <string name="notif_access_work_blocked">Bu telefonda Android, iş profilindeki uygulamalara bildirim erişimi vermenize izin vermiyor. Shelter Plus bu erişimi Shizuku ile kendisi verebilir: Ayarlar\'da \"%1$s\" seçeneğini açın ve yeniden deneyin.</string>
     <string name="notif_watch">Saatinizde ve aracınızda</string>
     <string name="notif_relay">İş bildirimlerini kişisel profilde göster</string>
     <string name="notif_relay_desc">Böylece saat uygulamaları, araç uygulamaları ve kişisel profildeki diğer okuyucular da onları görür. Birine dokunmak iş uygulamasını açar.</string>

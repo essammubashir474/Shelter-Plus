@@ -29,8 +29,8 @@
     <string name="setup_wizard_action_required">Satu langkah lagi</string>
     <string name="setup_wizard_action_required_text">Shelter Plus telah memasang notifikasi di ponsel Anda. Ketuk notifikasi itu untuk menyelesaikan penyiapan.\n\nTidak ada notifikasi? Pastikan Jangan Ganggu nonaktif, lalu tarik ke bawah panel notifikasi.\n\nUntuk memulai dari awal, hapus penyimpanan Shelter Plus di Setelan ponsel.</string>
     <string name="notifications_important">Shelter Penting</string>
-    <string name="finish_provision_title">Klik di sini untuk menyelesaikan penyiapan Shelter</string>
-    <string name="finish_provision_desc">Selamat! Anda hanya perlu satu klik untuk menyelesaikan penyiapan Shelter.</string>
+    <string name="finish_provision_title">Ketuk di sini untuk menyelesaikan penyiapan Shelter Plus</string>
+    <string name="finish_provision_desc">Profil kerja hampir siap. Ketuk di sini dan Shelter Plus akan menyelesaikan penyiapannya.</string>
     <string name="service_title">Shelter Plus sedang terbuka</string>
     <string name="service_desc">Notifikasi ini hilang saat Anda menutup Shelter Plus.</string>
     <string name="service_auto_freeze_title">Pembekuan otomatis tertunda</string>

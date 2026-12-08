@@ -8,13 +8,13 @@
     <string name="device_admin_desc">Servicio de aislamiento de aplicaciones</string>
     <string name="device_admin_explanation">Shelter necesita convertirse en el administrador del dispositivo para realizar tareas de aislamiento.</string>
     <string name="notifications_important">Importante</string>
-    <string name="finish_provision_title">Haz click aquí para finalizar la configuración de Shelter</string>
+    <string name="finish_provision_title">Toca aquí para terminar de configurar Shelter Plus</string>
     <string name="show_all_warning">Manipular aplicaciones ocultas en la lista podría causar fallos y toda clase de comportamientos inesperados. Sin embargo, esta característica podría ser de utilidad cuando las ROMs personalizadas del fabricante no habilitan todas las aplicaciones del sistema necesarias dentro del perfil de trabajo por defecto. Si continuas, estas por tu cuenta.</string>
     <string name="documents_ui">Abrir la app Archivos</string>
     <string name="settings">Ajustes</string>
     <string name="settings_interaction">Interacción</string>
     <string name="settings_cross_profile_file_chooser">Pasarela de archivos</string>
-    <string name="finish_provision_desc">¡Enhorabuena! Estás a un toque de terminar la configuración de Shelter.</string>
+    <string name="finish_provision_desc">El perfil de trabajo está casi listo. Toca aquí y Shelter Plus terminará de configurarlo.</string>
     <string name="provision_finished">Tu perfil de trabajo está listo. Si Shelter Plus no se abre solo, ábrelo desde tu pantalla de inicio.</string>
     <string name="msg_device_unsupported">Permiso denegado o dispositivo no soportado</string>
     <string name="work_profile_not_found">El perfil de trabajo ya no está. Abre Shelter Plus para configurarlo de nuevo.</string>

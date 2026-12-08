@@ -488,6 +488,7 @@ public class ModesPage extends PlusPage {
         // Kids mode locks Shelter itself
         if (result.getBoolean("kids")) {
             LocalStorageManager.getInstance().setBoolean(AppLock.PREF_LOCK_SHELTER, true);
+            AppLock.secureOpenScreens();
         }
         applyPersonal(f, result.getStringArray("personalOn"), result.getStringArray("personalOff"));
         // What the mode changes on the phone (ringer, Do Not Disturb, brightness, media volume)

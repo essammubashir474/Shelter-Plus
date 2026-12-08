@@ -678,6 +678,8 @@ final class SettingsIndex {
             new Entry("WorkSettingsFragments$SecurityFragment", R.string.rescue, R.string.rescue_desc, R.string.settings_page_security, R.string.category_profile),
             new Entry("WorkSettingsFragments$SecurityFragment", R.string.security_delete_profile, R.string.security_delete_profile_desc, R.string.settings_page_security, R.string.category_profile),
             new Entry("WorkSettingsFragments$SecurityFragment", R.string.category_shelter_itself, 0, R.string.settings_page_security, 0),
+            new Entry("WorkSettingsFragments$SecurityFragment", R.string.app_lock_shelter, R.string.app_lock_shelter_desc, R.string.settings_page_security, R.string.category_shelter_itself),
+            new Entry("WorkSettingsFragments$SecurityFragment", R.string.app_lock_launch, R.string.app_lock_launch_desc, R.string.settings_page_security, R.string.category_shelter_itself),
             new Entry("WorkSettingsFragments$SecurityFragment", R.string.disguise, 0, R.string.settings_page_security, R.string.category_shelter_itself),
             new Entry("WorkSettingsFragments$SecurityFragment", R.string.uninstall_guard, 0, R.string.settings_page_security, R.string.category_shelter_itself),
             new Entry("WorkSettingsFragments$NetworkFragment", R.string.category_internet, 0, R.string.settings_page_network, 0),
