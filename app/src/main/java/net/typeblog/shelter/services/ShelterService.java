@@ -129,7 +129,8 @@ public class ShelterService extends Service {
                             // A built-in app the user copied here (Plus.copiedBuiltIn()): the
                             // widget and the work folders show it, as the Plus tab counts it
                             boolean copied = isSystem && (it.flags & ApplicationInfo.FLAG_UPDATED_SYSTEM_APP) == 0
-                                    && net.typeblog.shelter.plus.Plus.cameAfterProfile(ShelterService.this, firstInstall);
+                                    && net.typeblog.shelter.plus.Plus.cameAfterProfile(ShelterService.this, firstInstall)
+                                    && (isHidden || mPackageManager.getLaunchIntentForPackage(it.packageName) != null);
                             list.add(new ApplicationInfoWrapper(it)
                                     .loadLabel(mPackageManager, it)
                                     .setHidden(isHidden)

@@ -239,15 +239,7 @@ public class AppListFragment extends BaseFragment {
         applySortAndFilter();
         mAdapter.setStyle(mIsRemote, ListStyle.grid(), ListStyle.compact(), ListStyle.simple());
         mList.setAdapter(mAdapter);
-        int widthDp = getResources().getConfiguration().screenWidthDp;
-        if (ListStyle.grid()) {
-            mList.setLayoutManager(new androidx.recyclerview.widget.GridLayoutManager(getActivity(), Math.max(3, widthDp / 100)));
-        } else if (widthDp >= 600) {
-            // Tablets and unfolded foldables: two columns of rows
-            mList.setLayoutManager(new androidx.recyclerview.widget.GridLayoutManager(getActivity(), 2));
-        } else {
-            mList.setLayoutManager(new LinearLayoutManager(getActivity()));
-        }
+        applyLayoutManager(getResources().getConfiguration().screenWidthDp);
         mList.setHasFixedSize(true);
         // Room for the floating tab bar: the list scrolls on underneath it
         mList.setClipToPadding(false);
@@ -1176,6 +1168,29 @@ public class AppListFragment extends BaseFragment {
         } catch (RemoteException | RuntimeException e) {
             DebugLog.e("Could not update the widget data", e);
         }
+    }
+
+    // Columns for this width. Turning the phone no longer rebuilds the screen (manifest), so
+    // onConfigurationChanged() sets them again
+    private int mLayoutWidthDp = -1;
+
+    private void applyLayoutManager(int widthDp) {
+        if (mList == null || widthDp == mLayoutWidthDp) return;
+        mLayoutWidthDp = widthDp;
+        if (ListStyle.grid()) {
+            mList.setLayoutManager(new androidx.recyclerview.widget.GridLayoutManager(getActivity(), Math.max(3, widthDp / 100)));
+        } else if (widthDp >= 600) {
+            // Tablets and unfolded foldables: two columns of rows
+            mList.setLayoutManager(new androidx.recyclerview.widget.GridLayoutManager(getActivity(), 2));
+        } else {
+            mList.setLayoutManager(new LinearLayoutManager(getActivity()));
+        }
+    }
+
+    @Override
+    public void onConfigurationChanged(@NonNull android.content.res.Configuration newConfig) {
+        super.onConfigurationChanged(newConfig);
+        applyLayoutManager(newConfig.screenWidthDp);
     }
 
     private static String[] packagesOf(List<ApplicationInfoWrapper> apps) {

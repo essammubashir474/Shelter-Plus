@@ -236,9 +236,16 @@ public final class PlusCommands {
                 return Focus.startSession(context, args.getInt("minutes"), args.getStringArray("packages"));
             case F_END:
                 return Focus.endSession(context, false);
-            case F_BEDTIME_SKIP:
-                Plus.store().setString(Focus.PREF_BEDTIME_SKIP, args.getBoolean("skip") ? Plus.today() : "");
+            case F_BEDTIME_SKIP: {
+                if (!args.getBoolean("skip")) {
+                    Plus.store().remove(Focus.S_BEDTIME_SKIP_AT);
+                    return ok();
+                }
+                long next = FreezeAutomation.nextScheduledFreeze();
+                if (next < 0) return error("No bedtime is set");
+                Plus.store().setLong(Focus.S_BEDTIME_SKIP_AT, next);
                 return ok();
+            }
             case F_UNUSED:
                 return Focus.unused(context, args.getInt("days", 30));
             case F_USAGE:

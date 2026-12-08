@@ -52,7 +52,9 @@ public class GuideGoalPage extends PlusPage {
     @Override
     protected int[] openSections() {
         if (mGoal.isEmpty()) return new int[]{R.string.guide_goal_yours};
-        return new int[]{R.string.guide_goal_next, R.string.guide_goal_steps, R.string.guide_goal_optional};
+        // The glossary row's own section (hub_help) stays in view too
+        return new int[]{R.string.guide_goal_next, R.string.guide_goal_steps, R.string.guide_goal_optional,
+                R.string.hub_help};
     }
 
     @Override
@@ -621,7 +623,8 @@ public class GuideGoalPage extends PlusPage {
         // this section: a row of its own at the end of the page was drawn inside the card of
         // the steps above it, as if it were one more step
         if (!Arrays.asList(steps(goal)).contains("help")) {
-            item(yours, getString(R.string.term_title), getString(R.string.term_title_desc),
+            PreferenceCategory words = section(screen, R.string.hub_help);
+            item(words, getString(R.string.term_title), getString(R.string.term_title_desc),
                     R.drawable.ic_p_help, this::showGlossary);
         }
     }

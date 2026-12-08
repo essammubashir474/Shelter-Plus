@@ -151,7 +151,9 @@ public final class Plus {
                 // A built-in app counts only if the user copied it here (copiedBuiltIn())
                 if (start <= 0 || !cameAfterProfile(context, pkg.firstInstallTime)) continue;
                 if (launchable == null) launchable = launchablePackages(pm);
-                if (!launchable.contains(info.packageName) && !isFrozen(context, info.packageName)) continue;
+                // (An empty set means Android could not be asked: then they stay listed)
+                if (!launchable.isEmpty() && !launchable.contains(info.packageName)
+                        && !isFrozen(context, info.packageName)) continue;
             }
             result.add(info);
         }
@@ -162,8 +164,10 @@ public final class Plus {
     private static Set<String> launchablePackages(PackageManager pm) {
         Set<String> pkgs = new HashSet<>();
         try {
+            // Also apps switched off for a while: switching one off and on is not a new copy
             for (android.content.pm.ResolveInfo r : pm.queryIntentActivities(
-                    new Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_LAUNCHER), 0)) {
+                    new Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_LAUNCHER),
+                    PackageManager.MATCH_DISABLED_COMPONENTS | PackageManager.MATCH_DISABLED_UNTIL_USED_COMPONENTS)) {
                 if (r.activityInfo != null) pkgs.add(r.activityInfo.packageName);
             }
         } catch (RuntimeException e) {

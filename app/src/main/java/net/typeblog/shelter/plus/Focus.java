@@ -41,7 +41,16 @@ public final class Focus {
     static final String PREF_FOCUS_FROZEN = "plus_focus_frozen";
     static final String PREF_FOCUS_START = "plus_focus_start";
     static final String PREF_FRICTION = "plus_friction";
-    public static final String PREF_BEDTIME_SKIP = "plus_bedtime_skip"; // date (Plus.today()) to skip
+    public static final String PREF_BEDTIME_SKIP = "plus_bedtime_skip"; // date (Plus.today()) to skip (up to 2.1.0)
+    // The bedtime freeze to skip: its moment (FreezeAutomation.nextScheduledFreeze()). A date was
+    // wrong for a bedtime after midnight, or for an alarm that came after midnight.
+    public static final String S_BEDTIME_SKIP_AT = "plus_state_bedtime_skip_at";
+    public static final long SKIP_WINDOW_MS = 3 * 60 * 60 * 1000L;
+
+    public static boolean bedtimeSkipped() {
+        long at = Plus.store().getLong(S_BEDTIME_SKIP_AT, 0);
+        return at > 0 && System.currentTimeMillis() < at + SKIP_WINDOW_MS;
+    }
     static final String PREF_WEEKLY = "plus_weekly_report";
     static final String PREF_CAL_MODE = "plus_calendar_mode";
     static final String PREF_CAL_PREVIOUS = "plus_calendar_previous";
@@ -752,7 +761,7 @@ public final class Focus {
         result.putStringArray("limitedToday", Plus.toArray(Plus.getSet(PREF_LIMITED)));
         result.putLong("focusUntil", sessionUntil());
         result.putStringArray("friction", Plus.toArray(Plus.getSet(PREF_FRICTION)));
-        result.putBoolean("bedtimeSkipped", Plus.today().equals(Plus.store().getString(PREF_BEDTIME_SKIP, "")));
+        result.putBoolean("bedtimeSkipped", bedtimeSkipped());
         result.putBoolean("weekly", Plus.store().getBoolean(PREF_WEEKLY, false));
         result.putString("calendarMode", Plus.store().getString(PREF_CAL_MODE, ""));
         result.putBoolean("usageAccess", Utility.checkUsageStatsPermission(context));

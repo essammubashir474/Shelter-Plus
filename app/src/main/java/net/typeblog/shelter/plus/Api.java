@@ -440,6 +440,16 @@ public final class Api {
     public static void sendResult(Context context, String command, String requestId, Bundle result,
                                   boolean isPrivate, String caller) {
         if (result == null) result = PlusCommands.error("No answer");
+        if (!isPrivate && !receiversRestricted() && SECRET_ANSWERS.contains(command)) {
+            // The Emergencies status would tell every app what the secret events no longer do
+            // (an emergency code typed, border mode on, wrong unlocks, the dial code that opens a
+            // hidden Shelter): only chosen apps get it; everyone else gets "ok" and "hidden"
+            Bundle kept = new Bundle();
+            kept.putBoolean("ok", result.getBoolean("ok", false));
+            if (result.containsKey("error")) kept.putString("error", result.getString("error"));
+            kept.putBoolean("hidden", true);
+            result = kept;
+        }
         Intent out = new Intent(ACTION_RESULT);
         flatten(out, result);
         out.putExtra(EXTRA_COMMAND, command);
@@ -541,6 +551,11 @@ public final class Api {
     // These go only to the apps the user chose (receivers), never to everyone, and when no app
     // is chosen they are not sent and nothing shows. (The answers to a check an automation app
     // asked for, exposure_checked and stalkerware_checked, follow the usual rules.)
+    // Answers that say the same as those events: with "everyone" they carry only "ok" and
+    // "hidden"; the apps chosen under "Only the apps I choose" get the whole answer
+    private static final Set<String> SECRET_ANSWERS = new HashSet<>(java.util.Arrays.asList(
+            FeatSafety.GET, FeatSafety.M_GET));
+
     private static final Set<String> SECRET_EVENTS = new HashSet<>(java.util.Arrays.asList(
             "duress_code", "panic", "intruder", "safety_reaction", "safety_wipe", "deadman_warning",
             "border_mode", "repair_mode", "exposure_alert"));

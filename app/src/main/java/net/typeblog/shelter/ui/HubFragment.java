@@ -254,6 +254,18 @@ public class HubFragment extends Fragment {
     // HEADER, Notice, Integer (the title of the big cards), Card (big), Group, Row
     private final List<Object> mRows = new ArrayList<>();
     private RecyclerView mList;
+    private GridLayoutManager mLayout;
+
+    private static int columns(android.content.res.Configuration config) {
+        return config.screenWidthDp >= 600 ? 3 : 2;
+    }
+
+    // Turning the phone no longer rebuilds the screen (manifest): the columns follow the width
+    @Override
+    public void onConfigurationChanged(@NonNull android.content.res.Configuration newConfig) {
+        super.onConfigurationChanged(newConfig);
+        if (mLayout != null) mLayout.setSpanCount(columns(newConfig));
+    }
     private Bundle mSummary = null;
     private boolean mSummaryLoaded = false;
     // What the rows were built for (simple view, goal, the card under the header)
@@ -396,12 +408,12 @@ public class HubFragment extends Fragment {
         View view = inflater.inflate(R.layout.fragment_hub, container, false);
         mList = view.findViewById(R.id.hub_list);
         buildRows();
-        int columns = getResources().getConfiguration().screenWidthDp >= 600 ? 3 : 2;
-        GridLayoutManager layout = new GridLayoutManager(requireContext(), columns);
+        GridLayoutManager layout = new GridLayoutManager(requireContext(), columns(getResources().getConfiguration()));
+        mLayout = layout;
         layout.setSpanSizeLookup(new GridLayoutManager.SpanSizeLookup() {
             @Override
             public int getSpanSize(int position) {
-                return position < mRows.size() && mRows.get(position) instanceof Card ? 1 : columns;
+                return position < mRows.size() && mRows.get(position) instanceof Card ? 1 : layout.getSpanCount();
             }
         });
         mList.setLayoutManager(layout);

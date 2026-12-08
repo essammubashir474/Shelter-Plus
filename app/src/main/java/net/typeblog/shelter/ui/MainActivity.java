@@ -111,6 +111,12 @@ public class MainActivity extends AppCompatActivity {
         sOperationStartedAt = -1;
     }
 
+    // A system screen Shelter opened in the last ms milliseconds and is not back from yet
+    public static boolean operationStartedWithin(long ms) {
+        long startedAt = sOperationStartedAt;
+        return startedAt != -1 && System.currentTimeMillis() - startedAt < ms;
+    }
+
     public static boolean isOperationInProgress() {
         long now = System.currentTimeMillis();
         long startedAt = sOperationStartedAt;
@@ -352,11 +358,6 @@ public class MainActivity extends AppCompatActivity {
 
         if (isWorkModeDisabled()) {
             // The user has been asked to turn work apps on; repeating would just nag
-            return false;
-        }
-
-        if (Utility.lockedWorkProfile(this) != null) {
-            // Locked until the work PIN is entered: repeating cannot help (showWorkProfileLocked())
             return false;
         }
 

@@ -40,52 +40,100 @@ public class AppLock {
     }
 
     // ---- asking again when Shelter comes back ----
-    // The main screen asked once per screen: back from the home screen or the recent apps,
-    // even an hour later, Shelter showed everything without asking. Now, when none of Shelter's
-    // screens was on view for longer than the grace period, the screen that comes back is
-    // covered and asks first. Not after a system screen Shelter opened itself (a permission, a
-    // file picker: MainActivity.isOperationInProgress()), and not for a rotation.
+    // The main screen asked once per screen: back from the home screen or the recent apps, even
+    // an hour later, Shelter showed everything without asking. Now Shelter asks again when none
+    // of its screens was in front for longer than the grace period, or the phone's screen went
+    // off meanwhile. Until the check passes, every screen of Shelter stays covered: also one
+    // opened on top of it meanwhile, or rebuilt (dark mode, a fold). While the lock is on, its
+    // windows are kept out of screenshots and of the pictures in the recent apps. It does not ask
+    // after a system screen Shelter opened itself a moment before (a permission, a file picker),
+    // nor for a rotation, and it asks only on a screen that is really in front (not one that only
+    // shows behind a work app being opened).
+
+    // Shelter's screens in front: the guarded ones and the set-up wizard (which never asks)
     private static int sShown = 0;
-    // When the last of Shelter's screens left the view (elapsed time); 1 until one was shown, so
-    // a page opened from outside (a notification, a tile) in a new process asks too
+    // When the last of them left (elapsed time); 1 until one was shown, so that a page opened
+    // from outside (a notification, a tile) in a new process asks too; 0 while one is shown
     private static long sAwaySince = 1;
+    private static boolean sScreenOffWhileAway = false;
+    private static boolean sAwayForOperation = false;
+    // The check is due: guarded screens stay covered until it passes
+    private static boolean sLocked = false;
+    // The prompt showing now: each authenticate() gets a new number, older answers are ignored
+    private static int sPromptSeq = 0;
     private static boolean sPrompting = false;
+    private static Activity sResumed = null;
+    private static final java.util.Set<Activity> sGuarded =
+            java.util.Collections.newSetFromMap(new java.util.WeakHashMap<>());
 
     public static void install(Application app) {
+        try {
+            androidx.core.content.ContextCompat.registerReceiver(app, new android.content.BroadcastReceiver() {
+                @Override
+                public void onReceive(Context context, android.content.Intent intent) {
+                    // Shelter's screens stop with the screen: the next time they show is a return
+                    sScreenOffWhileAway = true;
+                }
+            }, new android.content.IntentFilter(android.content.Intent.ACTION_SCREEN_OFF),
+                    androidx.core.content.ContextCompat.RECEIVER_NOT_EXPORTED);
+        } catch (RuntimeException e) {
+            DebugLog.e("App lock: could not watch the screen going off", e);
+        }
         app.registerActivityLifecycleCallbacks(new Application.ActivityLifecycleCallbacks() {
             @Override
-            public void onActivityStarted(Activity activity) {
-                if (!guarded(activity)) return;
-                sShown++;
-                if (sShown != 1) return;
-                long away = sAwaySince == 0 ? 0 : SystemClock.elapsedRealtime() - sAwaySince;
-                sAwaySince = 0;
-                if (away > GRACE_PERIOD && isShelterLocked() && !recentlyUnlocked() && !sPrompting
-                        && !net.typeblog.shelter.ui.MainActivity.isOperationInProgress()
-                        && !net.typeblog.shelter.ui.MainActivity.asksItself(activity)) {
-                    relock(activity);
-                }
-            }
-
-            @Override
-            public void onActivityStopped(Activity activity) {
-                if (!guarded(activity)) return;
-                if (--sShown <= 0) {
-                    sShown = 0;
-                    sAwaySince = SystemClock.elapsedRealtime();
-                }
-            }
-
-            @Override
             public void onActivityCreated(Activity activity, Bundle savedInstanceState) {
+                if (!guarded(activity)) return;
+                sGuarded.add(activity);
+                secure(activity);
+            }
+
+            @Override
+            public void onActivityStarted(Activity activity) {
+                if (!counted(activity)) return;
+                if (sShown++ == 0) {
+                    long away = sAwaySince == 0 ? 0 : SystemClock.elapsedRealtime() - sAwaySince;
+                    boolean screenOff = sScreenOffWhileAway;
+                    boolean forOperation = sAwayForOperation;
+                    sAwaySince = 0;
+                    sScreenOffWhileAway = false;
+                    sAwayForOperation = false;
+                    if (isShelterLocked() && hasSetup() && !recentlyUnlocked()
+                            && (screenOff || (away > GRACE_PERIOD && !forOperation))
+                            && !net.typeblog.shelter.ui.MainActivity.asksItself(activity)) {
+                        DebugLog.d("App lock: Shelter was away, asking again");
+                        sLocked = true;
+                    }
+                }
+                if (!guarded(activity)) return;
+                secure(activity);
+                if (sLocked) cover(activity);
             }
 
             @Override
             public void onActivityResumed(Activity activity) {
+                if (!guarded(activity)) return;
+                sResumed = activity;
+                if (sLocked) {
+                    cover(activity);
+                    if (!sPrompting) ask(activity);
+                }
             }
 
             @Override
             public void onActivityPaused(Activity activity) {
+                if (sResumed == activity) sResumed = null;
+            }
+
+            @Override
+            public void onActivityStopped(Activity activity) {
+                if (!counted(activity)) return;
+                if (--sShown <= 0) {
+                    sShown = 0;
+                    sAwaySince = SystemClock.elapsedRealtime();
+                    // Left for a system screen Shelter opened a moment ago: coming back from it
+                    // is not a return (unless the screen goes off meanwhile)
+                    sAwayForOperation = net.typeblog.shelter.ui.MainActivity.operationStartedWithin(30_000);
+                }
             }
 
             @Override
@@ -94,6 +142,8 @@ public class AppLock {
 
             @Override
             public void onActivityDestroyed(Activity activity) {
+                sGuarded.remove(activity);
+                if (sResumed == activity) sResumed = null;
             }
         });
     }
@@ -104,22 +154,62 @@ public class AppLock {
                 || activity instanceof net.typeblog.shelter.ui.SettingsActivity;
     }
 
-    // Cover the screen and ask; nobody passing: every screen of Shelter closes (the decoy
-    // calculator opens instead if it is set)
-    private static void relock(Activity activity) {
-        DebugLog.d("App lock: Shelter was away, asking again");
-        final View content = activity.getWindow().getDecorView();
+    // The screens whose time in front is not time away
+    private static boolean counted(Activity activity) {
+        return guarded(activity) || activity instanceof net.typeblog.shelter.ui.SetupWizardActivity;
+    }
+
+    private static boolean hasSetup() {
+        return LocalStorageManager.getInstance().getBoolean(LocalStorageManager.PREF_HAS_SETUP);
+    }
+
+    // While the lock is on: no screenshots, no picture in the recent apps
+    private static void secure(Activity activity) {
+        if (isShelterLocked()) activity.getWindow().addFlags(WindowManager.LayoutParams.FLAG_SECURE);
+    }
+
+    // The content goes; the window stays (Android makes the window itself visible again on its own)
+    private static void cover(Activity activity) {
         activity.getWindow().addFlags(WindowManager.LayoutParams.FLAG_SECURE);
-        content.setVisibility(View.INVISIBLE);
-        authenticate(activity, activity.getString(R.string.app_lock_title),
-                () -> content.setVisibility(View.VISIBLE),
-                () -> {
-                    if (LocalStorageManager.getInstance().getBoolean(net.typeblog.shelter.ui.LookPage.PREF_DECOY, false)) {
-                        activity.startActivity(new android.content.Intent(activity,
-                                net.typeblog.shelter.ui.CalculatorActivity.class));
-                    }
-                    activity.finishAffinity();
-                });
+        View content = activity.findViewById(android.R.id.content);
+        if (content != null) content.setVisibility(View.INVISIBLE);
+    }
+
+    private static void uncover(Activity activity) {
+        View content = activity.findViewById(android.R.id.content);
+        if (content != null) content.setVisibility(View.VISIBLE);
+    }
+
+    private static void ask(Activity activity) {
+        authenticate(activity, activity.getString(R.string.app_lock_title), () -> {
+            // unlocked() shows every screen again
+        }, () -> {
+            if (activity.isFinishing() || activity.isDestroyed()) {
+                // Rebuilt meanwhile: ask on the screen that replaced it
+                Activity now = sResumed;
+                if (sLocked && now != null && now != activity && !sPrompting) ask(now);
+                return;
+            }
+            // Another screen came over it (the prompt was cancelled): asked again when it is back
+            if (sResumed != activity) return;
+            closeAll(activity);
+        });
+    }
+
+    // Nobody passed: every screen of Shelter closes (the decoy calculator opens instead if set)
+    private static void closeAll(Activity activity) {
+        if (LocalStorageManager.getInstance().getBoolean(net.typeblog.shelter.ui.LookPage.PREF_DECOY, false)) {
+            activity.startActivity(new android.content.Intent(activity, net.typeblog.shelter.ui.CalculatorActivity.class));
+        }
+        for (Activity a : new java.util.ArrayList<>(sGuarded)) {
+            if (!a.isFinishing()) a.finish();
+        }
+    }
+
+    // A check passed (any of them): every covered screen shows again
+    private static void unlocked() {
+        sLocked = false;
+        for (Activity a : new java.util.ArrayList<>(sGuarded)) uncover(a);
     }
 
     // Without a screen lock there is nothing to check against
@@ -130,18 +220,23 @@ public class AppLock {
     }
 
     // Runs onSuccess after the user has proven who they are (or right away if the check is not
-    // possible on this phone any more, e.g. the screen lock was removed), onFailure otherwise
+    // possible on this phone any more, e.g. the screen lock was removed), onFailure otherwise.
+    // When a newer check replaces this one before it ends, this one's onFailure does not run.
     public static void authenticate(Activity activity, String title, Runnable onSuccess, Runnable onFailure) {
         // (isAvailable() is false before Android 9 as well; said here again so that lint sees it)
         if (Build.VERSION.SDK_INT < Build.VERSION_CODES.P || !isAvailable(activity)) {
+            unlocked();
             onSuccess.run();
             return;
         }
+        final int id = ++sPromptSeq;
         sPrompting = true;
         prompt(activity, title, () -> {
-            sPrompting = false;
+            if (id == sPromptSeq) sPrompting = false;
+            unlocked();
             onSuccess.run();
         }, () -> {
+            if (id != sPromptSeq) return;
             sPrompting = false;
             onFailure.run();
         });

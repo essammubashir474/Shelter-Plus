@@ -282,6 +282,12 @@ public class FreezeAutomation {
         setAlarm(context, next, pending);
     }
 
+    // When the bedtime freeze comes next, or -1 when there is none
+    public static long nextScheduledFreeze() {
+        int minute = storage().getInt(PREF_SCHEDULE_FREEZE, -1);
+        return minute < 0 ? -1 : nextTimeOfDay(minute);
+    }
+
     // After a daily time ran: arm the next day's
     private static void armNextDaily(Context context, String pref, String action) {
         storage().remove(armedKey(pref));
@@ -410,9 +416,10 @@ public class FreezeAutomation {
                 break;
             }
             case ACTION_SCHEDULE_FREEZE: {
-                // "Skip tonight" from the Focus page
-                if (net.typeblog.shelter.plus.Plus.today().equals(
-                        storage().getString(net.typeblog.shelter.plus.Focus.PREF_BEDTIME_SKIP, ""))) {
+                // "Skip tonight" from the Focus page: this freeze was the one to skip
+                long skipAt = storage().getLong(net.typeblog.shelter.plus.Focus.S_BEDTIME_SKIP_AT, 0);
+                if (skipAt > 0 && Math.abs(System.currentTimeMillis() - skipAt) < net.typeblog.shelter.plus.Focus.SKIP_WINDOW_MS) {
+                    storage().remove(net.typeblog.shelter.plus.Focus.S_BEDTIME_SKIP_AT);
                     DebugLog.d("Automation: scheduled freeze skipped for today");
                     armNextDaily(context, PREF_SCHEDULE_FREEZE, ACTION_SCHEDULE_FREEZE);
                     break;
