@@ -7,7 +7,7 @@ On MagicOS the original app could not show the apps in the work profile, could n
 
 **Shelter Plus by Essam.** Original app by Peter Cai (PeterCxy) and the Shelter contributors. See [Credits](#credits).
 
-Tested on: Honor Win2 (BRM-AN00), MagicOS 11.0 / Android 17, not rooted, and on an Android 16 emulator. It has not been tested on other devices.
+Tested on: Honor Win2 (BRM-AN00), MagicOS 11.0 / Android 17, not rooted, and on emulators with Android 7.0, 8.0, 10, 11, 12, 13, 14, 15 and 16 (2.1.1). It has not been tested on other real devices.
 
 Up to 1.9.1-honor4 this fork was called "Shelter — Honor / MagicOS fix", and this repository was `Shelter-Honor-Fix` (old links redirect here). The app is still the package `net.typeblog.shelter`, so Shelter Plus installs over those builds and keeps your work profile.
 
@@ -36,6 +36,7 @@ The full list, with what each setting does, is in [CHANGELOG.md](CHANGELOG.md) (
   - **Help**: a health check, help pages and recipes, search across every setting, in-app updates from GitHub.
   - **Automation for everything**: every command of Shelter and Shelter Plus can be sent by MacroDroid, Tasker, Automate or adb, with the answer and events (mode changed, apps frozen, limit reached...) sent back. See [docs/AUTOMATION.md](docs/AUTOMATION.md) and the ready-made MacroDroid macros in [docs/macros](docs/macros).
   - Translated into Arabic, Bengali, Chinese (simplified and traditional), Hindi, Indonesian, Portuguese (Brazil), Russian, Spanish, Turkish, Ukrainian and Urdu (the Plus features; machine-assisted, corrections welcome).
+- **Fixed in 2.1.1** (from testing on emulators with Android 7.0 to 16; see the top of [CHANGELOG.md](CHANGELOG.md)): Shelter's lock asks again after Shelter was away for a minute or the screen went off; emergency events go only to the apps you choose; a locked work profile after a restart offers Unlock; set-up without the Play Store on Android 13+; built-in apps copied into the work profile count as work apps; fixes for Android 7, 8, 10, 11 and 12.
 - **New in 2.1.0** (tested on Android 16 emulators, not yet on a phone; see the top of [CHANGELOG.md](CHANGELOG.md)). A simpler Plus tab and simpler pages, new cards on the Plus tab, and new parts of the pages it already had:
   - **Lock and pause**: lock the work profile now, after a time without use, or when you leave the work apps; a stronger work lock (no fingerprint, a stronger PIN, the PIN again every few hours); deep lock; pausing the whole work profile with Shizuku, also every day at set times; a recovery code to set a new work PIN if you forget it.
   - **Emergencies**: border and protest mode, a panic button (and panic apps such as Ripple), theft and seizure triggers (SIM taken out, airplane mode, USB, wrong unlocks), an intruder alert, an emergency code for the calculator disguise, repair-shop mode, hiding Shelter's icon and opening it with a dial code, travel mode, "If I don't unlock for days" and a cover name.
@@ -52,6 +53,8 @@ The full list, with what each setting does, is in [CHANGELOG.md](CHANGELOG.md) (
 Verified on the Honor phone (1.9.1-honor7): freezing after leaving an app and the rule per app, timed unfreeze, the plugin inside a real MacroDroid, File Shuttle setup and browsing, the Work tab in a personal app's file picker, copying a folder into the work profile, folder sync into the work profile, copying work files out, the "Delete work profile" and "Unfreeze all" tiles, storage and data usage, the VPN status, notification readers, restrictions, pausing, the shortcut check, installing an APK file into the work profile through Shizuku without any Honor prompt, and uninstalling a work app. Everything else was tested on the Android 16 emulator only. Not tested anywhere yet: the work profile lock settings on the phone, the VPN helper's "make always-on" step with a real VPN app, and the home screen widget on Honor's launcher.
 
 The Plus tab (2.0.0) and everything new in 2.1.0 have been tested on Android 16 emulators, debug and release build, including an update from 2.0.0 to 2.1.0 that kept the work profile and the settings. On the Honor phone, 2.0.0 was checked only for installing over 1.9.1-honor7 (the work profile stayed), the Plus tab, the work app list, the health check and the update check. Nothing new in 2.1.0 has been tried on a phone yet. NFC tags could not be tested (the emulator has no NFC).
+
+2.1.1 was tested on emulators with Android 7.0, 8.0, 10, 11, 12, 13, 14, 15 and 16, also as an update from 2.1.0, from 2.0.0 and from 1.9.1-honor7. No crash of Shelter was seen on any of them. Shelter's lock needs Android 9 or later and a screen lock. Notification access for work apps cannot be allowed by hand in Android's settings on any version tested; Shizuku can allow it.
 
 Internet access
 ===

@@ -5,6 +5,7 @@ Tested on emulators with Android 7.0, 8.0, 10, 11, 12, 13, 14, 15 and 16, also a
 
 Safety
 - Shelter's lock asks again. While "Lock Shelter" is on, Shelter closes its screens when none was in front for a minute or when the screen goes off, so the next opening asks. Before, a Shelter left open showed everything again from the recent apps, even an hour later. While the lock is on, Shelter also stays out of screenshots and of the pictures in the recent apps.
+- Opened from the recent apps with the lock on, Shelter asks instead of closing at once: Android took the question away while the switch to Shelter was still running. The question now waits until Shelter is in front, and comes back if Android takes it away.
 - Emergency events (the emergency code, the panic app, wrong unlocks, border and repair-shop mode, emergency reactions and wipes, the spyware alert), and the freezing they cause, go only to the apps you choose under "Who may receive answers and events", never to every app. The answers of plus.safety and main.safety too: every other app gets only "ok" and "hidden".
 - "Hide apps and lock" hides every work app with an icon: also a built-in app copied into the work profile (before Android 13 it stayed visible) and the profile's own Contacts or Files.
 
@@ -19,7 +20,7 @@ Older Android versions
 - Android 12: timers and daily times run on the minute (exact alarms). Opening the Auto Freeze page just after a daily time no longer moves that day's run to the next day.
 - Android 7 to 9: sending work notifications to the watch, copying work screenshots and its tile say they need Android 10 instead of switching on. Shelter's lock says it needs Android 9.
 - Untrusted apps: switches for permissions newer than the phone say which Android they need.
-- Notification access for work apps: where Android does not let you allow it by hand (Android 7, and 12 or later), Shelter says so and points to Shizuku, which can allow it.
+- Notification access for work apps: Android's settings do not let you allow it by hand (on no version tested, 7 to 16), so Shelter says so and points to Shizuku, which can allow it.
 - The Android 7 set-up notification uses the app's name.
 
 Pages
