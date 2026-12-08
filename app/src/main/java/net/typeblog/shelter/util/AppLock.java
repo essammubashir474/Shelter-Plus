@@ -81,10 +81,12 @@ public class AppLock {
                 public void onReceive(Context context, android.content.Intent intent) {
                     // The phone was put away: the next return asks, and the screens close now if
                     // none is in front any more (otherwise when the last one stops). A check
-                    // passed before does not count any more: someone else may pick the phone up
-                    // (with Smart Lock, or a lock screen that waits, it opens without a PIN).
+                    // passed before does not let the next opening through any more: someone else
+                    // may pick the phone up (Smart Lock, a lock screen that waits). Screens left
+                    // open keep what they passed; they close or ask again on their own.
                     sScreenWentOff = true;
-                    forget();
+                    sLastUnlock = 0;
+                    sCarryOver = 0;
                     if (sShown == 0) {
                         sHandler.removeCallbacks(sCloseAway);
                         sHandler.post(sCloseAway);
@@ -110,14 +112,20 @@ public class AppLock {
                     sHandler.removeCallbacks(sCloseAway);
                     long away = sAwaySince == 0 ? 0 : SystemClock.elapsedRealtime() - sAwaySince;
                     boolean screenOff = sScreenWentOff;
-                    boolean forOperation = sAwayForOperation && net.typeblog.shelter.ui.MainActivity.operationPending();
+                    // A system screen Shelter opened (file picker, installer) lets the return through,
+                    // but not after the screen went off: someone else may have the phone now
+                    boolean forOperation = !screenOff && sAwayForOperation
+                            && net.typeblog.shelter.ui.MainActivity.operationPending();
                     sAwaySince = 0;
                     sScreenWentOff = false;
                     sAwayForOperation = false;
                     if ((screenOff || away > GRACE_PERIOD) && !forOperation && dueToClose()) {
                         // The screens left open must not show: the main screen asks again
+                        sHiddenAway.clear();
                         askAgain(activity);
                         if (activity.isFinishing()) return;
+                    } else {
+                        showHiddenAway();
                     }
                 }
                 if (guarded(activity)) secure(activity);
@@ -139,6 +147,9 @@ public class AppLock {
                         return;
                     }
                     sAwaySince = SystemClock.elapsedRealtime();
+                    // Their dialogs and menus out of sight while away: back too late, they would
+                    // show again before the screen is rebuilt to ask (on a slow phone, seconds)
+                    if (dueToClose()) hideAway();
                     // Left for a system screen Shelter opened a moment ago and is waiting for
                     sAwayForOperation = net.typeblog.shelter.ui.MainActivity.operationPendingWithin(30_000);
                     if (sScreenWentOff || !interactive()) sHandler.post(sCloseAway);
@@ -235,7 +246,28 @@ public class AppLock {
     }
 
     public static boolean passedHere() {
-        return sPassed;
+        if (sPassed) return true;
+        // A main screen that is open and past its check (a settings window opened from it)
+        for (Activity a : new java.util.ArrayList<>(sGuarded)) {
+            if (a instanceof net.typeblog.shelter.ui.MainActivity && !a.isFinishing() && !a.isDestroyed()
+                    && ((net.typeblog.shelter.ui.MainActivity) a).unlockedHere()) return true;
+        }
+        return false;
+    }
+
+    // A main screen past its check is replaced by a new one (its link to the work profile died):
+    // the new one takes over without asking, once, within a few seconds. Unlike ownerPresent(),
+    // this lets nothing else through (the lock on opening work apps keeps asking).
+    private static long sCarryOver = 0;
+
+    public static void carryOver() {
+        sCarryOver = SystemClock.elapsedRealtime();
+    }
+
+    public static boolean takeCarryOver() {
+        long at = sCarryOver;
+        sCarryOver = 0;
+        return at > 0 && SystemClock.elapsedRealtime() - at < 15_000;
     }
 
     // Away: close Shelter's screens (they take their dialogs with them); the next opening asks
@@ -257,11 +289,35 @@ public class AppLock {
         }
     }
 
+    // Dialogs and menus hidden while Shelter was away, with how they were: shown again when
+    // the return is let through, dropped when the screen is rebuilt to ask
+    private static final java.util.List<Object[]> sHiddenAway = new java.util.ArrayList<>();
+
+    private static void hideAway() {
+        sHiddenAway.clear();
+        for (Activity a : new java.util.ArrayList<>(sGuarded)) {
+            if (a.isFinishing() || a.isDestroyed()) continue;
+            hideDialogsOf(a, sHiddenAway);
+        }
+    }
+
+    private static void showHiddenAway() {
+        for (Object[] entry : sHiddenAway) {
+            View view = (View) ((java.lang.ref.WeakReference<?>) entry[0]).get();
+            if (view != null && view.isAttachedToWindow()) view.setVisibility((Integer) entry[1]);
+        }
+        sHiddenAway.clear();
+    }
+
     // The dialogs and menus of a screen that is about to be rebuilt (MainActivity.relock()):
     // out of sight at once. Until the rebuild has run (seconds behind a see-through screen of
     // Shelter's on Android 10 and 11) they still showed what they held. Android has no list of
     // an app's windows for apps; when this one cannot be read, the rebuild still takes them away.
     public static void hideDialogsOf(Activity activity) {
+        hideDialogsOf(activity, null);
+    }
+
+    private static void hideDialogsOf(Activity activity, java.util.List<Object[]> remember) {
         try {
             Class<?> global = Class.forName("android.view.WindowManagerGlobal");
             Object instance = global.getMethod("getInstance").invoke(null);
@@ -275,12 +331,12 @@ public class AppLock {
                 if (!(o instanceof View) || o == own) continue;
                 View root = (View) o;
                 if (ownerOf(root) != activity) continue;
-                root.setVisibility(View.INVISIBLE);
+                hide(root, remember);
                 if (root instanceof android.view.ViewGroup) {
                     // A window's root gets the touches whatever it looks like; its children
                     // only while they are visible
                     android.view.ViewGroup group = (android.view.ViewGroup) root;
-                    for (int i = 0; i < group.getChildCount(); i++) group.getChildAt(i).setVisibility(View.INVISIBLE);
+                    for (int i = 0; i < group.getChildCount(); i++) hide(group.getChildAt(i), remember);
                 }
                 hidden++;
             }
@@ -288,6 +344,12 @@ public class AppLock {
         } catch (ReflectiveOperationException | RuntimeException | LinkageError e) {
             DebugLog.d("App lock: could not reach the dialogs (" + e + ")");
         }
+    }
+
+    private static void hide(View view, java.util.List<Object[]> remember) {
+        if (view.getVisibility() == View.INVISIBLE) return;
+        if (remember != null) remember.add(new Object[]{new java.lang.ref.WeakReference<>(view), view.getVisibility()});
+        view.setVisibility(View.INVISIBLE);
     }
 
     private static Activity ownerOf(View root) {
@@ -343,16 +405,14 @@ public class AppLock {
     private static void forget() {
         sLastUnlock = 0;
         sPassed = false;
+        sCarryOver = 0;
     }
 
     // Without a screen lock there is nothing to check against
     public static boolean isAvailable(Context context) {
         if (Build.VERSION.SDK_INT < Build.VERSION_CODES.P) return false;
         KeyguardManager keyguard = context.getSystemService(KeyguardManager.class);
-        if (keyguard == null || !keyguard.isDeviceSecure()) return false;
-        // Android 9's prompt takes only a fingerprint, never the PIN: without one set up it can
-        // only fail, and the lock kept the owner out of Shelter for good
-        return Build.VERSION.SDK_INT != Build.VERSION_CODES.P || fingerprintReady(context);
+        return keyguard != null && keyguard.isDeviceSecure();
     }
 
     @SuppressWarnings("deprecation")
@@ -363,8 +423,28 @@ public class AppLock {
                     context.getSystemService(android.hardware.fingerprint.FingerprintManager.class);
             return fingerprints != null && fingerprints.isHardwareDetected() && fingerprints.hasEnrolledFingerprints();
         } catch (RuntimeException e) {
-            // Could not tell: the prompt itself lets the owner through if it cannot work (prompt())
-            return true;
+            // Could not tell: the PIN check works in any case
+            return false;
+        }
+    }
+
+    // Android's own screen-lock check (PIN, pattern or password), through a see-through screen
+    // of Shelter's that waits for its answer (Android 9 without a usable fingerprint)
+    private static void confirmCredential(Activity activity, String title, Runnable onSuccess, Runnable onFailure) {
+        boolean started = net.typeblog.shelter.ui.ConfirmCredentialActivity.ask(activity, title, confirmed -> {
+            if (confirmed) {
+                sLastUnlock = SystemClock.elapsedRealtime();
+                net.typeblog.shelter.plus.SafetyMain.onOwner(activity);
+                onSuccess.run();
+            } else {
+                DebugLog.d("App lock: not unlocked (screen-lock check)");
+                onFailure.run();
+            }
+        });
+        if (!started) {
+            // Never lock the owner out of their own app because no check could be shown
+            DebugLog.d("App lock: no check could be shown, letting through");
+            onSuccess.run();
         }
     }
 
@@ -389,6 +469,12 @@ public class AppLock {
     @RequiresApi(Build.VERSION_CODES.P)
     private static void prompt(Activity activity, String title, Runnable onSuccess, Runnable onFailure,
                                Runnable onInterrupted) {
+        if (Build.VERSION.SDK_INT == Build.VERSION_CODES.P && !fingerprintReady(activity)) {
+            // Android 9's prompt takes only a fingerprint: without one, Android's own screen-lock
+            // check (the PIN) instead. Before, the lock could only fail and kept the owner out.
+            confirmCredential(activity, title, onSuccess, onFailure);
+            return;
+        }
         try {
             BiometricPrompt.Builder builder = new BiometricPrompt.Builder(activity)
                     .setTitle(title)
@@ -435,22 +521,25 @@ public class AppLock {
                             }
                             if (errorCode == BiometricPrompt.BIOMETRIC_ERROR_CANCELED && mFailures == 0) {
                                 onInterrupted.run();
-                            } else if (Build.VERSION.SDK_INT == Build.VERSION_CODES.P && mFailures == 0
+                            } else if (Build.VERSION.SDK_INT == Build.VERSION_CODES.P
                                     && (errorCode == BiometricPrompt.BIOMETRIC_ERROR_NO_BIOMETRICS
-                                    || errorCode == BiometricPrompt.BIOMETRIC_ERROR_HW_NOT_PRESENT)) {
-                                // Android 9 without a usable fingerprint: the check cannot be made
-                                // (no PIN there). Never lock the owner out of their own app.
-                                DebugLog.d("App lock: Android 9 cannot check without a fingerprint, letting through");
-                                onSuccess.run();
+                                    || errorCode == BiometricPrompt.BIOMETRIC_ERROR_HW_NOT_PRESENT
+                                    || errorCode == BiometricPrompt.BIOMETRIC_ERROR_HW_UNAVAILABLE
+                                    || lockout)) {
+                                // Android 9: the fingerprint cannot answer (none set up, sensor
+                                // gone, too many tries) and its prompt has no PIN: Android's own
+                                // screen-lock check instead, so the owner is never kept out
+                                confirmCredential(activity, title, onSuccess, onFailure);
                             } else {
                                 onFailure.run();
                             }
                         }
                     });
         } catch (RuntimeException e) {
-            // Never lock the user out of their own app because the prompt could not be shown
+            // The prompt could not be shown: Android's own screen-lock check instead (and if
+            // that cannot be shown either, the owner is let through, never kept out)
             DebugLog.e("App lock: could not show the prompt", e);
-            onSuccess.run();
+            confirmCredential(activity, title, onSuccess, onFailure);
         }
     }
 }

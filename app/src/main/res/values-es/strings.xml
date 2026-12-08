@@ -449,7 +449,6 @@ Toca Aceptar, abre la pestaña <b>Trabajo</b> si la lista tiene una, permítelo 
     <string name="app_lock_launch_desc">Pregunta antes de que un acceso directo, un ajuste rápido u otra app reanude o abra una app de trabajo. Junto con la suspensión automática, esto funciona como bloqueo de apps: una app suspendida no se puede abrir de ninguna otra forma.</string>
     <string name="app_lock_launch_desc_short">Pide desbloquear si un acceso directo o ajuste abre una app de trabajo</string>
     <string name="app_lock_unavailable">Primero configura un bloqueo de pantalla en el teléfono. Shelter usa la comprobación del propio teléfono.</string>
-    <string name="app_lock_needs_fingerprint">Primero configura una huella en el teléfono. En Android 9 la comprobación del teléfono para apps solo acepta una huella.</string>
     <string name="disguise">Disfrazar Shelter en la pantalla de inicio</string>
     <string name="disguise_desc">Muestra Shelter como \"Calculadora\" con un icono de calculadora en la pantalla de inicio. La lista de apps del sistema sigue mostrando su nombre real, y los accesos directos del icono se ocultan mientras está disfrazado.</string>
     <string name="disguise_desc_short">Muestra Shelter como una calculadora en la pantalla de inicio</string>

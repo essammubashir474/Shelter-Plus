@@ -120,11 +120,6 @@
    "kind": "string",
    "text": "Unlock to open work apps"
   },
-  "app_lock_needs_fingerprint": {
-   "hash": "de4186ef9ec92598",
-   "kind": "string",
-   "text": "Set up a fingerprint on the phone first. On Android 9 the phone\\'s check for apps takes only a fingerprint."
-  },
   "app_lock_shelter": {
    "hash": "1390c4c5e3e0bdf2",
    "kind": "string",

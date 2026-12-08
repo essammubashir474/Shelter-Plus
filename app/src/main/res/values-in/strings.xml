@@ -430,7 +430,6 @@ Ketuk OK, buka tab <b>Kerja</b> jika daftarnya punya tab itu, izinkan untuk <b>S
     <string name="app_lock_launch_desc">Tanya dulu sebelum pintasan, kotak Setelan Cepat, atau aplikasi lain mencairkan atau membuka aplikasi kerja. Bersama Bekukan Otomatis, ini berfungsi sebagai kunci aplikasi: aplikasi yang dibekukan tidak bisa dibuka dengan cara lain.</string>
     <string name="app_lock_launch_desc_short">Meminta buka kunci sebelum pintasan atau kotak membuka aplikasi kerja</string>
     <string name="app_lock_unavailable">Setel kunci layar di ponsel terlebih dahulu. Shelter memakai pemeriksaan bawaan ponsel.</string>
-    <string name="app_lock_needs_fingerprint">Setel sidik jari di ponsel terlebih dahulu. Di Android 9 pemeriksaan ponsel untuk aplikasi hanya menerima sidik jari.</string>
     <string name="disguise">Samarkan Shelter di layar utama</string>
     <string name="disguise_desc">Menampilkan Shelter sebagai \"Kalkulator\" dengan ikon kalkulator di peluncur. Daftar aplikasi sistem tetap menampilkan nama aslinya, dan pintasan pada ikon disembunyikan selama disamarkan.</string>
     <string name="disguise_desc_short">Menampilkan Shelter sebagai kalkulator di layar utama</string>

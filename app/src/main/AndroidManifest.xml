@@ -412,6 +412,13 @@
             android:configChanges="orientation|screenSize|screenLayout|keyboardHidden"
             android:label="@string/settings" />
 
+        <!-- Shelter's lock on Android 9 without a usable fingerprint: Android's own -->
+        <!-- screen-lock check (PIN, pattern, password), see AppLock -->
+        <activity android:name=".ui.ConfirmCredentialActivity"
+            android:theme="@android:style/Theme.Translucent.NoTitleBar"
+            android:excludeFromRecents="true"
+            android:exported="false" />
+
         <!-- An activity that wraps intents that cross the profile boundary -->
         <!-- Needed because only cross-profile Activity intents are supported -->
         <activity android:name=".ui.DummyActivity"

@@ -2067,11 +2067,7 @@ public class WorkSettingsFragments {
                         net.typeblog.shelter.util.LocalStorageManager.getInstance().setBoolean(pref, false);
                         return true;
                     }
-                    // Android 9 with a screen lock but no fingerprint: its prompt takes nothing else
-                    android.app.KeyguardManager keyguard = requireContext().getSystemService(android.app.KeyguardManager.class);
-                    boolean secured = keyguard != null && keyguard.isDeviceSecure();
-                    toast(getString(android.os.Build.VERSION.SDK_INT == 28 && secured
-                            ? R.string.app_lock_needs_fingerprint : R.string.app_lock_unavailable));
+                    toast(getString(R.string.app_lock_unavailable));
                     return false;
                 }
                 net.typeblog.shelter.util.AppLock.authenticate(requireActivity(),

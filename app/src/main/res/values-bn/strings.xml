@@ -458,7 +458,6 @@
     <string name="app_lock_launch_desc">কোনো শর্টকাট, টাইল বা অন্য অ্যাপ অফিস অ্যাপ আনফ্রিজ করার বা খোলার আগে জিজ্ঞেস করা হবে। অটো ফ্রিজের সঙ্গে মিলে এটি অ্যাপ লকের মতো কাজ করে: ফ্রিজ করা অ্যাপ অন্য কোনো উপায়ে খোলা যায় না।</string>
     <string name="app_lock_launch_desc_short">শর্টকাট বা টাইল দিয়ে অফিস অ্যাপ খোলার আগে আনলক চায়</string>
     <string name="app_lock_unavailable">আগে ফোনে একটি স্ক্রিন লক সেট করুন। Shelter ফোনের নিজস্ব যাচাই ব্যবহার করে।</string>
-    <string name="app_lock_needs_fingerprint">আগে ফোনে একটি আঙুলের ছাপ সেট করুন। Android 9-এ অ্যাপের জন্য ফোনের যাচাই শুধু আঙুলের ছাপ নেয়।</string>
     <string name="disguise">হোম স্ক্রিনে Shelter-কে ছদ্মবেশে রাখুন</string>
     <string name="disguise_desc">লঞ্চারে Shelter-কে ক্যালকুলেটর আইকনসহ “ক্যালকুলেটর” হিসেবে দেখায়। সিস্টেমের অ্যাপ তালিকায় তবুও আসল নাম দেখা যায়, আর ছদ্মবেশে থাকার সময় আইকনের শর্টকাটগুলো লুকানো থাকে।</string>
     <string name="disguise_desc_short">হোম স্ক্রিনে Shelter-কে ক্যালকুলেটর হিসেবে দেখায়</string>

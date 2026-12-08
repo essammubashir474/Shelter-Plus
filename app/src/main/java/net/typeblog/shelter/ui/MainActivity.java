@@ -256,7 +256,8 @@ public class MainActivity extends AppCompatActivity {
         if (!mUnlocked && net.typeblog.shelter.util.AppLock.isShelterLocked()
                 && mStorage.getBoolean(LocalStorageManager.PREF_HAS_SETUP)
                 && net.typeblog.shelter.util.AppLock.isAvailable(this)
-                && !net.typeblog.shelter.util.AppLock.recentlyUnlocked()) {
+                && !net.typeblog.shelter.util.AppLock.recentlyUnlocked()
+                && !net.typeblog.shelter.util.AppLock.takeCarryOver()) {
             // Nothing is loaded or shown before the phone's own check has passed
             getWindow().addFlags(android.view.WindowManager.LayoutParams.FLAG_SECURE);
             // Asked once this screen has the focus: a question put up while the screen was still
@@ -988,8 +989,11 @@ public class MainActivity extends AppCompatActivity {
             // bringing all the other services with it
             // Shelter Plus: Android stops that service a minute after Shelter left the screen
             // (Android 8 to 11 at least), also while the file picker was open. This screen has
-            // passed the lock and AppLock let it back: the new one must not ask again.
-            if (mUnlocked) net.typeblog.shelter.util.AppLock.ownerPresent();
+            // passed the lock and AppLock let it back: the new one must not ask again (and
+            // nothing else gets let through: the lock on opening work apps keeps asking).
+            if (mUnlocked && net.typeblog.shelter.util.AppLock.isShelterLocked()) {
+                net.typeblog.shelter.util.AppLock.carryOver();
+            }
             // Note: simply starting our own (singleTask) intent again while finishing does not
             // create a new instance; the task has to be rebuilt explicitly, otherwise the app
             // just disappears.
@@ -1113,6 +1117,9 @@ public class MainActivity extends AppCompatActivity {
             startActivity(intent);
             return true;
         } else if (itemId == R.id.main_menu_settings) {
+            // Not before the work profile has answered (a second after opening): nothing in the
+            // settings works without it, and the link below would be missing
+            if (mServiceWork == null) return true;
             Intent settingsIntent = new Intent(this, SettingsActivity.class);
             Bundle extras = new Bundle();
             extras.putBinder("profile_service", mServiceWork.asBinder());
@@ -1184,6 +1191,9 @@ public class MainActivity extends AppCompatActivity {
     private void onApkSelected(Uri uri) {
         endOperation();
         if (uri == null) return;
+        // The answer reached a screen that is being rebuilt to ask again (back after the screen
+        // went off): whoever picked the file has not passed the check
+        if (!mUnlocked) return;
         String name = net.typeblog.shelter.util.ApkInstaller.displayName(this, uri);
         boolean bundle = net.typeblog.shelter.util.ApkInstaller.isBundle(name);
         boolean shizuku = SettingsManager.getInstance().getShizukuCloneEnabled()
@@ -1234,6 +1244,10 @@ public class MainActivity extends AppCompatActivity {
                     .setMessage(R.string.apk_install_bundle_needs_shizuku)
                     .setPositiveButton(android.R.string.ok, null)
                     .show();
+            return;
+        }
+        if (mServiceWork == null) {
+            Toast.makeText(this, R.string.work_profile_unreachable, Toast.LENGTH_LONG).show();
             return;
         }
         UriForwardProxy proxy = new UriForwardProxy(getApplicationContext(), uri);

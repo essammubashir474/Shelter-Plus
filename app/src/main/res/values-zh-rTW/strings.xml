@@ -445,7 +445,6 @@
     <string name="app_lock_launch_desc">在捷徑、圖塊或其他應用程式解凍或開啟工作應用程式之前要求驗證。搭配自動凍結，這就相當於應用程式鎖：已凍結的應用程式無法透過其他任何方式開啟。</string>
     <string name="app_lock_launch_desc_short">透過捷徑或圖塊開啟工作應用程式前，先要求解鎖</string>
     <string name="app_lock_unavailable">請先為手機設定螢幕鎖定。Shelter 使用的是手機本身的驗證。</string>
-    <string name="app_lock_needs_fingerprint">請先在手機上設定指紋。在 Android 9 上，手機對應用程式的驗證只接受指紋。</string>
     <string name="disguise">在主畫面上偽裝 Shelter</string>
     <string name="disguise_desc">在主畫面應用程式中將 Shelter 顯示為帶有計算機圖示的「計算機」。系統的應用程式清單仍會顯示它的真實名稱，偽裝期間圖示上的捷徑會被隱藏。</string>
     <string name="disguise_desc_short">在主畫面上將 Shelter 顯示為計算機</string>

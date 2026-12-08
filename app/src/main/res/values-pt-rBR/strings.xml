@@ -457,7 +457,6 @@ Toque em OK, abra a aba <b>Trabalho</b> se a lista tiver uma, permita para o <b>
     <string name="app_lock_launch_desc">Pedir antes que um atalho, um bloco ou outro app reative ou abra um app de trabalho. Junto com a Auto-Suspensão, isso funciona como um bloqueio de apps: um app suspenso não pode ser aberto de nenhum outro jeito.</string>
     <string name="app_lock_launch_desc_short">Pede desbloqueio quando um atalho ou bloco abre um app de trabalho</string>
     <string name="app_lock_unavailable">Defina primeiro um bloqueio de tela no celular. O Shelter usa a verificação do próprio celular.</string>
-    <string name="app_lock_needs_fingerprint">Cadastre primeiro uma impressão digital no celular. No Android 9 a verificação do celular para apps só aceita impressão digital.</string>
     <string name="disguise">Disfarçar o Shelter na tela inicial</string>
     <string name="disguise_desc">Mostra o Shelter como \"Calculadora\", com um ícone de calculadora, na tela inicial. A lista de apps do sistema ainda mostra o nome real, e os atalhos do ícone ficam ocultos enquanto ele está disfarçado.</string>
     <string name="disguise_desc_short">Mostra o Shelter como uma calculadora na tela inicial</string>

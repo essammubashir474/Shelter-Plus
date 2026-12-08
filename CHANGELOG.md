@@ -6,6 +6,7 @@ Tested on emulators with Android 7.0, 8.0, 10, 11, 12, 13, 14, 15 and 16, also a
 Safety
 - Shelter's lock asks again. While "Lock Shelter" is on, Shelter closes its screens when none was in front for a minute or when the screen goes off, so the next opening asks. Before, a Shelter left open showed everything again from the recent apps, even an hour later. While the lock is on, Shelter also stays out of screenshots and of the pictures in the recent apps.
 - Opened from the recent apps with the lock on, Shelter asks instead of closing at once: Android took the question away while the switch to Shelter was still running. The question now waits until Shelter is in front, and comes back if Android takes it away.
+- Android 9: when no fingerprint is set up, the sensor cannot be used or after too many tries, Shelter's lock asks for the phone's PIN, pattern or password (Android 9's own prompt for apps takes only a fingerprint). Before, the lock, also switched on by a kids mode, kept you out of Shelter for good.
 - Emergency events (the emergency code, the panic app, wrong unlocks, border and repair-shop mode, emergency reactions and wipes, the spyware alert), and the freezing they cause, go only to the apps you choose under "Who may receive answers and events", never to every app. The answers of plus.safety and main.safety too: every other app gets only "ok" and "hidden".
 - "Hide apps and lock" hides every work app with an icon: also a built-in app copied into the work profile (before Android 13 it stayed visible) and the profile's own Contacts or Files.
 
