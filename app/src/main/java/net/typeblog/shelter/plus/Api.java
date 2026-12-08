@@ -497,7 +497,7 @@ public final class Api {
         out.putExtra("json", toJson(data).toString());
         out.putExtra("time", System.currentTimeMillis());
         out.putExtra("api_version", VERSION);
-        if (SECRET_EVENTS.contains(event)) {
+        if (SECRET_EVENTS.contains(event) || (data != null && data.getBoolean("secret", false))) {
             // Only to the apps the user chose; otherwise not at all, and without a notice
             if (receiversRestricted()) {
                 for (String p : receivers()) context.sendBroadcast(new Intent(out).setPackage(p));
@@ -712,10 +712,16 @@ public final class Api {
 
     // Work profile: work apps were frozen or unfrozen, by whatever part of Shelter
     public static void workFrozen(java.util.Collection<String> packages, boolean frozen) {
+        workFrozen(packages, frozen, false);
+    }
+
+    // secret: the freezing of an emergency feature (Plus.setFrozen): only for the chosen apps
+    public static void workFrozen(java.util.Collection<String> packages, boolean frozen, boolean secret) {
         if (packages == null || packages.isEmpty()) return;
         Bundle b = new Bundle();
         b.putStringArray("packages", packages.toArray(new String[0]));
         b.putInt("count", packages.size());
+        if (secret) b.putBoolean("secret", true);
         workEvent(frozen ? "apps_frozen" : "apps_unfrozen", b);
     }
 

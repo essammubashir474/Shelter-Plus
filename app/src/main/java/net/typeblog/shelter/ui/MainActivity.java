@@ -236,6 +236,9 @@ public class MainActivity extends AppCompatActivity {
                 // A work profile managed by Shelter is already there (set up by hand from a
                 // computer, for example); the call above has noted that. Connect to it.
                 DebugLog.d("MainActivity: found an existing work profile managed by Shelter");
+                // Set up by hand (the wizard's own adb steps): a new start like after the wizard,
+                // not the note for people who had Shelter before
+                FirstRun.markFreshInstall();
                 init();
                 return;
             }

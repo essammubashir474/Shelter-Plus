@@ -465,7 +465,7 @@ public final class FeatSafety extends FeatureGroup {
     // Used by panic, the duress code, the theft triggers, too many wrong unlocks and the dead-man's
     // switch.
     static Bundle react(Context context, String reason, boolean freeze, long lockDelay) {
-        List<String> changed = freeze ? Plus.setFrozen(context, protectedApps(context), true) : new ArrayList<>();
+        List<String> changed = freeze ? Plus.setFrozen(context, protectedApps(context), true, true) : new ArrayList<>();
         addToSet(S_FROZEN, changed);
         JSONObject r = new JSONObject();
         try {
@@ -571,7 +571,7 @@ public final class FeatSafety extends FeatureGroup {
 
     private static Bundle restore(Context context) {
         Set<String> frozen = Plus.getSet(S_FROZEN);
-        List<String> changed = Plus.setFrozen(context, frozen, false);
+        List<String> changed = Plus.setFrozen(context, frozen, false, true);
         Plus.store().remove(S_FROZEN);
         Plus.store().remove(S_REACTION);
         // The owner is back before the screen went off: no cold lock after the duress code
@@ -684,7 +684,7 @@ public final class FeatSafety extends FeatureGroup {
         }
 
         // 5. Hide the apps
-        List<String> changed = freeze ? Plus.setFrozen(context, protectedApps(context), true) : new ArrayList<>();
+        List<String> changed = freeze ? Plus.setFrozen(context, protectedApps(context), true, true) : new ArrayList<>();
         Plus.putSet(S_BORDER_FROZEN, changed);
         Plus.putObject(S_BORDER, s);
         DebugLog.d("Border mode on, " + changed.size() + " apps frozen" + (failed.isEmpty() ? "" : ", not possible: " + failed));
@@ -756,7 +756,7 @@ public final class FeatSafety extends FeatureGroup {
                 DebugLog.e("Border mode: could not restore the phone's strong authentication timeout", e);
             }
         }
-        List<String> changed = Plus.setFrozen(context, Plus.getSet(S_BORDER_FROZEN), false);
+        List<String> changed = Plus.setFrozen(context, Plus.getSet(S_BORDER_FROZEN), false, true);
         Plus.store().remove(S_BORDER_FROZEN);
         Plus.store().remove(S_BORDER);
         DebugLog.d("Border mode off, " + changed.size() + " apps back");
@@ -812,7 +812,7 @@ public final class FeatSafety extends FeatureGroup {
             r.putBoolean("already", true);
             return r;
         }
-        List<String> changed = Plus.setFrozen(context, protectedApps(context), true);
+        List<String> changed = Plus.setFrozen(context, protectedApps(context), true, true);
         Plus.putSet(S_REPAIR_FROZEN, changed);
         Plus.store().setLong(S_REPAIR, System.currentTimeMillis());
         Bundle ev = new Bundle();
@@ -826,7 +826,7 @@ public final class FeatSafety extends FeatureGroup {
     }
 
     private static Bundle repairEnd(Context context) {
-        List<String> changed = Plus.setFrozen(context, Plus.getSet(S_REPAIR_FROZEN), false);
+        List<String> changed = Plus.setFrozen(context, Plus.getSet(S_REPAIR_FROZEN), false, true);
         Plus.store().remove(S_REPAIR_FROZEN);
         Plus.store().remove(S_REPAIR);
         Bundle ev = new Bundle();

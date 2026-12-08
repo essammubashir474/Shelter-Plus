@@ -329,6 +329,13 @@ public final class Plus {
     // Freeze or unfreeze in this (work) profile, counting it for the statistics.
     // Returns the packages whose state actually changed.
     public static List<String> setFrozen(Context context, Collection<String> packages, boolean frozen) {
+        return setFrozen(context, packages, frozen, false);
+    }
+
+    // secret: done by an emergency feature (border or repair-shop mode, panic, the emergency
+    // code): its apps_frozen / apps_unfrozen event goes only to the chosen apps, like the
+    // emergency events themselves (the pair would tell every app what happened)
+    public static List<String> setFrozen(Context context, Collection<String> packages, boolean frozen, boolean secret) {
         List<String> changed = new ArrayList<>();
         DevicePolicyManager dpm = dpm(context);
         ComponentName admin = admin(context);
@@ -342,7 +349,7 @@ public final class Plus {
             }
         }
         if (!changed.isEmpty()) Stats.count(frozen ? Stats.FREEZES : Stats.UNFREEZES, changed.size());
-        Api.workFrozen(changed, frozen);
+        Api.workFrozen(changed, frozen, secret);
         return changed;
     }
 
