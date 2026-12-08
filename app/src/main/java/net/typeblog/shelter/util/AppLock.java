@@ -50,8 +50,8 @@ public class AppLock {
     // The main screen asks once, when it opens; back from the home screen or the recent apps,
     // even an hour later, Shelter showed everything without asking. Now, while the lock is on and
     // can ask (a screen lock, Android 9 or later), a return after more than the grace period
-    // away, or after the screen went off, brings a new main screen that asks (MainActivity.init())
-    // instead of the screens left open. It is decided when Shelter comes back, on the elapsed
+    // away, or after the screen went off, closes the settings windows and makes the main screen
+    // ask again before it shows anything (askAgain()). It is decided when Shelter comes back, on the elapsed
     // clock, so a timer the sleeping phone held back cannot let it through; a timer also closes
     // Shelter's screens while it is away, which takes their dialogs with them. Not after leaving
     // for a system screen Shelter opened a moment before (a permission, a file picker, an
@@ -112,10 +112,9 @@ public class AppLock {
                     sScreenWentOff = false;
                     sAwayForOperation = false;
                     if ((screenOff || away > GRACE_PERIOD) && !forOperation && dueToClose()) {
-                        // The screens left open must not show: a new main screen asks instead
-                        DebugLog.d("App lock: back after being away, a new main screen asks");
-                        restartForCheck(activity);
-                        return;
+                        // The screens left open must not show: the main screen asks again
+                        askAgain(activity);
+                        if (activity.isFinishing()) return;
                     }
                 }
                 if (guarded(activity)) secure(activity);
@@ -219,20 +218,39 @@ public class AppLock {
         }
     }
 
-    // Back after being away, but the screens are still there: replace them with a new main
-    // screen, which asks. A settings page reopens after the check (MainActivity.reopenPage()).
-    private static void restartForCheck(Activity started) {
+    // Back after being away, but the screens are still there. The settings windows close; the
+    // main screen is rebuilt in place and asks (MainActivity.relock()), in its own task: a new
+    // task made Android take the question away at once (the screens changing over counted as
+    // leaving the app), and Shelter closed instead of asking. A main screen that has not passed
+    // the check yet (opened anew) asks by itself.
+    private static void askAgain(Activity started) {
         forget();
+        net.typeblog.shelter.ui.MainActivity main = null;
+        for (Activity a : new java.util.ArrayList<>(sGuarded)) {
+            if (a instanceof net.typeblog.shelter.ui.MainActivity && !a.isFinishing() && !a.isDestroyed()) {
+                main = (net.typeblog.shelter.ui.MainActivity) a;
+            }
+        }
         try {
-            android.content.Intent intent = new android.content.Intent(started, net.typeblog.shelter.ui.MainScreenActivity.class)
-                    .addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK | android.content.Intent.FLAG_ACTIVITY_CLEAR_TASK
-                            | android.content.Intent.FLAG_ACTIVITY_NO_ANIMATION);
+            if (main == null) {
+                // Only a settings window is left (the main screen closed in the background)
+                DebugLog.d("App lock: back after being away, a new main screen asks");
+                started.startActivity(new android.content.Intent(started, net.typeblog.shelter.ui.MainScreenActivity.class)
+                        .addFlags(android.content.Intent.FLAG_ACTIVITY_NO_ANIMATION));
+            }
+            for (Activity a : new java.util.ArrayList<>(sGuarded)) {
+                if (a != main && !a.isFinishing()) a.finish();
+            }
+            if (main != null && main.unlockedHere()) {
+                DebugLog.d("App lock: back after being away, the main screen asks again");
+                main.relock();
+            }
+        } catch (RuntimeException e) {
+            DebugLog.e("App lock: could not ask again", e);
+            // Never leave the screens showing without the check
             for (Activity a : new java.util.ArrayList<>(sGuarded)) {
                 if (!a.isFinishing()) a.finish();
             }
-            started.startActivity(intent);
-        } catch (RuntimeException e) {
-            DebugLog.e("App lock: could not start a new main screen", e);
         }
     }
 
@@ -251,16 +269,24 @@ public class AppLock {
     // Runs onSuccess after the user has proven who they are (or right away if the check is not
     // possible on this phone any more, e.g. the screen lock was removed), onFailure otherwise
     public static void authenticate(Activity activity, String title, Runnable onSuccess, Runnable onFailure) {
+        authenticate(activity, title, onSuccess, onFailure, onFailure);
+    }
+
+    // onInterrupted: the question was taken away by Android, not by the person (another prompt
+    // took its place, or one of Android's own screens came up)
+    public static void authenticate(Activity activity, String title, Runnable onSuccess, Runnable onFailure,
+                                    Runnable onInterrupted) {
         // (isAvailable() is false before Android 9 as well; said here again so that lint sees it)
         if (Build.VERSION.SDK_INT < Build.VERSION_CODES.P || !isAvailable(activity)) {
             onSuccess.run();
             return;
         }
-        prompt(activity, title, onSuccess, onFailure);
+        prompt(activity, title, onSuccess, onFailure, onInterrupted);
     }
 
     @RequiresApi(Build.VERSION_CODES.P)
-    private static void prompt(Activity activity, String title, Runnable onSuccess, Runnable onFailure) {
+    private static void prompt(Activity activity, String title, Runnable onSuccess, Runnable onFailure,
+                               Runnable onInterrupted) {
         try {
             BiometricPrompt.Builder builder = new BiometricPrompt.Builder(activity)
                     .setTitle(title)
@@ -305,7 +331,11 @@ public class AppLock {
                             if (mFailures > 0 || lockout) {
                                 net.typeblog.shelter.plus.SafetyMain.recordIntruder(activity, "lock", Math.max(1, mFailures));
                             }
-                            onFailure.run();
+                            if (errorCode == BiometricPrompt.BIOMETRIC_ERROR_CANCELED && mFailures == 0) {
+                                onInterrupted.run();
+                            } else {
+                                onFailure.run();
+                            }
                         }
                     });
         } catch (RuntimeException e) {

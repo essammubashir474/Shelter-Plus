@@ -219,6 +219,30 @@ public class MainActivity extends AppCompatActivity {
 
     // Set once the user has passed the lock (if one is set) for this instance
     private boolean mUnlocked = false;
+    // The lock's question is waiting for this screen to be in front (onResume()), or is on screen
+    private boolean mAskPending = false;
+    private boolean mAsking = false;
+    // Questions Android itself took away (another prompt, one of its own screens) in a row
+    private int mAskInterrupted = 0;
+    // Being rebuilt to ask again (relock())
+    private boolean mRelocking = false;
+
+    // This screen has passed the lock (or had none to pass)
+    public boolean unlockedHere() {
+        return mUnlocked;
+    }
+
+    // AppLock: back after being away. This screen is rebuilt in place, in its own task, and the
+    // new one asks before it shows anything. (A new task instead made Android take the question
+    // away again at once: the screens changing over counted as leaving the app.)
+    public void relock() {
+        if (isFinishing() || isDestroyed() || mRelocking) return;
+        mRelocking = true;
+        mUnlocked = false;
+        android.view.View content = findViewById(android.R.id.content);
+        if (content != null) content.setVisibility(android.view.View.INVISIBLE);
+        recreate();
+    }
 
     private void init() {
         if (isFinishing() || isDestroyed()) return;
@@ -227,16 +251,11 @@ public class MainActivity extends AppCompatActivity {
                 && !net.typeblog.shelter.util.AppLock.recentlyUnlocked()) {
             // Nothing is loaded or shown before the phone's own check has passed
             getWindow().addFlags(android.view.WindowManager.LayoutParams.FLAG_SECURE);
-            net.typeblog.shelter.util.AppLock.authenticate(this, getString(R.string.app_lock_title), () -> {
-                mUnlocked = true;
-                init();
-            }, () -> {
-                // Shelter Plus: someone else gets a harmless calculator instead of a closed door
-                if (mStorage.getBoolean(LookPage.PREF_DECOY, false)) {
-                    startActivity(new Intent(this, CalculatorActivity.class));
-                }
-                finish();
-            });
+            // Asked once this screen has the focus: a question put up while the screen was still
+            // on its way to the front (from the recent apps, above all) was taken away by Android,
+            // which still counted the launcher as in front, and Shelter closed instead of asking
+            mAskPending = true;
+            if (hasWindowFocus()) askNow();
             return;
         }
         mUnlocked = true;
@@ -270,6 +289,45 @@ public class MainActivity extends AppCompatActivity {
             // Shelter Plus: the first time in front after the lock was passed
             mainOpened();
         }
+    }
+
+    private void askNow() {
+        if (!mAskPending || mAsking || mUnlocked || isFinishing() || isDestroyed()) return;
+        mAskPending = false;
+        mAsking = true;
+        net.typeblog.shelter.util.AppLock.authenticate(this, getString(R.string.app_lock_title), () -> {
+            mAsking = false;
+            mAskInterrupted = 0;
+            mUnlocked = true;
+            init();
+        }, () -> {
+            mAsking = false;
+            // Shelter Plus: someone else gets a harmless calculator instead of a closed door
+            if (mStorage.getBoolean(LookPage.PREF_DECOY, false)) {
+                startActivity(new Intent(this, CalculatorActivity.class));
+            }
+            finish();
+        }, () -> {
+            // Taken away by Android, not by the person: ask again when this screen has the focus
+            // back (nothing is shown meanwhile); a few times in a row at most
+            mAsking = false;
+            mAskPending = true;
+            if (++mAskInterrupted <= 3 && hasWindowFocus()) mHandler.postDelayed(this::askNow, 500);
+        });
+    }
+
+    @Override
+    public void onWindowFocusChanged(boolean hasFocus) {
+        super.onWindowFocusChanged(hasFocus);
+        // The lock's question (init()), or asked again after Android took it away
+        if (hasFocus && mAskPending && !mUnlocked && !mRelocking && mAskInterrupted <= 3) askNow();
+    }
+
+    @Override
+    protected void onRestart() {
+        super.onRestart();
+        // Back in front: Android may take the question away a few times again
+        mAskInterrupted = 0;
     }
 
     // Shelter Plus: tell the feature groups the main screen is in front
@@ -870,6 +928,8 @@ public class MainActivity extends AppCompatActivity {
     @Override
     protected void onResume() {
         super.onResume();
+        // Not past the lock yet: nothing to do until it is (the question: onWindowFocusChanged())
+        if (mRelocking || !mUnlocked) return;
         if (mServiceMain != null && mServiceWork != null && !servicesAlive()) {
             DebugLog.d("MainActivity: services are gone on resume, restarting");
             // The process in the work profile may have died together with the operation
