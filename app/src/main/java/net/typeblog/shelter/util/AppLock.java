@@ -35,6 +35,12 @@ public class AppLock {
         return LocalStorageManager.getInstance().getBoolean(PREF_LOCK_LAUNCH, false);
     }
 
+    // The owner is here without a check, for example right after they set up the work profile
+    // (Android's own screens take over a minute; asking then, twice, only got in the way)
+    public static void ownerPresent() {
+        sLastUnlock = SystemClock.elapsedRealtime();
+    }
+
     // On the elapsed clock: setting the phone's date back must not skip the lock
     public static boolean recentlyUnlocked() {
         return sLastUnlock > 0 && SystemClock.elapsedRealtime() - sLastUnlock < GRACE_PERIOD;

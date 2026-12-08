@@ -284,6 +284,7 @@ public class MainActivity extends AppCompatActivity {
             // Shelter Plus: a set-up that just succeeded gets the welcome and simple view (only
             // here, so it never shows to people who had Shelter before)
             FirstRun.markFreshInstall();
+            net.typeblog.shelter.util.AppLock.ownerPresent();
             init();
         } else {
             finish();
