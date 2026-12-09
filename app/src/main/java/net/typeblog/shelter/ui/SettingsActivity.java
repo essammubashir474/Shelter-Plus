@@ -97,6 +97,30 @@ public class SettingsActivity extends AppCompatActivity
         outState.clear();
     }
 
+    // The answers of system screens a page opened (a certificate or file picked, a place to save
+    // to). Not once Shelter's lock closed this window on the way back (it asks again): someone
+    // else may have picked it. Back from such a screen on Android 14 and later, they wait a
+    // moment for a screen-off Android may still hand over (AppLock.holdResults()).
+    @Override
+    @SuppressWarnings("deprecation")
+    protected void onActivityResult(int requestCode, int resultCode, @Nullable Intent data) {
+        if (isFinishing() || isDestroyed()) return;
+        long hold = net.typeblog.shelter.util.AppLock.holdResults();
+        if (hold > 0) {
+            mHandler.postDelayed(() -> {
+                if (!isFinishing() && !isDestroyed()) super.onActivityResult(requestCode, resultCode, data);
+            }, hold);
+            return;
+        }
+        super.onActivityResult(requestCode, resultCode, data);
+    }
+
+    @Override
+    public void onRequestPermissionsResult(int requestCode, @NonNull String[] permissions, @NonNull int[] grantResults) {
+        if (isFinishing() || isDestroyed()) return;
+        super.onRequestPermissionsResult(requestCode, permissions, grantResults);
+    }
+
     IShelterService getWorkService() {
         return mServiceWork;
     }

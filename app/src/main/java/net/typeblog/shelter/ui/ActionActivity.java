@@ -146,6 +146,8 @@ public class ActionActivity extends Activity {
     }
 
     private void confirmPanic() {
+        // A dialog needs a live screen (it would crash Shelter otherwise)
+        if (isFinishing() || isDestroyed()) return;
         new android.app.AlertDialog.Builder(this, ListStyle.dialogTheme(this))
                 .setTitle(R.string.security_delete_profile)
                 .setMessage(R.string.panic_confirm)

@@ -259,10 +259,12 @@
             android:theme="@style/Theme.AppCompat.Translucent.NoTitleBar"
             android:exported="false" />
 
-        <!-- One-shot actions without a screen: tiles, launcher shortcuts and automation -->
+        <!-- One-shot actions without a screen: tiles, launcher shortcuts and automation. Not
+             noHistory: Android's own PIN screen (Shelter's lock on Android 9 and 10) covers it,
+             and a noHistory activity was closed then, so its confirmation crashed after the PIN.
+             Every path finishes it itself. -->
         <activity android:name=".ui.ActionActivity"
             android:excludeFromRecents="true"
-            android:noHistory="true"
             android:taskAffinity=""
             android:theme="@android:style/Theme.Translucent.NoTitleBar"
             android:exported="false" />

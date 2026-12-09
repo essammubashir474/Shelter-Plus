@@ -150,6 +150,9 @@ public class MainActivity extends AppCompatActivity {
     // thing kept across a recreation (see onSaveInstanceState()).
     private static final String STATE_TAB = "plus_main_tab";
     private int mRestoreTab = -1;
+    // Whether the screen Android rebuilt had passed the lock (see init())
+    private static final String STATE_UNLOCKED = "plus_unlocked";
+    private boolean mWasUnlocked = false;
 
     // Two services running in main / work profile
     private IShelterService mServiceMain = null;
@@ -169,6 +172,7 @@ public class MainActivity extends AppCompatActivity {
         // Binders from the previous process, leaving the lists empty.
         // Only the tab that was showing is taken over (our own key, see onSaveInstanceState()).
         mRestoreTab = savedInstanceState != null ? savedInstanceState.getInt(STATE_TAB, -1) : -1;
+        mWasUnlocked = savedInstanceState != null && savedInstanceState.getBoolean(STATE_UNLOCKED, false);
         super.onCreate(null);
         setContentView(R.layout.activity_main);
         setSupportActionBar(findViewById(R.id.main_toolbar));
@@ -215,6 +219,24 @@ public class MainActivity extends AppCompatActivity {
             // Recreated again before the tabs came back
             outState.putInt(STATE_TAB, mRestoreTab);
         }
+        // And whether it had passed the lock (not when rebuilt to ask again, relock())
+        outState.putBoolean(STATE_UNLOCKED, mUnlocked && !mRelocking);
+    }
+
+    // The screen's answers from system screens it opened. Not once it is being rebuilt to ask
+    // again (AppLock), and not before a screen-off Android may still hand over (holdResults()).
+    @Override
+    @SuppressWarnings("deprecation")
+    protected void onActivityResult(int requestCode, int resultCode, @Nullable Intent data) {
+        if (isFinishing() || isDestroyed() || mRelocking) return;
+        long hold = net.typeblog.shelter.util.AppLock.holdResults();
+        if (hold > 0) {
+            mHandler.postDelayed(() -> {
+                if (!isFinishing() && !isDestroyed() && !mRelocking) super.onActivityResult(requestCode, resultCode, data);
+            }, hold);
+            return;
+        }
+        super.onActivityResult(requestCode, resultCode, data);
     }
 
     // Set once the user has passed the lock (if one is set) for this instance
@@ -253,11 +275,17 @@ public class MainActivity extends AppCompatActivity {
 
     private void init() {
         if (isFinishing() || isDestroyed()) return;
+        // Taken whatever else lets this screen through: left over, it would let a later one through
+        boolean carriedOver = net.typeblog.shelter.util.AppLock.takeCarryOver();
+        // Rebuilt by Android (a new theme or language, split screen) while Shelter was in front,
+        // after this screen had passed: asking again then only got in the way
+        boolean rebuilt = mWasUnlocked && net.typeblog.shelter.util.AppLock.stillPassed();
+        mWasUnlocked = false;
         if (!mUnlocked && net.typeblog.shelter.util.AppLock.isShelterLocked()
                 && mStorage.getBoolean(LocalStorageManager.PREF_HAS_SETUP)
                 && net.typeblog.shelter.util.AppLock.isAvailable(this)
                 && !net.typeblog.shelter.util.AppLock.recentlyUnlocked()
-                && !net.typeblog.shelter.util.AppLock.takeCarryOver()) {
+                && !carriedOver && !rebuilt) {
             // Nothing is loaded or shown before the phone's own check has passed
             getWindow().addFlags(android.view.WindowManager.LayoutParams.FLAG_SECURE);
             // Asked once this screen has the focus: a question put up while the screen was still
@@ -371,6 +399,8 @@ public class MainActivity extends AppCompatActivity {
 
     @Override
     public void onRequestPermissionsResult(int requestCode, @NonNull String[] permissions, @NonNull int[] grantResults) {
+        // Being rebuilt to ask again (AppLock): the answer would go to a screen that is going away
+        if (isFinishing() || isDestroyed() || mRelocking) return;
         super.onRequestPermissionsResult(requestCode, permissions, grantResults);
         if (requestCode == REQUEST_PERMISSION_INSTALLED_APPS) {
             // Carry on whatever the answer was

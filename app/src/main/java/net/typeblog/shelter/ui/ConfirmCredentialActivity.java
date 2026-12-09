@@ -14,17 +14,29 @@ import net.typeblog.shelter.util.DebugLog;
 // password) and hands the answer back to whoever asked (AppLock.authenticate()).
 public class ConfirmCredentialActivity extends Activity {
     private static final String EXTRA_ID = "id";
+    private static final String EXTRA_PROCESS = "process";
     private static final String EXTRA_TITLE = "title";
     private static final int REQUEST_CONFIRM = 1;
 
+    // The answers handed back
+    public static final int CONFIRMED = 1;
+    public static final int REFUSED = 2;
+    // Closed without an answer (Shelter's task cleared from under it, swiped away): nobody refused
+    public static final int NO_ANSWER = 3;
+    // Android's check could not be shown at all (no screen lock any more, or it would not open)
+    public static final int UNAVAILABLE = 4;
+
     public interface Answer {
-        void done(boolean confirmed);
+        void done(int answer);
     }
 
     // Waiting answers, by number; main thread only, in memory only (nothing outside Shelter can
     // start this screen: it is not exported)
     private static final java.util.Map<Integer, Answer> sWaiting = new java.util.HashMap<>();
     private static int sNext = 1;
+    // This process's mark: the numbers start at 1 again in a new process, and a check Android
+    // brings back from the old one must not answer a newer question that got the same number
+    private static final long sProcess = new java.security.SecureRandom().nextLong();
 
     // From an activity on the main thread. False if the check could not be started.
     public static boolean ask(Activity from, CharSequence title, Answer answer) {
@@ -33,6 +45,7 @@ public class ConfirmCredentialActivity extends Activity {
         try {
             from.startActivity(new Intent(from, ConfirmCredentialActivity.class)
                     .putExtra(EXTRA_ID, id)
+                    .putExtra(EXTRA_PROCESS, sProcess)
                     .putExtra(EXTRA_TITLE, title == null ? null : title.toString()));
             return true;
         } catch (RuntimeException e) {
@@ -51,8 +64,9 @@ public class ConfirmCredentialActivity extends Activity {
         mId = getIntent().getIntExtra(EXTRA_ID, 0);
         // Rebuilt by Android while Android's check is in front: its answer comes back here
         if (savedInstanceState != null) return;
-        if (!sWaiting.containsKey(mId)) {
+        if (!ours() || !sWaiting.containsKey(mId)) {
             // Nobody is waiting any more (Shelter's process was restarted meanwhile)
+            mAnswered = true;
             finish();
             return;
         }
@@ -62,35 +76,43 @@ public class ConfirmCredentialActivity extends Activity {
                 : keyguard.createConfirmDeviceCredentialIntent(getIntent().getStringExtra(EXTRA_TITLE), null);
         if (check == null) {
             // No screen lock (any more): nothing to check against, as everywhere in Shelter's lock
-            answer(true);
+            answer(UNAVAILABLE);
             return;
         }
         try {
             startActivityForResult(check, REQUEST_CONFIRM);
         } catch (RuntimeException e) {
             DebugLog.e("App lock: Android's screen-lock check did not open", e);
-            answer(false);
+            answer(UNAVAILABLE);
         }
+    }
+
+    // Asked in this process (see sProcess)
+    private boolean ours() {
+        return getIntent().getLongExtra(EXTRA_PROCESS, 0) == sProcess;
     }
 
     @Override
     protected void onActivityResult(int requestCode, int resultCode, Intent data) {
         super.onActivityResult(requestCode, resultCode, data);
-        if (requestCode == REQUEST_CONFIRM) answer(resultCode == RESULT_OK);
+        if (requestCode == REQUEST_CONFIRM) answer(resultCode == RESULT_OK ? CONFIRMED : REFUSED);
     }
 
     @Override
     protected void onDestroy() {
         super.onDestroy();
-        // Closed without an answer (not when Android only rebuilds this screen)
-        if (!isChangingConfigurations()) answer(false);
+        // Closed without an answer. Not when Android only takes this screen down for a while
+        // (turned, or "Don't keep activities"): it comes back with the answer.
+        if (isFinishing()) answer(NO_ANSWER);
     }
 
-    private void answer(boolean confirmed) {
+    private void answer(int answer) {
         if (mAnswered) return;
         mAnswered = true;
-        Answer answer = sWaiting.remove(mId);
         if (!isFinishing()) finish();
-        if (answer != null) answer.done(confirmed);
+        // Asked in an earlier process: whoever asked is gone, and the number may be another's now
+        if (!ours()) return;
+        Answer waiting = sWaiting.remove(mId);
+        if (waiting != null) waiting.done(answer);
     }
 }
