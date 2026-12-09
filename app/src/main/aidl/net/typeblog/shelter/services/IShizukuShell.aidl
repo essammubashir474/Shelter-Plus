@@ -50,4 +50,10 @@ interface IShizukuShell {
     // "cmd deviceidle whitelist +<package>" (on) or "-<package>" (off): the battery
     // optimisation exemption. Android keeps this list for all users together.
     String setPowerAllowlisted(String packageName, boolean on) = 11;
+
+    // "pm grant" (on) or "pm revoke" (off) of android.permission.INTERACT_ACROSS_USERS for
+    // the Samsung Keyboard port (com.samsung.android.honeyboard) of the given user, so that its
+    // clipboard lists of the two profiles can follow each other. The package and the permission
+    // are fixed: nothing else can be granted through here.
+    String setKeyboardClipSync(int userId, boolean on) = 12;
 }

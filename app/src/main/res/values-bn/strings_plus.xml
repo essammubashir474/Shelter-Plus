@@ -989,4 +989,26 @@
     <string name="settings_donate_kofi_desc">একবারের উপহার</string>
     <string name="settings_donate_liberapay_desc">প্রতি মাসে ছোট উপহার</string>
     <string name="hub_guide_desc">লক্ষ্য ধরে সেটআপ, দেশ ও ভ্রমণের প্যাক, Shelter কী করে</string>
+    <!-- Samsung Keyboard clipboard sync (see values/strings_plus.xml) -->
+    <string name="kbclip">Samsung Keyboard: দুই প্রোফাইলে ক্লিপবোর্ড সিঙ্ক</string>
+    <string name="kbclip_desc">Samsung Keyboard-কে অন্য প্রোফাইলে পৌঁছাতে দেয়, ফলে এক প্রোফাইলে ক্লিপবোর্ডের কোনো ক্লিপ মুছলে অন্যটিতেও তা মুছে যায়। Shelter শুধু এটুকুই করে: Shizuku দিয়ে কীবোর্ডটিকে এর জন্য দরকারি Android-এর অনুমতিটি দেয় (ব্যবহারকারীদের মধ্যে যোগাযোগের অনুমতি), আর কখনও আপনার ক্লিপ পড়ে না। এটি একটি শক্তিশালী অনুমতি: তখন কীবোর্ডটি এবং এর সঙ্গে যুক্ত অ্যাপগুলো (Keys Cafe, Theme Park) শুধু ক্লিপ নয়, আপনার অন্য প্রোফাইলের অ্যাপ ও ডেটাতেও পৌঁছাতে পারে। কীবোর্ডের এই সংস্করণে ভরসা থাকলে তবেই এটি চালু করুন। কীবোর্ডটি দুই প্রোফাইলেই থাকতে হবে, আর সেটি এমন সংস্করণ হতে হবে যা এই অনুমতি ব্যবহার করে (পোর্ট করা কীবোর্ডের v5 বা তার পরের সংস্করণ)।</string>
+    <string name="kbclip_confirm">%1$s-কে দুই প্রোফাইলেই ব্যবহারকারীদের মধ্যে যোগাযোগের অনুমতি দেবেন?\n\nএটি Android-এর একটি শক্তিশালী অনুমতি। তখন কীবোর্ডটি শুধু নিজের ক্লিপ নয়, আপনার অন্য প্রোফাইলের অ্যাপ ও ডেটাতেও পৌঁছাতে পারবে, যতক্ষণ না আপনি এটি বন্ধ করেন বা কীবোর্ডটি আনইনস্টল করেন। কীবোর্ডের এই সংস্করণে ভরসা থাকলে তবেই এটি করুন।</string>
+    <string name="kbclip_confirm_ok">অনুমতি দিন</string>
+    <string name="kbclip_desc_short">এক প্রোফাইলে মোছা ক্লিপ অন্যটিতেও মুছে যায়। Shizuku লাগবে</string>
+    <string name="kbclip_personal_only">শুধু ব্যক্তিগত প্রোফাইলে চালু</string>
+    <string name="kbclip_work_only">শুধু অফিস প্রোফাইলে চালু</string>
+    <string name="kbclip_not_in_personal">Samsung Keyboard ব্যক্তিগত প্রোফাইলে নেই</string>
+    <string name="kbclip_not_in_work">Samsung Keyboard অফিস প্রোফাইলে নেই</string>
+    <string name="kbclip_partial">Samsung Keyboard শুধু একটি প্রোফাইলে অনুমতিটি পেয়েছে। দুই প্রোফাইলেই চালু করবেন, নাকি দুটিতেই বন্ধ করবেন?</string>
+    <string name="kbclip_partial_on">দুটিতেই চালু</string>
+    <string name="kbclip_partial_off">দুটিতেই বন্ধ</string>
+    <string name="kbclip_missing_personal">Samsung Keyboard ব্যক্তিগত প্রোফাইলে ইনস্টল করা নেই। সেখানে এটি ইনস্টল করুন, তারপর আবার চেষ্টা করুন।</string>
+    <string name="kbclip_missing_work">Samsung Keyboard অফিস প্রোফাইলে ইনস্টল করা নেই। এটি অফিস প্রোফাইলে কপি করুন, তারপর আবার চেষ্টা করুন।</string>
+    <string name="kbclip_missing_both">Samsung Keyboard ইনস্টল করা নেই। এটি ইনস্টল করে অফিস প্রোফাইলে কপি করুন, তারপর আবার চেষ্টা করুন।</string>
+    <string name="kbclip_too_old">Samsung Keyboard-এর এই সংস্করণ অনুমতিটি চায় না, তাই Android তা দিতে পারে না। কীবোর্ডের আরও নতুন সংস্করণ ইনস্টল করুন (পোর্ট করা কীবোর্ডের v5 বা তার পরের সংস্করণ), তারপর আবার চেষ্টা করুন।</string>
+    <string name="kbclip_needs_clone">Shizuku এখনও অফিস প্রোফাইলে পৌঁছাতে পারছে না। সেটিংসে “%1$s” চালু করুন, তারপর আবার চেষ্টা করুন।</string>
+    <string name="kbclip_clone_stale">“%1$s” চালু থাকলেও Shizuku অফিস প্রোফাইলে পৌঁছাতে পারছে না। সেটিংসে ওই সেটিংটি বন্ধ করে আবার চালু করুন, তারপর আবার চেষ্টা করুন।</string>
+    <string name="kbclip_failed_silent">Android পরিবর্তনটি করেনি, আর কেন করেনি তাও জানায়নি। আবার চেষ্টা করুন।</string>
+    <string name="kbclip_frozen">Samsung Keyboard অফিস প্রোফাইলে ফ্রিজ করা আছে, আর Android ফ্রিজ করা অ্যাপের অনুমতি বদলাতে পারে না। এটি আনফ্রিজ করুন, তারপর আবার চেষ্টা করুন।</string>
+    <string name="kbclip_failed">Shizuku এটি বদলাতে পারেনি:\n\n%1$s</string>
 </resources>

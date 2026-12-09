@@ -1011,4 +1011,26 @@
     <string name="api_work_no_answer">Рабочий профиль не ответил вовремя, поэтому команда могла не выполниться. Если рабочий профиль заблокирован или приостановлен, сначала разблокируйте или включите его. Затем отправьте команду снова.</string>
     <string name="settings_donate_kofi_desc">Разовый подарок</string>
     <string name="settings_donate_liberapay_desc">Небольшой ежемесячный подарок</string>
+    <!-- Samsung Keyboard clipboard sync (see values/strings_plus.xml) -->
+    <string name="kbclip">Samsung Keyboard: синхронизировать буфер обмена</string>
+    <string name="kbclip_desc">Даёт Samsung Keyboard доступ к другому профилю, чтобы запись, которую вы удалили из буфера обмена в одном профиле, удалялась и в другом. Shelter только выдаёт клавиатуре нужное для этого разрешение Android (на взаимодействие между пользователями) через Shizuku и никогда не читает ваши записи. Это мощное разрешение: с ним клавиатура и связанные с ней приложения (Keys Cafe, Theme Park) получат доступ к приложениям и данным в другом вашем профиле, а не только к записям из буфера обмена. Включайте это, только если доверяете этой версии клавиатуры. Клавиатура должна быть в обоих профилях, в версии, которая использует это разрешение (портированная сборка v5 или новее).</string>
+    <string name="kbclip_confirm">Выдать приложению %1$s разрешение на взаимодействие между пользователями в обоих профилях?\n\nЭто мощное разрешение Android. С ним у клавиатуры будет доступ к приложениям и данным в другом вашем профиле, а не только к своим записям из буфера обмена, пока вы не выключите этот переключатель или не удалите клавиатуру. Соглашайтесь, только если доверяете этой версии клавиатуры.</string>
+    <string name="kbclip_confirm_ok">Выдать разрешение</string>
+    <string name="kbclip_desc_short">Запись, удалённая в одном профиле, удаляется и в другом. Нужен Shizuku</string>
+    <string name="kbclip_personal_only">Включено только в личном профиле</string>
+    <string name="kbclip_work_only">Включено только в рабочем профиле</string>
+    <string name="kbclip_not_in_personal">В личном профиле нет Samsung Keyboard</string>
+    <string name="kbclip_not_in_work">В рабочем профиле нет Samsung Keyboard</string>
+    <string name="kbclip_partial">У Samsung Keyboard это разрешение есть только в одном профиле. Включить в обоих профилях или выключить в обоих?</string>
+    <string name="kbclip_partial_on">Включить в обоих</string>
+    <string name="kbclip_partial_off">Выключить в обоих</string>
+    <string name="kbclip_missing_personal">Клавиатура Samsung Keyboard не установлена в личном профиле. Установите её там и попробуйте снова.</string>
+    <string name="kbclip_missing_work">Клавиатура Samsung Keyboard не установлена в рабочем профиле. Скопируйте её в рабочий профиль и попробуйте снова.</string>
+    <string name="kbclip_missing_both">Клавиатура Samsung Keyboard не установлена. Установите её, скопируйте в рабочий профиль и попробуйте снова.</string>
+    <string name="kbclip_too_old">Эта версия Samsung Keyboard не просит нужное разрешение, поэтому Android не может его выдать. Установите более новую версию клавиатуры (портированная сборка v5 или новее) и попробуйте снова.</string>
+    <string name="kbclip_needs_clone">У Shizuku пока нет доступа к рабочему профилю. Включите «%1$s» в настройках и попробуйте снова.</string>
+    <string name="kbclip_clone_stale">У Shizuku нет доступа к рабочему профилю, хотя настройка «%1$s» включена. Выключите её в настройках и включите обратно, затем попробуйте снова.</string>
+    <string name="kbclip_failed_silent">Android не внёс изменение и не объяснил почему. Попробуйте снова.</string>
+    <string name="kbclip_frozen">Клавиатура Samsung Keyboard заморожена в рабочем профиле, а Android не может менять разрешения замороженного приложения. Разморозьте её и попробуйте снова.</string>
+    <string name="kbclip_failed">Shizuku не смог это изменить:\n\n%1$s</string>
 </resources>

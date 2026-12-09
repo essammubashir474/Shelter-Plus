@@ -30,6 +30,7 @@ public final class Features {
             new FeatLife(),       // contacts, files, two numbers, families
             new FeatAuto(),       // automation, home screen, power users
             new FeatGuide(),      // regions, set-up and trust
+            new FeatKeyboard(),   // Samsung Keyboard: its clipboard lists of the two profiles
     };
 
     private static String name(FeatureGroup g) {

@@ -1014,4 +1014,45 @@
     <!-- max 40: under "Liberapay" in the support window -->
     <string name="settings_donate_liberapay_desc">Small monthly gift</string>
     <string name="hub_guide_desc">Set up by goal, country and trip packs, what Shelter does</string>
+
+    <!-- Samsung Keyboard clipboard sync: a switch on "Sharing between profiles", Clipboard
+         (ui/WorkSettingsFragments SharingFragment, plus/FeatKeyboard). "Samsung Keyboard" is an
+         app's name and stays as it is. The row is only shown where that keyboard is installed. -->
+    <!-- max 50: the title of the switch -->
+    <string name="kbclip">Samsung Keyboard: sync clipboard between profiles</string>
+    <string name="kbclip_desc">Lets Samsung Keyboard reach the other profile, so a clip you delete in one profile is deleted in the other too. Shelter only gives the keyboard Android\'s permission for that (to interact across users), through Shizuku, and never reads your clips. It is a strong permission: the keyboard, and the apps that share its identity (Keys Cafe, Theme Park), can then reach apps and data in your other profile, not only clips. Switch it on only if you trust this keyboard build. The keyboard must be in both profiles, in a build that uses the permission (the port\'s v5 or later).</string>
+    <!-- The keyboard\'s name where the installed app\'s own cannot be read -->
+    <string name="kbclip_name" translatable="false">Samsung Keyboard</string>
+    <!-- Asked before the permission is given. %1$s: the name of the installed keyboard app, usually Samsung Keyboard -->
+    <string name="kbclip_confirm">Give %1$s the permission to interact across users, in both profiles?\n\nThis is a strong Android permission. The keyboard can then reach apps and data in your other profile, not only its clips, until you switch this off or uninstall the keyboard. Do this only if you trust this keyboard build.</string>
+    <!-- max 20: a button -->
+    <string name="kbclip_confirm_ok">Give permission</string>
+    <!-- max 70 -->
+    <string name="kbclip_desc_short">A clip deleted in one profile is deleted in the other. Needs Shizuku</string>
+    <!-- max 50: shown in the row instead of the description while that is the case -->
+    <string name="kbclip_personal_only">On in the personal profile only</string>
+    <!-- max 50 -->
+    <string name="kbclip_work_only">On in the work profile only</string>
+    <!-- max 50 -->
+    <string name="kbclip_not_in_personal">Samsung Keyboard is not in the personal profile</string>
+    <!-- max 50 -->
+    <string name="kbclip_not_in_work">Samsung Keyboard is not in the work profile</string>
+    <!-- A question with the two buttons after it and Cancel -->
+    <string name="kbclip_partial">Samsung Keyboard has the permission in one profile only. Switch it on in both profiles, or off in both?</string>
+    <!-- max 20: a button -->
+    <string name="kbclip_partial_on">On in both</string>
+    <!-- max 20: a button -->
+    <string name="kbclip_partial_off">Off in both</string>
+    <string name="kbclip_missing_personal">Samsung Keyboard is not installed in the personal profile. Install it there, then try again.</string>
+    <string name="kbclip_missing_work">Samsung Keyboard is not installed in the work profile. Copy it into the work profile, then try again.</string>
+    <string name="kbclip_missing_both">Samsung Keyboard is not installed. Install it and copy it into the work profile, then try again.</string>
+    <string name="kbclip_too_old">This build of Samsung Keyboard does not ask for the permission, so Android cannot give it. Install a newer build of the keyboard (the port\'s v5 or later), then try again.</string>
+    <!-- %1$s: the name of the setting "Copy apps with Shizuku" -->
+    <string name="kbclip_needs_clone">Shizuku cannot reach the work profile yet. Switch on \"%1$s\" in Settings, then try again.</string>
+    <!-- %1$s: the name of the setting "Copy apps with Shizuku" -->
+    <string name="kbclip_clone_stale">Shizuku cannot reach the work profile although \"%1$s\" is on. Switch that setting off and on again in Settings, then try again.</string>
+    <string name="kbclip_failed_silent">Android did not make the change and did not say why. Try again.</string>
+    <string name="kbclip_frozen">Samsung Keyboard is frozen in the work profile, and Android cannot change the permissions of a frozen app. Unfreeze it, then try again.</string>
+    <!-- %1$s: what Android answered, in its own words (English) -->
+    <string name="kbclip_failed">Shizuku could not change this:\n\n%1$s</string>
 </resources>

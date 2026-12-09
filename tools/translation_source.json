@@ -17121,6 +17121,111 @@
    "kind": "string",
    "text": "Sharing, privacy, lock, tools"
   },
+  "kbclip": {
+   "hash": "f4a7213d6395ee5d",
+   "kind": "string",
+   "text": "Samsung Keyboard: sync clipboard between profiles"
+  },
+  "kbclip_clone_stale": {
+   "hash": "83c5b0a5c6385ad9",
+   "kind": "string",
+   "text": "Shizuku cannot reach the work profile although \\\"%1$s\\\" is on. Switch that setting off and on again in Settings, then try again."
+  },
+  "kbclip_confirm": {
+   "hash": "176aee31d5163b1c",
+   "kind": "string",
+   "text": "Give %1$s the permission to interact across users, in both profiles?\\n\\nThis is a strong Android permission. The keyboard can then reach apps and data in your other profile, not only its clips, until you switch this off or uninstall the keyboard. Do this only if you trust this keyboard build."
+  },
+  "kbclip_confirm_ok": {
+   "hash": "0ebb9404955c73e5",
+   "kind": "string",
+   "text": "Give permission"
+  },
+  "kbclip_desc": {
+   "hash": "7c5c96964dd0a7ae",
+   "kind": "string",
+   "text": "Lets Samsung Keyboard reach the other profile, so a clip you delete in one profile is deleted in the other too. Shelter only gives the keyboard Android\\'s permission for that (to interact across users), through Shizuku, and never reads your clips. It is a strong permission: the keyboard, and the apps that share its identity (Keys Cafe, Theme Park), can then reach apps and data in your other profile, not only clips. Switch it on only if you trust this keyboard build. The keyboard must be in both profiles, in a build that uses the permission (the port\\'s v5 or later)."
+  },
+  "kbclip_desc_short": {
+   "hash": "17041832ad32029f",
+   "kind": "string",
+   "text": "A clip deleted in one profile is deleted in the other. Needs Shizuku"
+  },
+  "kbclip_failed": {
+   "hash": "ec19f101b9c538e8",
+   "kind": "string",
+   "text": "Shizuku could not change this:\\n\\n%1$s"
+  },
+  "kbclip_failed_silent": {
+   "hash": "7cc770bcd3c15b3f",
+   "kind": "string",
+   "text": "Android did not make the change and did not say why. Try again."
+  },
+  "kbclip_frozen": {
+   "hash": "bafde2b79eef9c77",
+   "kind": "string",
+   "text": "Samsung Keyboard is frozen in the work profile, and Android cannot change the permissions of a frozen app. Unfreeze it, then try again."
+  },
+  "kbclip_missing_both": {
+   "hash": "6ec8834cef357558",
+   "kind": "string",
+   "text": "Samsung Keyboard is not installed. Install it and copy it into the work profile, then try again."
+  },
+  "kbclip_missing_personal": {
+   "hash": "d99841089b599dfd",
+   "kind": "string",
+   "text": "Samsung Keyboard is not installed in the personal profile. Install it there, then try again."
+  },
+  "kbclip_missing_work": {
+   "hash": "c7747d2c81973d85",
+   "kind": "string",
+   "text": "Samsung Keyboard is not installed in the work profile. Copy it into the work profile, then try again."
+  },
+  "kbclip_needs_clone": {
+   "hash": "79fc5f399ea3e5d8",
+   "kind": "string",
+   "text": "Shizuku cannot reach the work profile yet. Switch on \\\"%1$s\\\" in Settings, then try again."
+  },
+  "kbclip_not_in_personal": {
+   "hash": "aa758c627d197224",
+   "kind": "string",
+   "text": "Samsung Keyboard is not in the personal profile"
+  },
+  "kbclip_not_in_work": {
+   "hash": "d0833bab21f4cc29",
+   "kind": "string",
+   "text": "Samsung Keyboard is not in the work profile"
+  },
+  "kbclip_partial": {
+   "hash": "13e0800c3be377ab",
+   "kind": "string",
+   "text": "Samsung Keyboard has the permission in one profile only. Switch it on in both profiles, or off in both?"
+  },
+  "kbclip_partial_off": {
+   "hash": "12ec9adbd0073230",
+   "kind": "string",
+   "text": "Off in both"
+  },
+  "kbclip_partial_on": {
+   "hash": "7e3dae855d994bfa",
+   "kind": "string",
+   "text": "On in both"
+  },
+  "kbclip_personal_only": {
+   "hash": "cc1c17466f97eb16",
+   "kind": "string",
+   "text": "On in the personal profile only"
+  },
+  "kbclip_too_old": {
+   "hash": "7b873aebf9125e64",
+   "kind": "string",
+   "text": "This build of Samsung Keyboard does not ask for the permission, so Android cannot give it. Install a newer build of the keyboard (the port\\'s v5 or later), then try again."
+  },
+  "kbclip_work_only": {
+   "hash": "e8e20dda6412ac4f",
+   "kind": "string",
+   "text": "On in the work profile only"
+  },
   "limit_reached_desc_n": {
    "hash": "e6479c76f123dadc",
    "kind": "plurals",

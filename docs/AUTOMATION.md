@@ -83,7 +83,7 @@ Events from the work profile, and the mode/focus state that `main.status` report
 
 The core commands that wake apps (and may show the app-lock prompt) are: `unfreezeAll`, `timedUnfreeze`, `plus.modeApply`, `plus.focusEnd`, `enableSystemApps`, `main.launch`, `setFrozen` / `freezeScope` / `main.group` with `frozen=false`, `setSuspended` with `suspended=false`, `plus.limit` with `minutes` `0` or missing (it gives a paused app back), `plus.modePut` when the mode has `apps` or a time of day (`minute` `0` or more), `plus.calendarMode` with a mode, `plus.import` (always: saved settings can bring switched-on rules that wake apps, and modes with a time of day), and `plus.rulePut` for a rule that is switched on (`enabled` not `false`) and whose action can wake apps (`unfreeze:<packages>`, `unfreeze_all`, `mode:<id>`, or an action Shelter does not know; not `freeze…` or `focus:<minutes>`). The commands of the [feature pages](#feature-pages-shelter-plus-21) marked *app lock* in the overview are behind it as well, some only with certain arguments.
 
-**Missing arguments.** These commands refuse to run without their key arguments and answer `ok=false` with *Missing argument: X* instead of guessing: `setFrozen`, `setSuspended`, `freezeScope`, `setPolicy`, `setPermission`, `setQuietMode`, `main.setQuietMode`, `plus.dnsFilter`, `plus.vpnLockdown`, `plus.netSchedule`, `plus.modePut`, `plus.setBool`, `main.setBool`, `main.group`, `main.launch`. `wipeProfile` needs the extra `confirm` = `WIPE`. In other commands a missing argument takes its default (`false`, `0` or the default named in the table), so always send every argument marked "yes" under *Required*. The feature pages check their own required arguments the same way (see their pages).
+**Missing arguments.** These commands refuse to run without their key arguments and answer `ok=false` with *Missing argument: X* instead of guessing: `setFrozen`, `setSuspended`, `freezeScope`, `setPolicy`, `setPermission`, `setQuietMode`, `main.setQuietMode`, `plus.dnsFilter`, `plus.vpnLockdown`, `plus.netSchedule`, `plus.modePut`, `plus.setBool`, `main.setBool`, `main.group`, `main.launch`, `main.keyboardClipSyncSet`. `wipeProfile` needs the extra `confirm` = `WIPE`. In other commands a missing argument takes its default (`false`, `0` or the default named in the table), so always send every argument marked "yes" under *Required*. The feature pages check their own required arguments the same way (see their pages).
 
 The arguments `owner` and `fromUi` are reserved for Shelter's own screens and are removed from every request.
 
@@ -283,7 +283,7 @@ Lists of numbers or booleans, nested objects and lists of objects are **only in 
 
 To avoid the PIN screen, unlock the work profile first, for example by opening a work app, then send the command.
 
-**Slow commands.** A few personal-side commands wait for something slow: Shizuku (`main.callFix`, `main.driverBattery`), a server on the internet (`main.updateCheck`, `main.netPublicIp`), deriving a key (`main.travelPack`, `main.travelOpen`) or reading every personal app (`main.personalPreinstalled`). They run in the background and answer once they are done, up to about a minute later. Meanwhile Shelter's command screen lets taps through, and the answer still arrives if Android recreates that screen.
+**Slow commands.** A few personal-side commands wait for something slow: Shizuku (`main.callFix`, `main.driverBattery`, `main.keyboardClipSyncSet`), a server on the internet (`main.updateCheck`, `main.netPublicIp`), deriving a key (`main.travelPack`, `main.travelOpen`) or reading every personal app (`main.personalPreinstalled`). They run in the background and answer once they are done, up to about a minute later. Meanwhile Shelter's command screen lets taps through, and the answer still arrives if Android recreates that screen.
 
 ### MacroDroid
 
@@ -438,6 +438,8 @@ How to read each entry:
 | [`setQuietMode`](#setquietmode) | Pause the work profile, from inside it | normal |
 | [`main.setQuietMode`](#mainsetquietmode) | Pause or resume the work profile | normal |
 | [`setTransferEntries`](#settransferentries) | Share-menu entries inside the work profile | normal |
+| [`main.keyboardClipSync`](#mainkeyboardclipsync) | Samsung Keyboard clipboard sync: is it on, and what is missing | normal |
+| [`main.keyboardClipSyncSet`](#mainkeyboardclipsyncset) | Samsung Keyboard clipboard sync on or off (Shizuku) | normal with `on=false`; delete/expose otherwise |
 | **Network and VPN** | | |
 | [`listVpnApps`](#listvpnapps) | VPN apps and the always-on VPN | normal |
 | [`setAlwaysOnVpn`](#setalwaysonvpn) | Set or remove the always-on VPN | delete/expose; kids mode, owner only (while the filter is on) |
@@ -1305,6 +1307,70 @@ Shelter's own entries **inside the work profile**: "Send to personal profile" in
 
 ```sh
 adb shell am start -a net.typeblog.shelter.api.COMMAND -n net.typeblog.shelter/.ui.CommandActivity --es command setTransferEntries --ez share true --ez links false
+```
+
+#### `main.keyboardClipSync`
+
+The state of the switch **Samsung Keyboard: sync clipboard between profiles** (Sharing between profiles, Clipboard). The Samsung Keyboard port (package `com.samsung.android.honeyboard`) keeps one clipboard list in each profile. Its builds that make the two lists follow each other (a clip deleted in one profile is deleted in the other) need Android's permission `android.permission.INTERACT_ACROSS_USERS`, which only a shell can give. Shelter's whole part is that grant, in both profiles, through Shizuku. It does not touch the keyboard or its clips.
+
+This is a strong permission: with it the keyboard can reach apps and data in the other profile, not only its clips. Android keeps permissions per app identity, so the apps that share the keyboard's (the Keys Cafe and Theme Park ports) get it too. What is done with it is up to the keyboard build.
+
+Nothing is saved: the answer is what Android says at that moment, read on the personal side. It needs neither Shizuku nor the work profile's Shelter, so it also works while the work profile is paused. A Samsung phone's own keyboard has the same package name; it is part of the system and Shelter leaves it alone (`systemKeyboard`).
+
+No arguments.
+
+**Returns:**
+
+| Key | Type | Meaning |
+|---|---|---|
+| `on` | boolean | The keyboard is in both profiles and has the permission in both. Always `false` when `systemKeyboard` is `true`. |
+| `personalInstalled`, `workInstalled` | boolean | The keyboard is installed in that profile (in the work profile: frozen or not; on Android 7 a frozen copy reads as not installed). |
+| `workFrozen` | boolean | The work profile's copy is frozen. Android cannot change the permissions of a frozen app: unfreeze it first. |
+| `systemKeyboard` | boolean | It is the phone's own keyboard, not the port: nothing can be switched. |
+| `declaresPermission` | boolean | The installed keyboard asks for the permission in its manifest. Android can only grant what an app asks for. Read from the personal profile's copy (Android keeps one build of an app for all profiles), so it is `false` while the keyboard is not in the personal profile. |
+| `personalGranted`, `workGranted` | boolean | The keyboard of that profile has the permission. (On Android 7 the work profile's cannot be read while the keyboard is not in the personal profile, and reads `false`.) |
+| `shizuku` | boolean | Shizuku is running and has allowed Shelter. |
+| `busy` | boolean | A change is running or waiting its turn right now, so the other keys may change in a moment. Only in this command's answer. |
+
+**Access:** normal.
+
+```sh
+adb shell am start -a net.typeblog.shelter.api.COMMAND -n net.typeblog.shelter/.ui.CommandActivity --es command main.keyboardClipSync
+```
+
+#### `main.keyboardClipSyncSet`
+
+Switch it on or off. On runs `pm grant --user <user> com.samsung.android.honeyboard android.permission.INTERACT_ACROSS_USERS` for the personal and the work profile in one run of Shizuku's shell; off runs `pm revoke` for both. Then Shelter reads the state again and answers with it. A [slow command](#getting-the-answer): the answer comes when Shizuku is done, usually within seconds; at the latest after two minutes when it had to wait for another change first.
+
+- If the state is already as asked, nothing runs and Shizuku is not needed (unless another change is on its way: then this one takes its turn after it).
+- On is not left half done: if the keyboard does not have the permission in both profiles afterwards, what this run gave is taken back. If even that fails (Shizuku stopped in between), the reason ends with where it is still on, and `personalGranted` / `workGranted` show it.
+- On needs "Copy apps with Shizuku" (the work profile keeps the shell out otherwise), and Shelter never switches that on for this command.
+- Off takes the permission away wherever the keyboard has it. The personal profile's goes without "Copy apps with Shizuku"; if the work profile's cannot be reached, the answer is `ok=false` with that reason and `workGranted` still `true`.
+- Taking it away stops new access at once. What the keyboard already has open may last until the keyboard is restarted.
+- One change runs at a time; a second one waits for the first and then runs, so two commands sent one after the other end in the state the second asked for. A command that has waited a minute for its turn answers *Shelter is still busy with a change to this from before. Send the command again.* and is not run later.
+
+| Argument | Type | Required | Meaning |
+|---|---|---|---|
+| `on` | boolean | yes | `true` gives the permission in both profiles, `false` takes it away in both. |
+
+**Returns:** the same keys as [`main.keyboardClipSync`](#mainkeyboardclipsync) (without `busy`), read after the change. Its own refusals (`ok=false`) carry them too, except the two about the argument; the delete/expose refusal comes before the command and carries none. Refusals, each with what to do:
+
+- *Missing argument: on*, *on must be true or false*.
+- *The Samsung Keyboard on this phone is the phone's own, not the port: …*
+- *The work profile is gone. …* (switching on needs one).
+- *Samsung Keyboard is not installed in the personal profile. …*, *… in the work profile. …*, *Samsung Keyboard is not installed. …* (switching on needs it in both).
+- *Samsung Keyboard is frozen in the work profile, and Android cannot change the permissions of a frozen app. Unfreeze it, then try again.* (`workFrozen`).
+- *This build of Samsung Keyboard does not ask for the permission, so Android cannot give it. …* (`declaresPermission` is false).
+- *This needs Shizuku. Start it in the Shizuku app …* and *Shizuku has not allowed Shelter yet. …* (allow it once in Shelter; a command cannot answer Shizuku's question).
+- *Shizuku cannot reach the work profile yet. Switch on "Copy apps with Shizuku" in Settings, then try again.* If it says *… although "Copy apps with Shizuku" is on. …*, the two sides of Shelter are out of step: switch that setting off and on again, or use the switch in Shelter once.
+- *Shizuku could not change this: …* with Android's own words, or *Android did not make the change and did not say why.*, for anything else; *Shizuku did not answer* when a run that has started does not end within a minute.
+
+Most of these reasons are the texts Shelter's own page shows, so they come in the app's language (English is quoted here). A reason may end with a second paragraph, *On in the personal profile only* or *On in the work profile only*, when the permission is still held there.
+
+**Access:** normal with `on` = `false` (taking a permission away). With `on` = `true`, or anything else, it gives another app a permission: delete/expose, so it needs "Allow commands that can delete or expose data" (without it the refusal is the delete/expose one, also when `on` is missing), and its answer goes only to the app that sent it (or to the apps you chose).
+
+```sh
+adb shell am start -a net.typeblog.shelter.api.COMMAND -n net.typeblog.shelter/.ui.CommandActivity --es command main.keyboardClipSyncSet --ez on false
 ```
 
 ---
@@ -2216,7 +2282,7 @@ adb shell 'am start -a net.typeblog.shelter.api.COMMAND -n net.typeblog.shelter/
 
 ### Updates and look (main.\*)
 
-These six are answered by Shelter in the personal profile and work even when the work profile is paused. The other personal-side commands are listed with their feature: [`main.launch`](#mainlaunch), [`main.groups`](#maingroups) and [`main.group`](#maingroup) under Apps and freezing, [`main.setQuietMode`](#mainsetquietmode) under Profile, policies and lock, [`main.autoFreezeList`](#mainautofreezelist) under Automation and schedules, and the rest on the [feature pages](#feature-pages-shelter-plus-21).
+These six are answered by Shelter in the personal profile and work even when the work profile is paused. The other personal-side commands are listed with their feature: [`main.launch`](#mainlaunch), [`main.groups`](#maingroups) and [`main.group`](#maingroup) under Apps and freezing, [`main.setQuietMode`](#mainsetquietmode), [`main.keyboardClipSync`](#mainkeyboardclipsync) and [`main.keyboardClipSyncSet`](#mainkeyboardclipsyncset) under Profile, policies and lock, [`main.autoFreezeList`](#mainautofreezelist) under Automation and schedules, and the rest on the [feature pages](#feature-pages-shelter-plus-21).
 
 #### `main.status`
 

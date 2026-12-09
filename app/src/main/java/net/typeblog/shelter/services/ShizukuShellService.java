@@ -295,6 +295,18 @@ public class ShizukuShellService extends IShizukuShell.Stub {
         return result;
     }
 
+    // The Samsung Keyboard port and the one permission it may be given here (the same names as
+    // plus/FeatKeyboard, which runs in Shelter's own process)
+    private static final String KEYBOARD = "com.samsung.android.honeyboard";
+    private static final String KEYBOARD_PERMISSION = "android.permission.INTERACT_ACROSS_USERS";
+
+    @Override
+    public String setKeyboardClipSync(int userId, boolean on) {
+        if (userId < 0) return "-1\nInvalid arguments";
+        return run(java.util.Arrays.asList("pm", on ? "grant" : "revoke", "--user", String.valueOf(userId),
+                KEYBOARD, KEYBOARD_PERMISSION), null, 0);
+    }
+
     @Override
     public String setPackagesSuspended(String[] packages, int userId, boolean suspended) {
         if (packages == null || packages.length == 0 || userId < 0) return "-1\nInvalid arguments";

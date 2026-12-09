@@ -965,4 +965,26 @@
     <string name="settings_donate_kofi_desc">Donasi sekali</string>
     <string name="settings_donate_liberapay_desc">Donasi kecil bulanan</string>
     <string name="hub_guide_desc">Siapkan sesuai tujuan, paket negara dan perjalanan, yang dilakukan Shelter</string>
+    <!-- Samsung Keyboard clipboard sync (see values/strings_plus.xml) -->
+    <string name="kbclip">Samsung Keyboard: sinkron papan klip antarprofil</string>
+    <string name="kbclip_desc">Membuat Samsung Keyboard bisa menjangkau profil lain, jadi klip yang Anda hapus di satu profil ikut terhapus di profil satunya. Shelter hanya memberi keyboard itu izin Android untuk keperluan ini (berinteraksi antarpengguna), melalui Shizuku, dan tidak pernah membaca klip Anda. Ini izin yang kuat: keyboard itu, dan aplikasi yang terikat dengannya (Keys Cafe, Theme Park), nantinya bisa menjangkau aplikasi dan data di profil Anda yang lain, bukan hanya klip. Aktifkan hanya jika Anda memercayai versi keyboard ini. Keyboard harus ada di kedua profil, dalam versi yang memakai izin itu (versi port v5 atau yang lebih baru).</string>
+    <string name="kbclip_confirm">Beri %1$s izin untuk berinteraksi antarpengguna, di kedua profil?\n\nIni izin Android yang kuat. Keyboard itu nantinya bisa menjangkau aplikasi dan data di profil Anda yang lain, bukan hanya klipnya sendiri, sampai Anda menonaktifkan ini atau mencopot pemasangan keyboard itu. Lakukan ini hanya jika Anda memercayai versi keyboard ini.</string>
+    <string name="kbclip_confirm_ok">Beri izin</string>
+    <string name="kbclip_desc_short">Klip yang dihapus di satu profil terhapus di keduanya. Perlu Shizuku</string>
+    <string name="kbclip_personal_only">Aktif hanya di profil pribadi</string>
+    <string name="kbclip_work_only">Aktif hanya di profil kerja</string>
+    <string name="kbclip_not_in_personal">Samsung Keyboard tidak ada di profil pribadi</string>
+    <string name="kbclip_not_in_work">Samsung Keyboard tidak ada di profil kerja</string>
+    <string name="kbclip_partial">Samsung Keyboard baru punya izin itu di satu profil saja. Aktifkan di kedua profil, atau nonaktifkan di keduanya?</string>
+    <string name="kbclip_partial_on">Aktif di keduanya</string>
+    <string name="kbclip_partial_off">Nonaktif di keduanya</string>
+    <string name="kbclip_missing_personal">Samsung Keyboard tidak terpasang di profil pribadi. Pasang dulu di sana, lalu coba lagi.</string>
+    <string name="kbclip_missing_work">Samsung Keyboard tidak terpasang di profil kerja. Salin ke profil kerja, lalu coba lagi.</string>
+    <string name="kbclip_missing_both">Samsung Keyboard tidak terpasang. Pasang dan salin ke profil kerja, lalu coba lagi.</string>
+    <string name="kbclip_too_old">Versi Samsung Keyboard ini tidak meminta izin tersebut, jadi Android tidak bisa memberikannya. Pasang versi keyboard yang lebih baru (versi port v5 atau yang lebih baru), lalu coba lagi.</string>
+    <string name="kbclip_needs_clone">Shizuku belum bisa menjangkau profil kerja. Aktifkan \"%1$s\" di Pengaturan, lalu coba lagi.</string>
+    <string name="kbclip_clone_stale">Shizuku tidak bisa menjangkau profil kerja, padahal \"%1$s\" aktif. Di Pengaturan, nonaktifkan setelan itu dan aktifkan lagi, lalu coba lagi.</string>
+    <string name="kbclip_failed_silent">Android tidak melakukan perubahan itu dan tidak memberi tahu alasannya. Coba lagi.</string>
+    <string name="kbclip_frozen">Samsung Keyboard dibekukan di profil kerja, dan Android tidak bisa mengubah izin aplikasi yang dibekukan. Cairkan dulu, lalu coba lagi.</string>
+    <string name="kbclip_failed">Shizuku tidak bisa mengubah ini:\n\n%1$s</string>
 </resources>

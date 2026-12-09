@@ -642,6 +642,7 @@ final class SettingsIndex {
             new Entry("WorkSettingsFragments$SharingFragment", R.string.transfer_link_entry, R.string.transfer_link_entry_desc, R.string.settings_page_sharing, R.string.category_transfer),
             new Entry("WorkSettingsFragments$SharingFragment", R.string.category_clipboard, 0, R.string.settings_page_sharing, 0),
             new Entry("WorkSettingsFragments$SharingFragment", R.string.policy_block_clipboard_out, R.string.policy_block_clipboard_out_desc, R.string.settings_page_sharing, R.string.category_clipboard),
+            new Entry("WorkSettingsFragments$SharingFragment", R.string.kbclip, R.string.kbclip_desc, R.string.settings_page_sharing, R.string.category_clipboard),
             new Entry("WorkSettingsFragments$SharingFragment", R.string.category_share_menu, 0, R.string.settings_page_sharing, 0),
             new Entry("WorkSettingsFragments$SharingFragment", R.string.policy_share_work_to_personal, R.string.policy_share_work_to_personal_desc, R.string.settings_page_sharing, R.string.category_share_menu),
             new Entry("WorkSettingsFragments$SharingFragment", R.string.policy_share_personal_to_work, R.string.policy_share_personal_to_work_desc, R.string.settings_page_sharing, R.string.category_share_menu),

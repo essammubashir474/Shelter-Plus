@@ -1506,6 +1506,30 @@ public class WorkSettingsFragments {
             withIcon(this, addPolicy(clipboard, ProfilePolicies.BLOCK_CLIPBOARD_OUT, R.string.policy_block_clipboard_out,
                     R.string.policy_block_clipboard_out_desc, R.string.policy_block_clipboard_out_desc_short), R.drawable.ic_p_copy);
 
+            // ---- Samsung Keyboard: its clipboard lists of the two profiles ----
+            // Only where that keyboard's port is installed: the row is of no use to anyone
+            // else, and a Samsung phone's own keyboard is left alone. The switch shows what
+            // Android says now (also in onResume()), never a saved value.
+            net.typeblog.shelter.plus.FeatKeyboard.State keyboard =
+                    net.typeblog.shelter.plus.FeatKeyboard.read(requireContext());
+            mKeyboardPref = null;
+            if (keyboard.offered()) {
+                mKeyboardPref = new CheckBoxPreference(requireContext());
+                mKeyboardPref.setPersistent(false);
+                mKeyboardPref.setTitle(R.string.kbclip);
+                // (For the settings search; showKeyboard() sets what the row shows)
+                mKeyboardPref.setSummary(R.string.kbclip_desc);
+                mKeyboardPref.getExtras().putInt(EXTRA_TITLE_RES, R.string.kbclip);
+                withIcon(this, mKeyboardPref, R.drawable.ic_p_keyboard);
+                showKeyboard(keyboard);
+                mKeyboardPref.setOnPreferenceChangeListener((p, value) -> {
+                    changeKeyboard((boolean) value);
+                    // The switch follows what Android says afterwards (showKeyboard())
+                    return false;
+                });
+                clipboard.addPreference(mKeyboardPref);
+            }
+
             PreferenceCategory share = addCategory(screen, R.string.category_share_menu);
             withIcon(this, addPolicy(share, ProfilePolicies.SHARE_WORK_TO_PERSONAL,
                     R.string.policy_share_work_to_personal, R.string.policy_share_work_to_personal_desc), R.drawable.ic_p_sharing);
@@ -1534,6 +1558,260 @@ public class WorkSettingsFragments {
             mListenersPref = withIcon(this, addAction(other, R.string.listeners_title, 0, this::chooseListeners),
                     R.drawable.ic_p_notifications);
             updateListenersSummary();
+        }
+
+        // ---- Samsung Keyboard: sync clipboard between profiles (plus/FeatKeyboard) ----
+        private CheckBoxPreference mKeyboardPref = null;
+        // The row's question or message that is open (a second tap must not open another)
+        private android.app.Dialog mKeyboardDialog = null;
+
+        private boolean keyboardAsking() {
+            return mKeyboardDialog != null && mKeyboardDialog.isShowing();
+        }
+        // What a change started here ended with, when it did not end as asked: said by the
+        // Sharing page that is in front when it ends, or by the next one that is, within a few
+        // minutes (the page may have been left, or rebuilt, meanwhile). Main thread.
+        private static String sKeyboardProblem = null;
+        // What was asked then (on or off), whether the text is about "Copy apps with Shizuku",
+        // and when
+        private static boolean sKeyboardProblemOn = false;
+        private static boolean sKeyboardProblemClone = false;
+        private static long sKeyboardProblemAt = 0;
+        // Told when a change has ended, whoever asked for it (this page, an automation app)
+        private final Runnable mKeyboardWatcher = () -> {
+            if (!isAdded()) return;
+            refreshKeyboard();
+            showKeyboardProblem();
+        };
+
+        @Override
+        public void onResume() {
+            super.onResume();
+            // What Android says now: the permission may have changed while this page was away
+            net.typeblog.shelter.plus.FeatKeyboard.watch(mKeyboardWatcher);
+            refreshKeyboard();
+            showKeyboardProblem();
+        }
+
+        @Override
+        public void onPause() {
+            net.typeblog.shelter.plus.FeatKeyboard.unwatch(mKeyboardWatcher);
+            super.onPause();
+        }
+
+        // The row as Android has it now. While a change is on its way (started here, or by an
+        // automation app) the row waits for it: the watcher comes back here when it has ended.
+        private void refreshKeyboard() {
+            if (mKeyboardPref == null || !isAdded()) return;
+            boolean busy = net.typeblog.shelter.plus.FeatKeyboard.busy();
+            mKeyboardPref.setEnabled(!busy);
+            if (!busy) showKeyboard(net.typeblog.shelter.plus.FeatKeyboard.read(requireContext()));
+        }
+
+        // The switch is on only while the keyboard has the permission in both profiles. What
+        // stands out comes first in the row: half on, or the keyboard missing in a profile.
+        private void showKeyboard(net.typeblog.shelter.plus.FeatKeyboard.State s) {
+            if (mKeyboardPref == null) return;
+            mKeyboardPref.setChecked(s.on());
+            int status = keyboardStatus(s);
+            if (status != 0) {
+                mKeyboardPref.setSummary(status);
+                mKeyboardPref.getExtras().putCharSequence(SettingsStyle.EXTRA_DETAILS, getText(R.string.kbclip_desc));
+            } else {
+                mKeyboardPref.getExtras().remove(SettingsStyle.EXTRA_DETAILS);
+                summary(mKeyboardPref, R.string.kbclip_desc, R.string.kbclip_desc_short);
+            }
+        }
+
+        // A permission still held in one profile is said before a keyboard that is missing
+        private static int keyboardStatus(net.typeblog.shelter.plus.FeatKeyboard.State s) {
+            if (s.on()) return 0;
+            if (s.personalGranted && !s.workGranted) return R.string.kbclip_personal_only;
+            if (s.workGranted && !s.personalGranted) return R.string.kbclip_work_only;
+            if (!s.personalInstalled) return R.string.kbclip_not_in_personal;
+            if (!s.workInstalled) return R.string.kbclip_not_in_work;
+            return 0;
+        }
+
+        // Why the last change did not end as asked, once, to whoever is looking at this page
+        private void showKeyboardProblem() {
+            if (sKeyboardProblem == null || !isResumed() || mKeyboardPref == null) return;
+            if (net.typeblog.shelter.plus.FeatKeyboard.busy()) return;
+            String problem = sKeyboardProblem;
+            boolean recent = android.os.SystemClock.elapsedRealtime() - sKeyboardProblemAt < 5 * 60_000L;
+            sKeyboardProblem = null;
+            net.typeblog.shelter.plus.FeatKeyboard.State now =
+                    net.typeblog.shelter.plus.FeatKeyboard.read(requireContext());
+            // Put right meanwhile (another try, an automation app): nothing left to say
+            if (!recent || (sKeyboardProblemOn ? now.on() : !now.any())) return;
+            if (sKeyboardProblemClone) {
+                keyboardNeedsClone(problem);
+            } else {
+                keyboardMessage(problem);
+            }
+        }
+
+        private void changeKeyboard(boolean on) {
+            if (!isAdded() || keyboardAsking()) return;
+            if (net.typeblog.shelter.plus.FeatKeyboard.busy()) {
+                // A change is on its way (an automation app's, for example): the row waits for it
+                refreshKeyboard();
+                return;
+            }
+            net.typeblog.shelter.plus.FeatKeyboard.State now =
+                    net.typeblog.shelter.plus.FeatKeyboard.read(requireContext());
+            showKeyboard(now);
+            if (!now.any() || now.on()) {
+                runKeyboard(on);
+                return;
+            }
+            // Half on (the keyboard was put in again in one profile, for example): the switch
+            // shows off, and only asking tells which way is meant
+            int stuck = net.typeblog.shelter.plus.FeatKeyboard.missing(now, false);
+            if (stuck != 0) {
+                // Neither way is open (all that is left is with a frozen copy): where it is on,
+                // and what to do first
+                keyboardMessage(getString(keyboardStatus(now)) + "\n\n" + getString(stuck));
+                return;
+            }
+            int missing = net.typeblog.shelter.plus.FeatKeyboard.missing(now, true);
+            AlertDialog.Builder ask = new AlertDialog.Builder(requireContext())
+                    .setNegativeButton(R.string.kbclip_partial_off, (dialog, which) -> runKeyboard(false))
+                    .setNeutralButton(android.R.string.cancel, null);
+            if (missing != 0) {
+                // It cannot be switched on as things are: where it is on, why not in both, and
+                // the one way left
+                ask.setMessage(getString(keyboardStatus(now)) + "\n\n" + getString(missing));
+            } else {
+                ask.setMessage(R.string.kbclip_partial)
+                        .setPositiveButton(R.string.kbclip_partial_on, (dialog, which) -> runKeyboard(true));
+            }
+            mKeyboardDialog = ask.show();
+        }
+
+        // Every reason it cannot be done is said in a dialog. (A tap while another change is on
+        // its way only greys the row until that one has ended.)
+        private void runKeyboard(final boolean on) {
+            if (!isAdded()) return;
+            if (net.typeblog.shelter.plus.FeatKeyboard.busy()) {
+                refreshKeyboard();
+                return;
+            }
+            final net.typeblog.shelter.plus.FeatKeyboard.State now =
+                    net.typeblog.shelter.plus.FeatKeyboard.read(requireContext());
+            if (on ? now.on() : !now.mayHold()) {
+                // As asked already
+                showKeyboard(now);
+                return;
+            }
+            int missing = net.typeblog.shelter.plus.FeatKeyboard.missing(now, on);
+            if (missing != 0) {
+                keyboardMessage(getString(missing));
+                return;
+            }
+            if (!net.typeblog.shelter.util.ShizukuHelper.isAvailable()) {
+                keyboardMessage(getString(R.string.appcare_shizuku_not_running));
+                return;
+            }
+            if (!on) {
+                // (Taken away also while "Copy apps with Shizuku" is off: the personal
+                // profile's needs no way into the work profile, and what is left is said)
+                startKeyboard(false);
+                return;
+            }
+            if (!net.typeblog.shelter.util.SettingsManager.getInstance().getShizukuCloneEnabled()) {
+                // The work profile keeps the shell out until that setting is on. Not switched
+                // on from here: it is the person's choice.
+                keyboardNeedsClone(getString(R.string.kbclip_needs_clone, getString(R.string.settings_shizuku_clone)));
+                return;
+            }
+            // Before it is given: said plainly what it is, with the name the installed app
+            // gives itself
+            CharSequence name = getString(R.string.kbclip_name);
+            try {
+                android.content.pm.PackageManager pm = requireContext().getPackageManager();
+                name = pm.getApplicationLabel(pm.getApplicationInfo(net.typeblog.shelter.plus.FeatKeyboard.PACKAGE, 0));
+            } catch (android.content.pm.PackageManager.NameNotFoundException | RuntimeException e) {
+                // The usual name then
+            }
+            mKeyboardDialog = new AlertDialog.Builder(requireContext())
+                    .setMessage(getString(R.string.kbclip_confirm, name))
+                    .setPositiveButton(R.string.kbclip_confirm_ok, (dialog, which) -> startKeyboard(true))
+                    .setNegativeButton(android.R.string.cancel, null)
+                    .show();
+        }
+
+        // What was chosen is done, also when another change (an automation app's) started
+        // meanwhile: it takes its turn after that one
+        private void startKeyboard(final boolean on) {
+            if (!isAdded()) return;
+            final Context app = requireContext().getApplicationContext();
+            net.typeblog.shelter.util.ShizukuHelper.requestPermission((allowed) -> {
+                if (!isAdded()) return;
+                if (!allowed) {
+                    keyboardMessage(getString(R.string.shizuku_permission_denied));
+                    return;
+                }
+                net.typeblog.shelter.plus.FeatKeyboard.State now = net.typeblog.shelter.plus.FeatKeyboard.read(app);
+                // Still on while Shizuku asked? (never lifted behind the person's back)
+                boolean shellMayReachWork = net.typeblog.shelter.util.SettingsManager.getInstance().getShizukuCloneEnabled();
+                if (on && !shellMayReachWork) {
+                    keyboardNeedsClone(getString(R.string.kbclip_needs_clone, getString(R.string.settings_shizuku_clone)));
+                    return;
+                }
+                if (shellMayReachWork && net.typeblog.shelter.plus.FeatKeyboard.reachesWork(now, on)) {
+                    try {
+                        // As that setting says (applied again, like the other Shizuku features do)
+                        if (mWork == null) throw new IllegalStateException("no work service");
+                        mWork.setShellAccessAllowed(true);
+                    } catch (RemoteException | RuntimeException e) {
+                        if (on) {
+                            if (!workLost(e)) keyboardMessage(getString(R.string.work_profile_unreachable));
+                            return;
+                        }
+                        // Taking it away goes on: the personal profile's needs no work profile
+                    }
+                }
+                // (An older reason is not said after a new try)
+                sKeyboardProblem = null;
+                net.typeblog.shelter.plus.FeatKeyboard.set(app, on, (after, problem) -> {
+                    // Kept for the page that is in front when the change has ended: this one, or
+                    // the one opened meanwhile (the watcher, or its onResume(), shows it)
+                    sKeyboardProblem = problem;
+                    sKeyboardProblemOn = on;
+                    // Taken away in the personal profile only: with the way to the rest
+                    sKeyboardProblemClone = problem != null && after.workGranted
+                            && !net.typeblog.shelter.util.SettingsManager.getInstance().getShizukuCloneEnabled();
+                    sKeyboardProblemAt = android.os.SystemClock.elapsedRealtime();
+                });
+                // Greyed out until it has ended
+                refreshKeyboard();
+            });
+        }
+
+        private void keyboardMessage(CharSequence text) {
+            if (!isAdded()) return;
+            mKeyboardDialog = new AlertDialog.Builder(requireContext())
+                    .setMessage(text)
+                    .setPositiveButton(android.R.string.ok, null)
+                    .show();
+        }
+
+        // The same, with the way to "Copy apps with Shizuku"
+        private void keyboardNeedsClone(CharSequence text) {
+            if (!isAdded()) return;
+            mKeyboardDialog = new AlertDialog.Builder(requireContext())
+                    .setMessage(text)
+                    .setPositiveButton(R.string.settings, (dialog, which) -> {
+                        // All settings, scrolled to the Shizuku switch
+                        SettingsFragment page = new SettingsFragment();
+                        Bundle at = new Bundle();
+                        at.putInt(SearchPage.ARG_HIGHLIGHT, R.string.settings_shizuku_clone);
+                        page.setArguments(at);
+                        ((SettingsActivity) requireActivity()).openPage(page);
+                    })
+                    .setNegativeButton(android.R.string.cancel, null)
+                    .show();
         }
 
         // ---- personal folders that are copied into the work profile as new files appear ----

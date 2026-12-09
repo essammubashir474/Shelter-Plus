@@ -1036,4 +1036,26 @@
     <string name="api_work_no_answer">لم يردّ الملف الشخصي للعمل في الوقت المناسب، لذا ربما لم يُنفَّذ الأمر. إذا كان الملف الشخصي للعمل مقفلًا أو متوقفًا مؤقتًا، فافتح قفله أو شغّله أولًا. ثم أرسل الأمر مجددًا.</string>
     <string name="settings_donate_kofi_desc">تبرع لمرة واحدة</string>
     <string name="settings_donate_liberapay_desc">تبرع شهري صغير</string>
+    <!-- Samsung Keyboard clipboard sync (see values/strings_plus.xml) -->
+    <string name="kbclip">&#x200F;Samsung Keyboard: مزامنة الحافظة بين الملفين</string>
+    <string name="kbclip_desc">يتيح لـ Samsung Keyboard الوصول إلى الملف الآخر، فما تحذفه من الحافظة في أحد الملفين يُحذف من الآخر أيضًا. كل ما يفعله Shelter هو منح لوحة المفاتيح إذن Android اللازم لذلك (التفاعل بين المستخدمين) عبر Shizuku، ولا يقرأ ما تنسخه أبدًا. وهو إذن قوي: به تستطيع لوحة المفاتيح والتطبيقات المرتبطة بها (Keys Cafe، Theme Park) الوصول إلى التطبيقات والبيانات في ملفك الآخر، وليس إلى ما تنسخه فقط. لا تفعّل هذا الخيار إلا إذا كنت تثق بهذا الإصدار من لوحة المفاتيح. يجب أن تكون لوحة المفاتيح موجودة في كلا الملفين، وبإصدار يستخدم هذا الإذن (الإصدار v5 أو أحدث من النسخة المنقولة).</string>
+    <string name="kbclip_confirm">هل تريد منح %1$s إذن التفاعل بين المستخدمين في كلا الملفين؟\n\nهذا إذن قوي من أذونات Android. به تستطيع لوحة المفاتيح الوصول إلى التطبيقات والبيانات في ملفك الآخر، وليس إلى ما تنسخه فقط، ويبقى ذلك إلى أن توقف هذا الخيار أو تزيل تثبيت لوحة المفاتيح. لا تفعل ذلك إلا إذا كنت تثق بهذا الإصدار من لوحة المفاتيح.</string>
+    <string name="kbclip_confirm_ok">منح الإذن</string>
+    <string name="kbclip_desc_short">ما يُحذف من الحافظة في أحد الملفين يُحذف من الآخر. يحتاج إلى Shizuku</string>
+    <string name="kbclip_personal_only">مفعّل في الملف الشخصي فقط</string>
+    <string name="kbclip_work_only">مفعّل في الملف الشخصي للعمل فقط</string>
+    <string name="kbclip_not_in_personal">&#x200F;Samsung Keyboard غير موجود في الملف الشخصي</string>
+    <string name="kbclip_not_in_work">&#x200F;Samsung Keyboard غير موجود في الملف الشخصي للعمل</string>
+    <string name="kbclip_partial">لدى Samsung Keyboard الإذن في أحد الملفين فقط. هل تريد تفعيله في كلا الملفين أم إيقافه فيهما؟</string>
+    <string name="kbclip_partial_on">تفعيل في الملفين</string>
+    <string name="kbclip_partial_off">إيقاف في الملفين</string>
+    <string name="kbclip_missing_personal">&#x200F;Samsung Keyboard غير مثبّت في الملف الشخصي. ثبّته هناك، ثم حاول مجددًا.</string>
+    <string name="kbclip_missing_work">&#x200F;Samsung Keyboard غير مثبّت في الملف الشخصي للعمل. انسخه إليه، ثم حاول مجددًا.</string>
+    <string name="kbclip_missing_both">&#x200F;Samsung Keyboard غير مثبّت. ثبّته وانسخه إلى الملف الشخصي للعمل، ثم حاول مجددًا.</string>
+    <string name="kbclip_too_old">هذا الإصدار من Samsung Keyboard لا يطلب الإذن، لذلك لا يستطيع Android منحه. ثبّت إصدارًا أحدث من لوحة المفاتيح (الإصدار v5 أو أحدث من النسخة المنقولة)، ثم حاول مجددًا.</string>
+    <string name="kbclip_needs_clone">لا يستطيع Shizuku الوصول إلى الملف الشخصي للعمل بعد. فعّل «%1$s» في الإعدادات، ثم حاول مجددًا.</string>
+    <string name="kbclip_clone_stale">لا يستطيع Shizuku الوصول إلى الملف الشخصي للعمل مع أن «%1$s» مفعّل. أوقف هذا الخيار في الإعدادات وأعد تفعيله، ثم حاول مجددًا.</string>
+    <string name="kbclip_failed_silent">لم ينفّذ Android التغيير ولم يذكر السبب. حاول مجددًا.</string>
+    <string name="kbclip_frozen">&#x200F;Samsung Keyboard مجمّد في الملف الشخصي للعمل، ولا يستطيع Android تغيير أذونات تطبيق مجمّد. ألغِ تجميده، ثم حاول مجددًا.</string>
+    <string name="kbclip_failed">تعذّر على Shizuku تغيير هذا:\n\n%1$s</string>
 </resources>

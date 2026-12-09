@@ -995,4 +995,26 @@
     <string name="settings_donate_kofi_desc">Doação única</string>
     <string name="settings_donate_liberapay_desc">Pequena doação mensal</string>
     <string name="hub_guide_desc">Configure por objetivo, pacotes de países e viagens, o que o Shelter faz</string>
+    <!-- Samsung Keyboard clipboard sync (see values/strings_plus.xml) -->
+    <string name="kbclip">Samsung Keyboard: sincronizar área de transferência</string>
+    <string name="kbclip_desc">Deixa o Samsung Keyboard acessar o outro perfil, assim um item que você exclui da área de transferência do teclado em um perfil também é excluído no outro. O Shelter só dá ao teclado a permissão do Android para isso (interagir entre usuários), pelo Shizuku, e nunca lê o que você copia. É uma permissão forte: o teclado e os apps ligados a ele (Keys Cafe, Theme Park) podem então acessar apps e dados do seu outro perfil, não só a área de transferência. Só ative isto se você confiar nesta versão do teclado. O teclado precisa estar nos dois perfis, em uma versão que use a permissão (a versão portada v5 ou mais nova).</string>
+    <string name="kbclip_confirm">Dar ao %1$s a permissão para interagir entre usuários, nos dois perfis?\n\nEsta é uma permissão forte do Android. O teclado pode então acessar apps e dados do seu outro perfil, não só a área de transferência dele, até você desativar esta opção ou desinstalar o teclado. Só faça isso se você confiar nesta versão do teclado.</string>
+    <string name="kbclip_confirm_ok">Dar permissão</string>
+    <string name="kbclip_desc_short">Um item excluído em um perfil é excluído no outro. Precisa do Shizuku</string>
+    <string name="kbclip_personal_only">Ativado só no perfil pessoal</string>
+    <string name="kbclip_work_only">Ativado só no perfil de trabalho</string>
+    <string name="kbclip_not_in_personal">O Samsung Keyboard não está no perfil pessoal</string>
+    <string name="kbclip_not_in_work">O Samsung Keyboard não está no perfil de trabalho</string>
+    <string name="kbclip_partial">O Samsung Keyboard tem a permissão em um perfil só. Ativar nos dois perfis ou desativar nos dois?</string>
+    <string name="kbclip_partial_on">Ativar nos dois</string>
+    <string name="kbclip_partial_off">Desativar nos dois</string>
+    <string name="kbclip_missing_personal">O Samsung Keyboard não está instalado no perfil pessoal. Instale-o lá e tente de novo.</string>
+    <string name="kbclip_missing_work">O Samsung Keyboard não está instalado no perfil de trabalho. Copie-o para o perfil de trabalho e tente de novo.</string>
+    <string name="kbclip_missing_both">O Samsung Keyboard não está instalado. Instale-o, copie-o para o perfil de trabalho e tente de novo.</string>
+    <string name="kbclip_too_old">Esta versão do Samsung Keyboard não pede a permissão, então o Android não pode dá-la. Instale uma versão mais nova do teclado (a versão portada v5 ou mais nova) e tente de novo.</string>
+    <string name="kbclip_needs_clone">O Shizuku ainda não consegue acessar o perfil de trabalho. Ative \"%1$s\" nas Configurações e tente de novo.</string>
+    <string name="kbclip_clone_stale">O Shizuku não consegue acessar o perfil de trabalho, mesmo com a opção \"%1$s\" ativada. Desative essa opção nas Configurações, ative-a outra vez e tente de novo.</string>
+    <string name="kbclip_failed_silent">O Android não fez a mudança e não disse por quê. Tente de novo.</string>
+    <string name="kbclip_frozen">O Samsung Keyboard está suspenso no perfil de trabalho, e o Android não consegue mudar as permissões de um app suspenso. Reative-o e tente de novo.</string>
+    <string name="kbclip_failed">O Shizuku não conseguiu mudar isto:\n\n%1$s</string>
 </resources>

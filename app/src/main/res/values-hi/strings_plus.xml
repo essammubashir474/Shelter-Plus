@@ -982,4 +982,26 @@
     <string name="api_work_no_answer">वर्क प्रोफ़ाइल ने समय पर जवाब नहीं दिया, इसलिए हो सकता है कमांड न चला हो। अगर वर्क प्रोफ़ाइल लॉक या रुकी हुई है, तो पहले उसे अनलॉक या चालू करें। फिर कमांड दोबारा भेजें।</string>
     <string name="settings_donate_kofi_desc">एक बार का तोहफ़ा</string>
     <string name="settings_donate_liberapay_desc">छोटा मासिक तोहफ़ा</string>
+    <!-- Samsung Keyboard clipboard sync (see values/strings_plus.xml) -->
+    <string name="kbclip">Samsung Keyboard: प्रोफ़ाइलों में क्लिपबोर्ड सिंक</string>
+    <string name="kbclip_desc">Samsung Keyboard को दूसरी प्रोफ़ाइल तक पहुंचने देता है, ताकि क्लिपबोर्ड का जो क्लिप आप एक प्रोफ़ाइल में मिटाएं, वह दूसरी में भी मिट जाए। Shelter सिर्फ़ इतना करता है कि Shizuku के ज़रिए कीबोर्ड को इसके लिए Android की अनुमति दे देता है (अलग-अलग यूज़र के बीच काम करने की अनुमति), और आपके क्लिप कभी नहीं पढ़ता। यह एक ताकतवर अनुमति है: इसके बाद कीबोर्ड और उससे जुड़े ऐप (Keys Cafe, Theme Park) आपकी दूसरी प्रोफ़ाइल के ऐप और डेटा तक पहुंच सकते हैं, सिर्फ़ क्लिप तक नहीं। इसे तभी चालू करें जब आपको कीबोर्ड के इस वर्शन पर भरोसा हो। कीबोर्ड दोनों प्रोफ़ाइलों में होना चाहिए, और ऐसे वर्शन में जो इस अनुमति का इस्तेमाल करता हो (पोर्ट किए गए वर्शन का v5 या उसके बाद का)।</string>
+    <string name="kbclip_confirm">%1$s को दोनों प्रोफ़ाइलों में अलग-अलग यूज़र के बीच काम करने की अनुमति दें?\n\nयह Android की एक ताकतवर अनुमति है। इसके बाद कीबोर्ड आपकी दूसरी प्रोफ़ाइल के ऐप और डेटा तक पहुंच सकता है, सिर्फ़ अपने क्लिप तक नहीं, जब तक आप यह स्विच बंद न कर दें या कीबोर्ड अनइंस्टॉल न कर दें। ऐसा तभी करें जब आपको कीबोर्ड के इस वर्शन पर भरोसा हो।</string>
+    <string name="kbclip_confirm_ok">अनुमति दें</string>
+    <string name="kbclip_desc_short">एक प्रोफ़ाइल में मिटाया क्लिप दूसरी में भी मिट जाता है। Shizuku चाहिए</string>
+    <string name="kbclip_personal_only">सिर्फ़ निजी प्रोफ़ाइल में चालू है</string>
+    <string name="kbclip_work_only">सिर्फ़ वर्क प्रोफ़ाइल में चालू है</string>
+    <string name="kbclip_not_in_personal">Samsung Keyboard निजी प्रोफ़ाइल में नहीं है</string>
+    <string name="kbclip_not_in_work">Samsung Keyboard वर्क प्रोफ़ाइल में नहीं है</string>
+    <string name="kbclip_partial">Samsung Keyboard के पास यह अनुमति सिर्फ़ एक प्रोफ़ाइल में है। इसे दोनों प्रोफ़ाइलों में चालू करें या दोनों में बंद?</string>
+    <string name="kbclip_partial_on">दोनों में चालू</string>
+    <string name="kbclip_partial_off">दोनों में बंद</string>
+    <string name="kbclip_missing_personal">Samsung Keyboard निजी प्रोफ़ाइल में इंस्टॉल नहीं है। इसे वहां इंस्टॉल करें और फिर से कोशिश करें।</string>
+    <string name="kbclip_missing_work">Samsung Keyboard वर्क प्रोफ़ाइल में इंस्टॉल नहीं है। इसे वर्क प्रोफ़ाइल में कॉपी करें और फिर से कोशिश करें।</string>
+    <string name="kbclip_missing_both">Samsung Keyboard इंस्टॉल नहीं है। इसे इंस्टॉल करके वर्क प्रोफ़ाइल में कॉपी करें और फिर से कोशिश करें।</string>
+    <string name="kbclip_too_old">Samsung Keyboard का यह वर्शन यह अनुमति मांगता ही नहीं, इसलिए Android इसे दे नहीं सकता। कीबोर्ड का नया वर्शन इंस्टॉल करें (पोर्ट किए गए वर्शन का v5 या उसके बाद का) और फिर से कोशिश करें।</string>
+    <string name="kbclip_needs_clone">Shizuku अभी वर्क प्रोफ़ाइल तक नहीं पहुंच सकता। सेटिंग में “%1$s” चालू करें और फिर से कोशिश करें।</string>
+    <string name="kbclip_clone_stale">“%1$s” चालू होने पर भी Shizuku वर्क प्रोफ़ाइल तक नहीं पहुंच सकता। सेटिंग में इसे बंद करके दोबारा चालू करें और फिर से कोशिश करें।</string>
+    <string name="kbclip_failed_silent">Android ने यह बदलाव नहीं किया और वजह भी नहीं बताई। फिर से कोशिश करें।</string>
+    <string name="kbclip_frozen">Samsung Keyboard वर्क प्रोफ़ाइल में फ़्रीज़ है, और Android फ़्रीज़ ऐप की अनुमतियां नहीं बदल सकता। इसे अनफ़्रीज़ करें और फिर से कोशिश करें।</string>
+    <string name="kbclip_failed">Shizuku इसे बदल नहीं पाया:\n\n%1$s</string>
 </resources>

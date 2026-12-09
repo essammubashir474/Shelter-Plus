@@ -966,4 +966,26 @@
     <string name="settings_donate_kofi_desc">一次性赞助</string>
     <string name="settings_donate_liberapay_desc">每月小额赞助</string>
     <string name="hub_guide_desc">按目标设置、国家/地区和旅行预设、Shelter 能做什么</string>
+    <!-- Samsung Keyboard clipboard sync (see values/strings_plus.xml) -->
+    <string name="kbclip">Samsung Keyboard：在资料间同步剪贴板</string>
+    <string name="kbclip_desc">让 Samsung Keyboard 可以访问另一个资料，这样你在一个资料中删除一条剪贴内容后，另一个资料中的也会删除。Shelter 只是通过 Shizuku 把 Android 的相应权限（跨用户交互）授予键盘，绝不会读取你的剪贴内容。这是一项强大的权限：有了它，键盘以及与它关联的应用（Keys Cafe、Theme Park）就能访问你另一个资料中的应用和数据，而不只是剪贴内容。只有在你信任这个版本的键盘时，才开启此项。键盘必须装在两个资料中，并且是会用到这项权限的版本（移植版 v5 或更高版本）。</string>
+    <string name="kbclip_confirm">要在两个资料中都把跨用户交互权限授予 %1$s 吗？\n\n这是一项强大的 Android 权限。有了它，键盘就能访问你另一个资料中的应用和数据，而不只是它的剪贴内容，直到你关闭此项或卸载键盘为止。只有在你信任这个版本的键盘时，才这样做。</string>
+    <string name="kbclip_confirm_ok">授予权限</string>
+    <string name="kbclip_desc_short">在一个资料中删除的剪贴内容，另一个资料中也会删除。需要 Shizuku</string>
+    <string name="kbclip_personal_only">仅在个人资料中已开启</string>
+    <string name="kbclip_work_only">仅在工作资料中已开启</string>
+    <string name="kbclip_not_in_personal">个人资料中没有 Samsung Keyboard</string>
+    <string name="kbclip_not_in_work">工作资料中没有 Samsung Keyboard</string>
+    <string name="kbclip_partial">Samsung Keyboard 只在一个资料中有这项权限。要在两个资料中都开启，还是都关闭？</string>
+    <string name="kbclip_partial_on">两个都开启</string>
+    <string name="kbclip_partial_off">两个都关闭</string>
+    <string name="kbclip_missing_personal">个人资料中尚未安装 Samsung Keyboard。请在那里安装它，然后重试。</string>
+    <string name="kbclip_missing_work">工作资料中尚未安装 Samsung Keyboard。请把它复制到工作资料，然后重试。</string>
+    <string name="kbclip_missing_both">尚未安装 Samsung Keyboard。请安装它并把它复制到工作资料，然后重试。</string>
+    <string name="kbclip_too_old">这个版本的 Samsung Keyboard 没有申请这项权限，所以 Android 无法授予。请安装较新版本的键盘（移植版 v5 或更高版本），然后重试。</string>
+    <string name="kbclip_needs_clone">Shizuku 还无法访问工作资料。请在设置中开启「%1$s」，然后重试。</string>
+    <string name="kbclip_clone_stale">「%1$s」已开启，但 Shizuku 仍然无法访问工作资料。请在设置中把它关闭再重新开启，然后重试。</string>
+    <string name="kbclip_failed_silent">Android 没有执行更改，也没有说明原因。请重试。</string>
+    <string name="kbclip_frozen">Samsung Keyboard 在工作资料中已冻结，而 Android 无法更改已冻结应用的权限。请先解除冻结，然后重试。</string>
+    <string name="kbclip_failed">Shizuku 未能更改这项设置：\n\n%1$s</string>
 </resources>

@@ -135,6 +135,11 @@
         <intent>
             <action android:name="android.service.notification.NotificationListenerService"/>
         </intent>
+        <!-- The Samsung Keyboard port: only to tell whether it is installed, whether it asks for
+             the permission that lets its clipboard lists of the two profiles follow each other,
+             and whether it has it (plus/FeatKeyboard). Named here so that this does not depend
+             on what else that keyboard shows to other apps. -->
+        <package android:name="com.samsung.android.honeyboard" />
     </queries>
 
     <application

@@ -966,4 +966,26 @@
     <string name="settings_donate_kofi_desc">一次性贊助</string>
     <string name="settings_donate_liberapay_desc">每月小額贊助</string>
     <string name="hub_guide_desc">依目標設定、國家與旅行套組、Shelter 能做什麼</string>
+    <!-- Samsung Keyboard clipboard sync (see values/strings_plus.xml) -->
+    <string name="kbclip">Samsung Keyboard：在兩個資料夾間同步剪貼簿</string>
+    <string name="kbclip_desc">讓 Samsung Keyboard 能連到另一個資料夾，這樣你在其中一個資料夾刪除的剪貼簿項目，在另一個資料夾也會一併刪除。Shelter 只是透過 Shizuku 把這項 Android 權限（跨使用者互動）授予鍵盤，絕不會讀取你的剪貼簿項目。這是一項很強大的權限：有了它，鍵盤以及和它綁在一起的應用程式（Keys Cafe、Theme Park）就能存取你另一個資料夾中的應用程式和資料，而不只是剪貼簿項目。請只在你信任這個版本的鍵盤時才開啟。兩個資料夾都要有這個鍵盤，而且必須是會使用這項權限的版本（移植版 v5 或更新版本）。</string>
+    <string name="kbclip_confirm">要在兩個資料夾中都授予 %1$s 跨使用者互動的權限嗎？\n\n這是一項很強大的 Android 權限。在你關閉這個開關或解除安裝鍵盤之前，鍵盤都能存取你另一個資料夾中的應用程式和資料，而不只是它自己的剪貼簿項目。請只在你信任這個版本的鍵盤時才這麼做。</string>
+    <string name="kbclip_confirm_ok">授予權限</string>
+    <string name="kbclip_desc_short">在一個資料夾刪除的剪貼簿項目，另一個資料夾也會刪除。需要 Shizuku</string>
+    <string name="kbclip_personal_only">只在個人資料夾中開啟</string>
+    <string name="kbclip_work_only">只在工作資料夾中開啟</string>
+    <string name="kbclip_not_in_personal">個人資料夾中沒有 Samsung Keyboard</string>
+    <string name="kbclip_not_in_work">工作資料夾中沒有 Samsung Keyboard</string>
+    <string name="kbclip_partial">Samsung Keyboard 只在其中一個資料夾有這項權限。要在兩個資料夾都開啟，還是都關閉？</string>
+    <string name="kbclip_partial_on">兩個都開啟</string>
+    <string name="kbclip_partial_off">兩個都關閉</string>
+    <string name="kbclip_missing_personal">個人資料夾中沒有安裝 Samsung Keyboard。請先在那裡安裝，然後再試一次。</string>
+    <string name="kbclip_missing_work">工作資料夾中沒有安裝 Samsung Keyboard。請將它複製到工作資料夾，然後再試一次。</string>
+    <string name="kbclip_missing_both">尚未安裝 Samsung Keyboard。請先安裝，並將它複製到工作資料夾，然後再試一次。</string>
+    <string name="kbclip_too_old">這個版本的 Samsung Keyboard 沒有要求這項權限，所以 Android 無法授予。請安裝較新版本的鍵盤（移植版 v5 或更新版本），然後再試一次。</string>
+    <string name="kbclip_needs_clone">Shizuku 目前還無法存取工作資料夾。請在設定中開啟「%1$s」，然後再試一次。</string>
+    <string name="kbclip_clone_stale">雖然「%1$s」已開啟，Shizuku 仍無法存取工作資料夾。請在設定中把它關閉後再重新開啟，然後再試一次。</string>
+    <string name="kbclip_failed_silent">Android 沒有進行這項變更，也沒有說明原因。請再試一次。</string>
+    <string name="kbclip_frozen">Samsung Keyboard 在工作資料夾中已凍結，而 Android 無法變更已凍結應用程式的權限。請先將它解凍，然後再試一次。</string>
+    <string name="kbclip_failed">Shizuku 無法變更這項設定：\n\n%1$s</string>
 </resources>

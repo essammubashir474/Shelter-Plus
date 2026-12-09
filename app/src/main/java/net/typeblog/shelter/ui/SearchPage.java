@@ -87,10 +87,14 @@ public class SearchPage extends Fragment {
         Context c = requireContext();
         requireActivity().setTitle(R.string.search_settings_title);
         mAll.clear();
+        // Samsung Keyboard's switch is only there where that keyboard's port is installed
+        net.typeblog.shelter.plus.FeatKeyboard.State keyboard = net.typeblog.shelter.plus.FeatKeyboard.read(c);
+        boolean keyboardHere = keyboard.offered();
         for (SettingsIndex.Entry e : SettingsIndex.ENTRIES) {
             // The Android 17 check is only there on Android 17
             if (android.os.Build.VERSION.SDK_INT < 37
                     && (e.title == R.string.guide_a17 || e.title == R.string.guide_a17_section)) continue;
+            if (e.title == R.string.kbclip && !keyboardHere) continue;
             mAll.add(new Hit(c, e));
         }
 

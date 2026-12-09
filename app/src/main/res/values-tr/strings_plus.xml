@@ -981,4 +981,26 @@
     <string name="api_work_no_answer">İş profili zamanında yanıt vermedi, bu yüzden komut çalışmamış olabilir. İş profili kilitli veya duraklatılmışsa önce kilidini açın ya da profili yeniden açın. Sonra komutu yeniden gönderin.</string>
     <string name="settings_donate_kofi_desc">Tek seferlik bağış</string>
     <string name="settings_donate_liberapay_desc">Küçük aylık bağış</string>
+    <!-- Samsung Keyboard clipboard sync (see values/strings_plus.xml) -->
+    <string name="kbclip">Samsung Keyboard: panoyu profiller arasında eşitle</string>
+    <string name="kbclip_desc">Samsung Keyboard\'un diğer profile erişmesini sağlar; böylece bir profilde sildiğiniz pano öğesi diğerinde de silinir. Shelter klavyeye yalnızca bunun için gereken Android iznini (kullanıcılar arası etkileşim) Shizuku aracılığıyla verir ve pano öğelerinizi asla okumaz. Bu güçlü bir izindir: klavye ve ona bağlı uygulamalar (Keys Cafe, Theme Park) o zaman yalnızca pano öğelerine değil, diğer profilinizdeki uygulamalara ve verilere de erişebilir. Bunu yalnızca klavyenin bu sürümüne güveniyorsanız açın. Klavye iki profilde de bulunmalı ve bu izni kullanan bir sürüm olmalı (port sürümü v5 veya sonrası).</string>
+    <string name="kbclip_confirm">%1$s uygulamasına iki profilde de kullanıcılar arası etkileşim izni verilsin mi?\n\nBu güçlü bir Android iznidir. O zaman klavye, siz bunu kapatana veya klavyeyi kaldırana kadar yalnızca kendi pano öğelerine değil, diğer profilinizdeki uygulamalara ve verilere de erişebilir. Bunu yalnızca klavyenin bu sürümüne güveniyorsanız yapın.</string>
+    <string name="kbclip_confirm_ok">İzni ver</string>
+    <string name="kbclip_desc_short">Bir profilde silinen pano öğesi diğerinde de silinir. Shizuku gerekli</string>
+    <string name="kbclip_personal_only">Yalnızca kişisel profilde açık</string>
+    <string name="kbclip_work_only">Yalnızca iş profilinde açık</string>
+    <string name="kbclip_not_in_personal">Samsung Keyboard kişisel profilde yok</string>
+    <string name="kbclip_not_in_work">Samsung Keyboard iş profilinde yok</string>
+    <string name="kbclip_partial">Samsung Keyboard\'un izni yalnızca bir profilde var. İki profilde de açılsın mı, yoksa ikisinde de kapatılsın mı?</string>
+    <string name="kbclip_partial_on">İkisinde de aç</string>
+    <string name="kbclip_partial_off">İkisinde de kapat</string>
+    <string name="kbclip_missing_personal">Samsung Keyboard kişisel profilde yüklü değil. Oraya yükleyin, ardından yeniden deneyin.</string>
+    <string name="kbclip_missing_work">Samsung Keyboard iş profilinde yüklü değil. İş profiline kopyalayın, ardından yeniden deneyin.</string>
+    <string name="kbclip_missing_both">Samsung Keyboard yüklü değil. Yükleyip iş profiline kopyalayın, ardından yeniden deneyin.</string>
+    <string name="kbclip_too_old">Samsung Keyboard\'un bu sürümü bu izni istemiyor, bu yüzden Android izni veremiyor. Klavyenin daha yeni bir sürümünü yükleyin (port sürümü v5 veya sonrası), ardından yeniden deneyin.</string>
+    <string name="kbclip_needs_clone">Shizuku henüz iş profiline erişemiyor. Ayarlar\'da \"%1$s\" seçeneğini açın, ardından yeniden deneyin.</string>
+    <string name="kbclip_clone_stale">\"%1$s\" açık olduğu hâlde Shizuku iş profiline erişemiyor. Ayarlar\'da bu seçeneği kapatıp yeniden açın, ardından yeniden deneyin.</string>
+    <string name="kbclip_failed_silent">Android değişikliği yapmadı ve nedenini de söylemedi. Yeniden deneyin.</string>
+    <string name="kbclip_frozen">Samsung Keyboard iş profilinde dondurulmuş ve Android dondurulmuş bir uygulamanın izinlerini değiştiremiyor. Uygulamayı aktifleştirin, ardından yeniden deneyin.</string>
+    <string name="kbclip_failed">Shizuku bunu değiştiremedi:\n\n%1$s</string>
 </resources>
