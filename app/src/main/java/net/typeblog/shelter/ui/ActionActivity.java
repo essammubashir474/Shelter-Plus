@@ -69,9 +69,14 @@ public class ActionActivity extends Activity {
     // The "Delete work profile" confirmation, while it shows
     private android.app.AlertDialog mConfirm = null;
 
+    // Rebuilt by Android (a new theme of the wallpaper's colours, for example) while its question
+    // may still be up: see check()
+    private boolean mRebuilt = false;
+
     @Override
     protected void onCreate(@Nullable Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        mRebuilt = savedInstanceState != null;
         mRequest = getIntent();
         if (PANIC.equals(mRequest.getAction())) {
             panic();
@@ -130,8 +135,15 @@ public class ActionActivity extends Activity {
     // up while it was still on its way there (from a tile, on a slow phone), the question was
     // taken away by Android at once, which still counted the home screen as in front, and
     // Android 12 and 13 say so as if the person had cancelled it.
+    // No check possible on this phone (no screen lock): nothing to wait for. Rebuilt by Android:
+    // this screen is in front already, and the question the old one put up is still there (its
+    // answer would go to the old screen): asked at once, in its place.
     private void check(String title, Runnable then) {
         mWaitingForCheck = true;
+        if (mRebuilt || !net.typeblog.shelter.util.AppLock.isAvailable(this)) {
+            ask(title, then);
+            return;
+        }
         whenInFront(() -> ask(title, then), () -> {
             if (mVisible) {
                 // No focus after all (a phone that is locked, for example): asked all the same
@@ -218,7 +230,17 @@ public class ActionActivity extends Activity {
     protected void onStop() {
         super.onStop();
         mVisible = false;
-        if (mWaitingForCheck || isChangingConfigurations() || isFinishing()) return;
+        if (isChangingConfigurations() || isFinishing()) return;
+        if (mAskWhenFocused != null) {
+            // Left before its question was put up: gone at once. Kept for the few seconds that
+            // wait, it took the next request of the same kind (another app's, for another app)
+            // for itself, and that one was lost.
+            mAskWhenFocused = null;
+            mWaitingForCheck = false;
+            finish();
+            return;
+        }
+        if (mWaitingForCheck) return;
         if (mConfirm != null) mConfirm.dismiss();
         finish();
     }

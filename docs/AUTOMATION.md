@@ -2622,7 +2622,13 @@ No answer came from the work profile within about 45 seconds: the work PIN scree
 Shelter has not finished setting up the work profile on this phone.
 
 **"Shelter's lock was not answered"**
-The app-lock or kids-mode prompt was dismissed. Commands that wake apps show the phone's unlock prompt when "Lock work apps opened through Shelter" is on (not again within a minute of unlocking while the screen stays on; see **app lock** above for Android 14 and later). A macro running while you are away from the phone will wait for that prompt; plan for it.
+The app-lock or kids-mode prompt was dismissed. Commands that wake apps show the phone's unlock prompt when "Lock work apps opened through Shelter" is on (not again within a minute of unlocking while the screen stays on; see **app lock** above for Android 14 and later). A macro running while you are away from the phone will wait for that prompt; plan for it. When Android takes the prompt away itself (the screen goes off, for example), Shelter asks again once its command screen is back in front, twice at most; if it is not back in front within a minute, this is the answer.
+
+**"The screen went off before this command ran. Send it again."**
+Android 9 and 10: the PIN was typed on Android's own PIN screen, but the screen went off (or more than 30 seconds passed) before Shelter's command screen came back. Someone else may have the phone by then, so the command did not run.
+
+**"Shelter was closed before this command ran. Send it again."**
+Shelter's command screen was closed (or did not come back after the PIN, for example because the home screen was pressed at that moment) before the command ran.
 
 **"Kids mode is on. Only the owner can switch modes …" or "… can change modes, rules, app settings or the calendar mode, or bring back saved settings …" (`kidsLocked=true`)**
 Unlock when asked. If the phone has no screen lock, open Shelter to leave the kids mode or make the change there. Shelter asks again when the work profile reports a kids mode the personal side did not know about; if the unlock prompt is dismissed, the work profile's refusal is the answer.

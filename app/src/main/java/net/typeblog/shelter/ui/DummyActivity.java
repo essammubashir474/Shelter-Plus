@@ -157,9 +157,21 @@ public class DummyActivity extends Activity {
     private InstallationProgressListener mProgressListener = null;
     private int mSessionId = -1;
 
+    // RUN_COMMAND: the command ran (it runs at once, in onCreate()), with its answer
+    private boolean mRan = false;
+    private Bundle mRanResult = null;
+
     @Override
     protected void onCreate(@Nullable Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        if (savedInstanceState != null && savedInstanceState.getBoolean("ran", false)) {
+            // Rebuilt by Android after its command ran, before it closed: not run a second time.
+            // (Its answer went through the reply channel already, if the request has one.)
+            Bundle result = savedInstanceState.getBundle("ranResult");
+            if (result != null) setResult(RESULT_OK, new Intent().putExtra("result", result));
+            finish();
+            return;
+        }
 
         mPolicyManager = getSystemService(DevicePolicyManager.class);
         mIsProfileOwner = mPolicyManager.isProfileOwnerApp(getPackageName());
@@ -207,6 +219,15 @@ public class DummyActivity extends Activity {
         }
 
         init();
+    }
+
+    @Override
+    protected void onSaveInstanceState(@NonNull Bundle outState) {
+        super.onSaveInstanceState(outState);
+        if (mRan) {
+            outState.putBoolean("ran", true);
+            outState.putBundle("ranResult", mRanResult);
+        }
     }
 
     // Shelter Plus: a request from the main profile may bring the main profile's end of the
@@ -902,6 +923,8 @@ public class DummyActivity extends Activity {
     private void actionRunCommand() {
         if (mIsProfileOwner) {
             Bundle result = runCommand(getIntent());
+            mRan = true;
+            mRanResult = result;
             setResult(RESULT_OK, new Intent().putExtra("result", result));
             // The same answer through the reply channel, if the request has one (automation
             // requests). If the work profile was locked, Android showed its PIN screen first and

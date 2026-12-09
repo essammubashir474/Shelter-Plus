@@ -262,9 +262,12 @@
         <!-- One-shot actions without a screen: tiles, launcher shortcuts and automation. Not
              noHistory: Android's own PIN screen (Shelter's lock on Android 9 and 10) covers it,
              and a noHistory activity was closed then, so its confirmation crashed after the PIN.
-             Every path finishes it itself. -->
+             Every path finishes it itself.
+             Not rebuilt for a new theme, language or size either: a rebuilt one asked its question
+             again, and an answer to the first was lost (the question waits for a moment, see
+             ActionActivity.check()). A confirmation open meanwhile keeps its looks until closed. -->
         <activity android:name=".ui.ActionActivity"
-            android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboard|keyboardHidden|navigation"
+            android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboard|keyboardHidden|navigation|uiMode|density|fontScale|locale|layoutDirection|colorMode"
             android:excludeFromRecents="true"
             android:taskAffinity=""
             android:theme="@android:style/Theme.Translucent.NoTitleBar"
@@ -276,8 +279,10 @@
         <!-- documentLaunchMode="always": every request gets a screen of its own. Otherwise -->
         <!-- Android hands a second command, sent while the first still waits for the work -->
         <!-- profile, to the screen that is busy, and the second one is lost. -->
+        <!-- It shows nothing: Android need not rebuild it for a new theme, language or size -->
+        <!-- (a rebuild while the lock asks has to take that question over). -->
         <activity android:name=".ui.CommandActivity"
-            android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboard|keyboardHidden|navigation"
+            android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboard|keyboardHidden|navigation|uiMode|density|fontScale|locale|layoutDirection|colorMode"
             android:excludeFromRecents="true"
             android:documentLaunchMode="always"
             android:taskAffinity=""
@@ -425,7 +430,10 @@
 
         <!-- An activity that wraps intents that cross the profile boundary -->
         <!-- Needed because only cross-profile Activity intents are supported -->
+        <!-- It shows nothing: not rebuilt when the phone is turned or the theme changes. A -->
+        <!-- rebuilt one ran its request a second time. -->
         <activity android:name=".ui.DummyActivity"
+            android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboard|keyboardHidden|navigation|uiMode|density|fontScale|locale|layoutDirection|colorMode"
             android:excludeFromRecents="true"
             android:launchMode="singleTask"
             android:theme="@style/Theme.AppCompat.Translucent.NoTitleBar"
@@ -861,9 +869,10 @@
 
         <!-- ==== Feature group FeatLife: its components go between these lines ==== -->
         <!-- "Ask for more time": opened from the notification that a daily limit was reached; -->
-        <!-- a parent approves with the phone's own lock -->
+        <!-- a parent approves with the phone's own lock. Not rebuilt for a new theme or -->
+        <!-- language: the approval would go to the old screen, and nothing would be granted. -->
         <activity android:name=".ui.MoreTimeActivity"
-            android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboard|keyboardHidden|navigation"
+            android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboard|keyboardHidden|navigation|uiMode|density|fontScale|locale|layoutDirection|colorMode"
             android:excludeFromRecents="true"
             android:taskAffinity=""
             android:theme="@android:style/Theme.Translucent.NoTitleBar"
