@@ -2628,7 +2628,7 @@ The app-lock or kids-mode prompt was dismissed. Commands that wake apps show the
 The PIN was typed (on Android 9 and 10, on Android's own PIN screen), but the screen went off, or more than 30 seconds passed, before Shelter's command screen came back to run the command. Someone else may have the phone by then, so the command did not run.
 
 **"Shelter was closed before this command ran. Send it again."**
-Shelter's command screen was closed before the command ran, or did not come back to the front (for example because the home screen was pressed just as the PIN was typed).
+Shelter's command screen was closed before the command ran, or did not come back to the front (for example because the home screen was pressed just as the PIN was typed). A request that waited behind another one on the same screen gets this answer too when you went to another app meanwhile, and so does one Android brought back more than five minutes after it was sent.
 
 **"Kids mode is on. Only the owner can switch modes …" or "… can change modes, rules, app settings or the calendar mode, or bring back saved settings …" (`kidsLocked=true`)**
 Unlock when asked. If the phone has no screen lock, open Shelter to leave the kids mode or make the change there. Shelter asks again when the work profile reports a kids mode the personal side did not know about; if the unlock prompt is dismissed, the work profile's refusal is the answer.

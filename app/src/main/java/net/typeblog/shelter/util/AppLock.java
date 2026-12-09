@@ -549,9 +549,10 @@ public class AppLock {
             public void onActivityStopped(Activity activity) {
                 sStartedScreens.remove(activity);
                 // Android 10: Android's PIN screen for this screen's question came over it (see
-                // settling()). Not a screen that is closing after its answer.
+                // settling()). Not a screen that is closing after its answer, nor one stopped
+                // by the phone's screen going off.
                 if (Build.VERSION.SDK_INT == Build.VERSION_CODES.Q && !activity.isChangingConfigurations()
-                        && !activity.isFinishing() && underPinScreen(activity)) {
+                        && !activity.isFinishing() && interactive() && underPinScreen(activity)) {
                     sCoveredScreens.add(activity);
                 }
                 if (!counted(activity)) return;
@@ -594,10 +595,9 @@ public class AppLock {
             public void onActivityResumed(Activity activity) {
                 // Back from under Android's PIN screen (see settling()), itself or the screen
                 // Android rebuilt it as
-                if (sCoveredScreens.remove(activity) || sCoverMoves) {
-                    sCoverMoves = false;
-                    sUncoveredAt = SystemClock.elapsedRealtime();
-                }
+                boolean moved = sCoverMovesAt != 0 && SystemClock.elapsedRealtime() - sCoverMovesAt < 20_000;
+                sCoverMovesAt = 0;
+                if (sCoveredScreens.remove(activity) || moved) uncovered();
                 // A dialog such a screen opens as it comes up stays out of sight too. (This runs
                 // as its onResume() begins; the dialog comes later in it, and shows only with the
                 // next frame: just before that.)
@@ -623,7 +623,9 @@ public class AppLock {
             public void onActivityDestroyed(Activity activity) {
                 sStartedScreens.remove(activity);
                 sPromptedAt.remove(activity);
-                if (sCoveredScreens.remove(activity) && activity.isChangingConfigurations()) sCoverMoves = true;
+                if (sCoveredScreens.remove(activity) && activity.isChangingConfigurations()) {
+                    sCoverMovesAt = SystemClock.elapsedRealtime();
+                }
                 sGuarded.remove(activity);
             }
         });
@@ -1075,18 +1077,44 @@ public class AppLock {
     // Shelter's screen is back in front, and Android hands that to the question up then: a new
     // one put up at once (asked again after the first was taken away, or by a screen Android
     // rebuilt meanwhile) was refused that way, and its own PIN screen was left behind, answering
-    // nothing. So a question waits until that PIN screen is surely gone. Main thread.
-    private static final long SETTLE = 1500;
+    // nothing. So a question waits until that PIN screen is surely gone. Android closes it for
+    // good once Shelter's screen, back in front, has nothing left to do (its main thread idle:
+    // that is when Android is told), or after ten seconds whatever happens; on a slow phone both
+    // can come many seconds late. The wait: a moment after Shelter's main thread was first idle,
+    // or SETTLE_MAX after the screen came back. Main thread.
+    private static final long SETTLE = 2000;
+    private static final long SETTLE_MAX = 12_000;
+    // A cancel that comes this soon after a question that waited was put up is still the PIN
+    // screen's from before
+    private static final long SETTLE_LATE = 2500;
     // Android's prompts that are up or were taken away, by the screen that asked: when each was
     // put up or taken away (elapsed time). Dropped once the person answered it.
     private static final java.util.Map<Activity, Long> sPromptedAt = new java.util.WeakHashMap<>();
     // Screens of Shelter's that one of Android's PIN screens for their question came over
     private static final java.util.Set<Activity> sCoveredScreens =
             java.util.Collections.newSetFromMap(new java.util.WeakHashMap<>());
-    // One of them is being rebuilt by Android: the new screen comes back in its place
-    private static boolean sCoverMoves = false;
-    // When one of them came back from under the PIN screen (elapsed time)
+    // One of them is being rebuilt by Android, since then (elapsed time; 0: none): the new screen
+    // comes back in its place at once
+    private static long sCoverMovesAt = 0;
+    // When one of them came back from under the PIN screen (elapsed time), and when Shelter's
+    // main thread first had nothing to do after that (0: not yet)
     private static long sUncoveredAt = 0;
+    private static long sIdleAfterUncover = 0;
+
+    // A screen came back from under Android's PIN screen
+    private static void uncovered() {
+        final long at = SystemClock.elapsedRealtime();
+        sUncoveredAt = at;
+        sIdleAfterUncover = 0;
+        try {
+            android.os.Looper.myQueue().addIdleHandler(() -> {
+                if (sUncoveredAt == at) sIdleAfterUncover = SystemClock.elapsedRealtime();
+                return false;
+            });
+        } catch (RuntimeException e) {
+            sIdleAfterUncover = at;
+        }
+    }
     // Shelter's screens between onStart() and onStop(), all of them
     private static final java.util.Set<Activity> sStartedScreens =
             java.util.Collections.newSetFromMap(new java.util.WeakHashMap<>());
@@ -1107,8 +1135,10 @@ public class AppLock {
     // How long a question must wait still (ms; 0: none)
     private static long settling() {
         if (Build.VERSION.SDK_INT != Build.VERSION_CODES.Q || sUncoveredAt == 0) return 0;
-        long left = sUncoveredAt + SETTLE - SystemClock.elapsedRealtime();
-        return left > 0 && left <= SETTLE ? left : 0;
+        long until = sUncoveredAt + SETTLE_MAX;
+        if (sIdleAfterUncover != 0) until = Math.min(until, sIdleAfterUncover + SETTLE);
+        long left = until - SystemClock.elapsedRealtime();
+        return left > 0 && left <= SETTLE_MAX ? left : 0;
     }
 
     private static boolean keyguardLocked() {
@@ -1126,14 +1156,17 @@ public class AppLock {
     // no answer: the question went without one (SystemUI restarted under it, for example), and
     // none would ever come. Shelter's see-through screens stayed over the app below, taking its
     // taps. Taken away then (the screen asks again, or closes), and what may be left of it put
-    // down. Only once the focus was seen to go (the prompt came up): a prompt that never takes
-    // it, on some phone, is left alone. Not in a window beside others or on another display,
-    // where the prompt need not take this screen's focus, and not on Android 9.
+    // down. Sooner once the focus was seen to go (the prompt came up) than when it never went: a
+    // prompt that does not take the focus, on some phone, gets a full minute. Not in a window
+    // beside others or on another display, where the prompt need not take this screen's focus,
+    // and not on Android 9.
     private static final long UNANSWERED_AFTER = 15_000;
-    // Android 11 and later, which have no PIN screens of their own over Shelter's: the screen
-    // that asked is stopped with the phone awake and unlocked (the person went elsewhere), and
-    // Android, which always answers then, did not
-    private static final long UNANSWERED_AWAY = 8000;
+    private static final long UNANSWERED_NEVER_UP = 60_000;
+    // Android 11 and later: the screen that asked is stopped with the phone awake and unlocked
+    // (the person went elsewhere), and Android, which answers at once then, did not. Two
+    // minutes: a phone maker's own full-screen PIN page would look the same, and must not be
+    // cut off while the PIN is typed.
+    private static final long UNANSWERED_AWAY = 120_000;
 
     private static void watchUnanswered(Object question, Activity activity, CancellationSignal cancel,
                                         Runnable onInterrupted) {
@@ -1153,12 +1186,14 @@ public class AppLock {
                 if (!activity.hasWindowFocus()) {
                     mPromptSeen = true;
                     mFocusedSince = 0;
-                } else if (mPromptSeen && aloneOnOwnDisplay(activity)) {
+                } else if (aloneOnOwnDisplay(activity)) {
                     if (mFocusedSince == 0) {
                         mFocusedSince = now;
-                    } else if (now - mFocusedSince >= UNANSWERED_AFTER) {
+                    } else if (now - mFocusedSince >= (mPromptSeen ? UNANSWERED_AFTER : UNANSWERED_NEVER_UP)) {
                         gone = true;
                     }
+                } else {
+                    mFocusedSince = 0;
                 }
                 if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R && !sStartedScreens.contains(activity)
                         && interactive() && !keyguardLocked()) {
@@ -1341,18 +1376,37 @@ public class AppLock {
             return question;
         }
         // Android 10's PIN screen from before may still be closing (settling())
-        DebugLog.d("App lock: Android's PIN screen from before may still be closing, asking in " + settle + " ms");
-        sHandler.postDelayed(() -> {
-            if (!sQuestions.containsKey(question)) return;
-            if (activity.isFinishing() || activity.isDestroyed() || !sStartedScreens.contains(activity)) {
-                // Gone meanwhile, or left (the home screen was pressed during the wait: the
-                // question would come up over another app): as if Android had taken it away
-                interrupted.run();
-                return;
-            }
-            prompt(question, activity, title, passed, refused, interrupted, once, true);
-        }, settle);
+        DebugLog.d("App lock: Android's PIN screen from before may still be closing, asking once it is gone");
+        final long since = SystemClock.elapsedRealtime();
+        sHandler.postDelayed(() -> promptOnceSettled(question, activity, title, passed, refused, interrupted,
+                once, since), Math.min(settle, 250));
         return question;
+    }
+
+    // Puts a question up once Android 10's PIN screen from before is gone (settling()); looks
+    // again every moment until then. since: when the question was asked (elapsed time).
+    @RequiresApi(Build.VERSION_CODES.P)
+    private static void promptOnceSettled(Object question, Activity activity, String title, Runnable passed,
+                                          Runnable refused, Runnable interrupted, boolean once, long since) {
+        if (!sQuestions.containsKey(question)) return;
+        if (activity.isFinishing() || activity.isDestroyed() || !sStartedScreens.contains(activity)) {
+            // Gone meanwhile, or left (the home screen was pressed during the wait: the question
+            // would come up over another app): as if Android had taken it away
+            interrupted.run();
+            return;
+        }
+        long left = settling();
+        // Not while something else has the focus either (the home screen on its way up), for a
+        // few seconds more at most
+        boolean noFocus = left <= 0 && !activity.hasWindowFocus()
+                && SystemClock.elapsedRealtime() - since < SETTLE_MAX + 3000;
+        if (left > 0 || noFocus) {
+            sHandler.postDelayed(() -> promptOnceSettled(question, activity, title, passed, refused, interrupted,
+                    once, since), left > 0 ? Math.min(left, 250) : 250);
+            return;
+        }
+        DebugLog.d("App lock: asking now, " + (SystemClock.elapsedRealtime() - since) + " ms later");
+        prompt(question, activity, title, passed, refused, interrupted, once, true);
     }
 
     // settled: put up after waiting for Android 10's PIN screen from before (settling())
@@ -1431,7 +1485,7 @@ public class AppLock {
                             }
                             if (settled && Build.VERSION.SDK_INT == Build.VERSION_CODES.Q && mFailures == 0
                                     && errorCode == BiometricPrompt.BIOMETRIC_ERROR_USER_CANCELED
-                                    && SystemClock.elapsedRealtime() - shownAt < SETTLE) {
+                                    && SystemClock.elapsedRealtime() - shownAt < SETTLE_LATE) {
                                 // Android 10: the PIN screen from before closed later still
                                 // (settling()), and took this question with it
                                 DebugLog.d("App lock: Android's PIN screen from before took this question with it");
