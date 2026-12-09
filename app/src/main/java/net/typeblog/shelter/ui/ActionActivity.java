@@ -64,6 +64,10 @@ public class ActionActivity extends Activity {
     private Intent mRequest;
     // The person unlocked the phone for this request (needed to leave a kids mode)
     private boolean mOwner = false;
+    // Shelter's lock is asking for this request (Android's own PIN screen may cover this one)
+    private boolean mWaitingForCheck = false;
+    // The "Delete work profile" confirmation, while it shows
+    private android.app.AlertDialog mConfirm = null;
 
     @Override
     protected void onCreate(@Nullable Bundle savedInstanceState) {
@@ -94,6 +98,14 @@ public class ActionActivity extends Activity {
         }
         String action = mRequest.getAction();
         boolean workSide = Utility.isProfileOwner(this);
+        // Another app (or a link) while other apps may not control Shelter: refused before any
+        // question, which would otherwise come up for nothing (and a pass would count as one)
+        boolean external = mRequest.getComponent() == null
+                || !ActionActivity.class.getName().equals(mRequest.getComponent().getClassName());
+        if (!workSide && external && !LocalStorageManager.getInstance().getBoolean(PREF_EXTERNAL_CONTROL, false)) {
+            handleAndFinish();
+            return;
+        }
         // Switching modes and ending a focus session can wake work apps too
         boolean unfreezes = UNFREEZE_ALL.equals(action) || UNFREEZE_APP.equals(action)
                 || UNFREEZE_GROUP.equals(action) || SWITCH_MODE.equals(action) || FOCUS_END.equals(action);
@@ -101,19 +113,40 @@ public class ActionActivity extends Activity {
                 && net.typeblog.shelter.util.AppLock.isAvailable(this);
         if (!workSide && kids) {
             // Leaving a kids mode needs the owner, every time
-            net.typeblog.shelter.util.AppLock.authenticate(this, getString(R.string.modes_kids_leave),
-                    this::ownerAndFinish, this::finish);
+            check(getString(R.string.modes_kids_leave), this::ownerAndFinish);
             return;
         }
         if (unfreezes && !workSide
                 && net.typeblog.shelter.util.AppLock.isLaunchLocked()
                 && !net.typeblog.shelter.util.AppLock.recentlyUnlocked()) {
             // Waking work apps is behind the same check as opening them
-            net.typeblog.shelter.util.AppLock.authenticate(this, getString(R.string.app_lock_launch_title),
-                    this::ownerAndFinish, this::finish);
+            check(getString(R.string.app_lock_launch_title), this::ownerAndFinish);
             return;
         }
         handleAndFinish();
+    }
+
+    // Shelter's lock for this request: then, or closed
+    private void check(String title, Runnable then) {
+        mWaitingForCheck = true;
+        net.typeblog.shelter.util.AppLock.authenticate(this, title, () -> {
+            mWaitingForCheck = false;
+            then.run();
+        }, () -> {
+            mWaitingForCheck = false;
+            finish();
+        });
+    }
+
+    // Left (the home screen, another app, the screen off) with nothing waiting: gone, as before
+    // (it was noHistory). A confirmation left open would come back later with the next tap of
+    // the tile, without the lock. Not while Android's own PIN screen for the lock covers it.
+    @Override
+    protected void onStop() {
+        super.onStop();
+        if (mWaitingForCheck || isChangingConfigurations() || isFinishing()) return;
+        if (mConfirm != null) mConfirm.dismiss();
+        finish();
     }
 
     private void ownerAndFinish() {
@@ -138,8 +171,7 @@ public class ActionActivity extends Activity {
         }
         if (net.typeblog.shelter.util.AppLock.isShelterLocked()
                 && net.typeblog.shelter.util.AppLock.isAvailable(this)) {
-            net.typeblog.shelter.util.AppLock.authenticate(this, getString(R.string.app_lock_title),
-                    this::confirmPanic, this::finish);
+            check(getString(R.string.app_lock_title), this::confirmPanic);
         } else {
             confirmPanic();
         }
@@ -148,7 +180,7 @@ public class ActionActivity extends Activity {
     private void confirmPanic() {
         // A dialog needs a live screen (it would crash Shelter otherwise)
         if (isFinishing() || isDestroyed()) return;
-        new android.app.AlertDialog.Builder(this, ListStyle.dialogTheme(this))
+        mConfirm = new android.app.AlertDialog.Builder(this, ListStyle.dialogTheme(this))
                 .setTitle(R.string.security_delete_profile)
                 .setMessage(R.string.panic_confirm)
                 .setPositiveButton(R.string.security_delete_profile_yes, (dialog, which) -> {
@@ -161,7 +193,10 @@ public class ActionActivity extends Activity {
                     }
                 })
                 .setNegativeButton(android.R.string.cancel, null)
-                .setOnDismissListener((dialog) -> finish())
+                .setOnDismissListener((dialog) -> {
+                    mConfirm = null;
+                    finish();
+                })
                 .show();
     }
 

@@ -83,6 +83,21 @@ public class SettingsActivity extends AppCompatActivity
         getSupportFragmentManager().beginTransaction()
                 .replace(R.id.settings_container, root)
                 .commit();
+        // Rebuilt by Android in this process (a new theme or language): back on the page that was
+        // open, not on the first one (only our own key is kept, see onSaveInstanceState())
+        String openPage = savedInstanceState != null ? savedInstanceState.getString(STATE_PAGE) : null;
+        if (openPage != null) {
+            try {
+                Fragment page = getSupportFragmentManager().getFragmentFactory().instantiate(getClassLoader(), openPage);
+                page.setArguments(savedInstanceState.getBundle(STATE_PAGE_ARGS));
+                getSupportFragmentManager().beginTransaction()
+                        .replace(R.id.settings_container, page)
+                        .addToBackStack(null)
+                        .commit();
+            } catch (RuntimeException e) {
+                DebugLog.e("SettingsActivity: could not open " + openPage + " again", e);
+            }
+        }
         getSupportFragmentManager().addOnBackStackChangedListener(() -> {
             if (getSupportFragmentManager().getBackStackEntryCount() == 0 && isSettingsRoot) {
                 setTitle(SettingsFragment.title(this));
@@ -91,10 +106,21 @@ public class SettingsActivity extends AppCompatActivity
         });
     }
 
+    private static final String STATE_PAGE = "plus_open_page";
+    private static final String STATE_PAGE_ARGS = "plus_open_page_args";
+
     @Override
     protected void onSaveInstanceState(@NonNull Bundle outState) {
         super.onSaveInstanceState(outState);
         outState.clear();
+        // The page opened on top of the first one, to open it again (onCreate())
+        if (getSupportFragmentManager().getBackStackEntryCount() > 0) {
+            Fragment page = getSupportFragmentManager().findFragmentById(R.id.settings_container);
+            if (page != null) {
+                outState.putString(STATE_PAGE, page.getClass().getName());
+                if (page.getArguments() != null) outState.putBundle(STATE_PAGE_ARGS, new Bundle(page.getArguments()));
+            }
+        }
     }
 
     // The answers of system screens a page opened (a certificate or file picked, a place to save

@@ -110,8 +110,13 @@ public class ConfirmCredentialActivity extends Activity {
         if (mAnswered) return;
         mAnswered = true;
         if (!isFinishing()) finish();
-        // Asked in an earlier process: whoever asked is gone, and the number may be another's now
-        if (!ours()) return;
+        // Asked in an earlier process: whoever asked is gone, and the number may be another's now.
+        // The phone's own check passed all the same: the screen that asks again now (rebuilt in
+        // this process) need not have the PIN typed twice.
+        if (!ours()) {
+            if (answer == CONFIRMED) net.typeblog.shelter.util.AppLock.confirmedElsewhere();
+            return;
+        }
         Answer waiting = sWaiting.remove(mId);
         if (waiting != null) waiting.done(answer);
     }

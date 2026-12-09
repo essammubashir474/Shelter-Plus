@@ -40,19 +40,85 @@ public class AppLock {
     // The owner is here without a check, for example right after they set up the work profile
     // (Android's own screens take over a minute; asking then, twice, only got in the way)
     public static void ownerPresent() {
-        noteUnlock();
+        noteUnlock(false);
     }
 
-    private static void noteUnlock() {
+    // real: the phone's own check passed (not only "the owner is here")
+    private static void noteUnlock(boolean real) {
+        long now = SystemClock.elapsedRealtime();
         sSleptAtUnlock = slept();
-        sLastUnlock = SystemClock.elapsedRealtime();
+        sLastUnlock = now;
+        if (real) {
+            sRealCheckAt = now;
+            sMustAsk = false;
+        }
+        watchGrace();
+    }
+
+    // A check of the phone's own passed for a question Shelter asked before its process was
+    // restarted (Android 9's screen-lock check, ConfirmCredentialActivity): the person is the owner
+    public static void confirmedElsewhere() {
+        noteUnlock(true);
     }
 
     // On the elapsed clock: setting the phone's date back must not skip the lock. Not after the
-    // phone slept meanwhile (the screen was off).
+    // phone slept meanwhile (the screen was off), not while a screen-off Android may still hand
+    // over is possible (graceBroken()), and not once the lock must ask again (sMustAsk).
     public static boolean recentlyUnlocked() {
         long at = sLastUnlock;
-        return at > 0 && SystemClock.elapsedRealtime() - at < GRACE_PERIOD && !sleptSince(sSleptAtUnlock);
+        return at > 0 && SystemClock.elapsedRealtime() - at < GRACE_PERIOD && !sleptSince(sSleptAtUnlock)
+                && !graceBroken() && !sMustAsk;
+    }
+
+    // When the phone's own check last passed (elapsed time; 0: never in this process)
+    private static long sRealCheckAt = 0;
+    // A screen-off was heard only after Shelter's screens were let back (lateScreenOff()): no
+    // free pass (grace, carry-over, a rebuilt screen, an open settings window) until a real check
+    private static volatile boolean sMustAsk = false;
+
+    // ---- the grace and Android 14's held-back broadcasts ----
+    // Android 14 and later hold the screen-off broadcast back while Shelter's process is cached
+    // (in the background with nothing running), and hand it over only after Shelter is back in
+    // front: a shortcut or tile tapped then would still find the grace. So the grace holds only
+    // while the process kept running: a tick every second notes whether Android put it in the
+    // cache or froze it (a tick that came late).
+    private static long sTickAt = 0;
+    private static boolean sGraceBroken = false;
+    private static final Runnable sTick = new Runnable() {
+        @Override
+        public void run() {
+            long now = SystemClock.uptimeMillis();
+            if (now - sTickAt > 3000 || cachedNow()) sGraceBroken = true;
+            sTickAt = now;
+            if (!sGraceBroken && sLastUnlock > 0 && SystemClock.elapsedRealtime() - sLastUnlock < GRACE_PERIOD) {
+                sHandler.postDelayed(this, 1000);
+            }
+        }
+    };
+
+    private static void watchGrace() {
+        sGraceBroken = false;
+        sTickAt = SystemClock.uptimeMillis();
+        if (Build.VERSION.SDK_INT < 34) return;
+        sHandler.removeCallbacks(sTick);
+        sHandler.postDelayed(sTick, 1000);
+    }
+
+    private static boolean graceBroken() {
+        if (Build.VERSION.SDK_INT < 34) return false;
+        return sGraceBroken || SystemClock.uptimeMillis() - sTickAt > 3000;
+    }
+
+    // (Used on Android 14 and later only)
+    @android.annotation.SuppressLint("InlinedApi")
+    private static boolean cachedNow() {
+        try {
+            android.app.ActivityManager.RunningAppProcessInfo info = new android.app.ActivityManager.RunningAppProcessInfo();
+            android.app.ActivityManager.getMyMemoryState(info);
+            return info.importance >= android.app.ActivityManager.RunningAppProcessInfo.IMPORTANCE_CACHED;
+        } catch (RuntimeException e) {
+            return true;
+        }
     }
 
     // How long the phone has slept since it started: the processor stops only with the screen
@@ -90,11 +156,11 @@ public class AppLock {
     private static long sSleptAtAway = 0;
     private static boolean sScreenWentOff = false;
     private static boolean sAwayForOperation = false;
-    // Left while one of Shelter's own questions was open (Android 10's PIN screen, Android 9's
+    // Left while one of their own questions was open (Android 10's PIN screen, Android 9's
     // screen-lock check: screens of their own, which stop Shelter's)
     private static boolean sAwayForQuestion = false;
-    // The screens in front were let back without a check since the last one passed
-    private static boolean sLetThrough = false;
+    // When Shelter's screens last came back to the front from none (elapsed time)
+    private static long sReturnAt = 0;
     // Back from a system screen Shelter opened: its answer waits until then (holdResults())
     private static long sHoldResultsUntil = 0;
     // A check passed in this process (MainActivity.init()): a settings page brought back by
@@ -153,32 +219,41 @@ public class AppLock {
                 sLastStarted = new java.lang.ref.WeakReference<>(activity);
                 if (sShown++ == 0) {
                     sHandler.removeCallbacks(sCloseAway);
-                    long away = sAwaySince == 0 ? 0 : SystemClock.elapsedRealtime() - sAwaySince;
+                    long now = SystemClock.elapsedRealtime();
+                    sReturnAt = now;
+                    long away = sAwaySince == 0 ? 0 : now - sAwaySince;
                     boolean screenOff = sScreenWentOff || (sAwaySince != 0 && sleptSince(sSleptAtAway));
-                    // A system screen Shelter opened (file picker, installer), or one of its own
-                    // questions, lets the return through, but not after the screen went off:
-                    // someone else may have the phone now
+                    // A system screen Shelter opened (file picker, installer), or one of their own
+                    // questions answered with the right fingerprint or PIN, lets the return
+                    // through, but not after the screen went off: someone else may have it now
                     boolean forOperation = !screenOff && sAwayForOperation
                             && net.typeblog.shelter.ui.MainActivity.operationPending();
-                    boolean forQuestion = !screenOff && sAwayForQuestion && questionRecent();
+                    boolean forQuestion = !screenOff && sAwayForQuestion && questionPassedJustNow();
+                    // The question is still open: its answer is on its way (the PIN screen closed
+                    // a moment ago), or nobody answered it
+                    boolean awaitAnswer = !screenOff && sAwayForQuestion && !forQuestion && guardedQuestionOpen();
                     sAwaySince = 0;
                     sScreenWentOff = false;
                     sAwayForOperation = false;
                     sAwayForQuestion = false;
                     if ((screenOff || away > GRACE_PERIOD) && !forOperation && !forQuestion && dueToClose()) {
-                        // The screens left open must not show: the main screen asks again
-                        sHiddenAway.clear();
-                        askAgain(activity);
-                        if (activity.isFinishing()) return;
+                        if (awaitAnswer) {
+                            // Nothing shows until it comes: right, the screens come back as they
+                            // were; refused or not there in a few seconds, they ask again
+                            awaitAnswer();
+                        } else {
+                            // The screens left open must not show: the main screen asks again
+                            sHiddenAway.clear();
+                            askAgain(activity);
+                            if (activity.isFinishing()) return;
+                        }
                     } else {
                         showHiddenAway();
-                        if (dueToClose()) {
-                            sLetThrough = true;
-                            // The system screen's answer comes right after this; a screen-off
-                            // Android held back comes a moment later (lateScreenOff())
-                            if (forOperation && Build.VERSION.SDK_INT >= 34) {
-                                sHoldResultsUntil = SystemClock.elapsedRealtime() + 1000;
-                            }
+                        // Back from a system screen Shelter opened, after more than the grace
+                        // period: its answer comes right after this, a screen-off Android held
+                        // back may come a moment later (lateScreenOff())
+                        if (forOperation && away > GRACE_PERIOD && Build.VERSION.SDK_INT >= 34 && dueToClose()) {
+                            sHoldResultsUntil = now + 1000;
                         }
                     }
                 }
@@ -188,6 +263,13 @@ public class AppLock {
             @Override
             public void onActivityStopped(Activity activity) {
                 if (!counted(activity)) return;
+                if (activity.isChangingConfigurations()) {
+                    // Rebuilt by Android while in front (a new theme or language, split screen):
+                    // not away, the new screen comes at once (stillPassed())
+                    sShown = Math.max(0, sShown - 1);
+                    sRebuiltAt = SystemClock.elapsedRealtime();
+                    return;
+                }
                 if (--sShown <= 0) {
                     sShown = 0;
                     sHandler.removeCallbacks(sCloseAway);
@@ -206,7 +288,7 @@ public class AppLock {
                     // Left for a system screen Shelter opened a moment ago and is waiting for, or
                     // for one of Android's own screens that asks Shelter's question
                     sAwayForOperation = net.typeblog.shelter.ui.MainActivity.operationPendingWithin(30_000);
-                    sAwayForQuestion = questionOpen();
+                    sAwayForQuestion = guardedQuestionOpen();
                     // Their dialogs and menus out of sight while away: back too late, they would
                     // show again before the screen is rebuilt to ask (on a slow phone, seconds)
                     if (dueToClose()) hideAway();
@@ -248,9 +330,7 @@ public class AppLock {
     // Closing only helps when the next opening really asks: without a screen lock (or before
     // Android 9) the check lets everyone through, and closing would only lose the page
     private static boolean dueToClose() {
-        return isShelterLocked() && sApp != null && isAvailable(sApp)
-                && LocalStorageManager.getInstance().getBoolean(LocalStorageManager.PREF_HAS_SETUP)
-                && holdsContent();
+        return lockDue() && holdsContent();
     }
 
     // A screen of Shelter's that shows, or showed, what Shelter holds: not a main screen that is
@@ -294,7 +374,6 @@ public class AppLock {
         sScreenWentOff = false;
         sAwayForOperation = false;
         sAwayForQuestion = false;
-        sLetThrough = false;
         sCarryOver = 0;
         sHandler.removeCallbacks(sCloseAway);
         if (sShown > 0) {
@@ -308,10 +387,15 @@ public class AppLock {
     }
 
     // A main screen Android rebuilt while Shelter's screens were in front (a new theme or
-    // language, split screen): it had passed, and nothing since asked for the check again
+    // language, split screen): it had passed, and nothing since asked for the check again. Also
+    // when it was the one in front itself (stopped and rebuilt a moment ago).
     public static boolean stillPassed() {
-        return sPassed && sShown > 0 && !sScreenWentOff;
+        return sPassed && !sScreenWentOff && !sMustAsk
+                && (sShown > 0 || (sRebuiltAt > 0 && SystemClock.elapsedRealtime() - sRebuiltAt < 5000));
     }
+
+    // When a screen in front was last rebuilt by Android (onActivityStopped())
+    private static long sRebuiltAt = 0;
 
     // Activity results to wait with for this long (ms; 0: none). Back from a system screen
     // Shelter opened, Android 14 and later may hand over a screen-off they held back only after
@@ -323,6 +407,7 @@ public class AppLock {
     }
 
     public static boolean passedHere() {
+        if (sMustAsk) return false;
         if (sPassed) return true;
         // A main screen that is open and past its check (a settings window opened from it)
         for (Activity a : new java.util.ArrayList<>(sGuarded)) {
@@ -346,14 +431,14 @@ public class AppLock {
     public static boolean takeCarryOver() {
         long at = sCarryOver;
         sCarryOver = 0;
-        return at > 0 && SystemClock.elapsedRealtime() - at < 15_000 && !sleptSince(sSleptAtCarryOver);
+        return at > 0 && SystemClock.elapsedRealtime() - at < 15_000 && !sleptSince(sSleptAtCarryOver) && !sMustAsk;
     }
 
     // Away: close Shelter's screens (they take their dialogs with them); the next opening asks
     private static void closeWhileAway() {
         if (sShown > 0 || !dueToClose()) return;
         if ((sAwayForOperation && net.typeblog.shelter.ui.MainActivity.operationPending())
-                || (sAwayForQuestion && questionOpen())) {
+                || (sAwayForQuestion && guardedQuestionOpen())) {
             // Waiting for a system screen Shelter opened, or for the answer to its question:
             // look again later (the return still asks if the screen went off meanwhile)
             sHandler.postDelayed(sCloseAway, GRACE_PERIOD);
@@ -454,6 +539,10 @@ public class AppLock {
     // the check yet (opened anew) asks by itself.
     private static void askAgain(Activity started) {
         forget();
+        endAwaiting(false);
+        // What a system screen Shelter opened answers now is dropped (MainActivity and
+        // SettingsActivity.onActivityResult()): it waits for nothing any more
+        net.typeblog.shelter.ui.MainActivity.endOperation();
         net.typeblog.shelter.ui.MainActivity main = null;
         for (Activity a : new java.util.ArrayList<>(sGuarded)) {
             if (a instanceof net.typeblog.shelter.ui.MainActivity && !a.isFinishing() && !a.isDestroyed()) {
@@ -487,21 +576,49 @@ public class AppLock {
     // back in front (Android 14 and later hold broadcasts back for an app in the background):
     // the screens were let back without knowing. They ask now; what showed for that moment was
     // what the person in front would have seen before the screen went off.
+    // Unless the phone's own check passed after the screens came back: then the person in front
+    // proved who they are after that screen-off. Until a check passes, nothing gets a free pass
+    // (sMustAsk): a screen being replaced at that moment (its link to the work profile died, a
+    // new main screen on its way) cannot carry the old pass over.
     private static void lateScreenOff() {
-        Activity shown = sLastStarted == null ? null : sLastStarted.get();
-        if (!sLetThrough || shown == null || shown.isFinishing() || shown.isDestroyed() || !dueToClose()) return;
+        if (!lockDue()) return;
+        if (sRealCheckAt > 0 && sRealCheckAt >= sReturnAt) return;
         DebugLog.d("App lock: the screen went off while Shelter was away (heard late), asking again");
-        sLetThrough = false;
+        sMustAsk = true;
         sHoldResultsUntil = 0;
         sHiddenAway.clear();
-        askAgain(shown);
+        if (!holdsContent()) {
+            // Only a main screen that is still asking: it asks anyway
+            forget();
+            return;
+        }
+        Activity from = sLastStarted == null ? null : sLastStarted.get();
+        if (from == null || from.isDestroyed()) {
+            from = null;
+            for (Activity a : new java.util.ArrayList<>(sGuarded)) {
+                if (!a.isDestroyed()) from = a;
+            }
+        }
+        if (from != null) {
+            askAgain(from);
+        } else {
+            forget();
+            for (Activity a : new java.util.ArrayList<>(sGuarded)) {
+                if (!a.isFinishing()) a.finish();
+            }
+        }
+    }
+
+    // The lock is on, can ask, and Shelter is set up
+    private static boolean lockDue() {
+        return isShelterLocked() && sApp != null && isAvailable(sApp)
+                && LocalStorageManager.getInstance().getBoolean(LocalStorageManager.PREF_HAS_SETUP);
     }
 
     private static void forget() {
         sLastUnlock = 0;
         sPassed = false;
         sCarryOver = 0;
-        sLetThrough = false;
     }
 
     // Without a screen lock there is nothing to check against
@@ -527,31 +644,36 @@ public class AppLock {
     // Android's own screen-lock check (PIN, pattern or password), through a see-through screen
     // of Shelter's that waits for its answer (Android 9 without a usable fingerprint).
     // fingerprintFailures: wrong fingerprints just before (Android 9 locked the sensor), noted
-    // as an intruder only if this check is refused too: the owner often gets there this way.
+    // as an intruder unless this check passes: the owner often gets there this way.
     private static void confirmCredential(Activity activity, String title, Runnable onSuccess, Runnable onFailure,
                                           Runnable onInterrupted, int fingerprintFailures) {
         boolean started = net.typeblog.shelter.ui.ConfirmCredentialActivity.ask(activity, title, answer -> {
             switch (answer) {
                 case net.typeblog.shelter.ui.ConfirmCredentialActivity.CONFIRMED:
-                    noteUnlock();
+                    noteUnlock(true);
                     net.typeblog.shelter.plus.SafetyMain.onOwner(activity);
                     onSuccess.run();
-                    break;
+                    return;
                 case net.typeblog.shelter.ui.ConfirmCredentialActivity.NO_ANSWER:
                     DebugLog.d("App lock: the screen-lock check was closed without an answer");
-                    onInterrupted.run();
                     break;
                 case net.typeblog.shelter.ui.ConfirmCredentialActivity.UNAVAILABLE:
                     DebugLog.d("App lock: no check could be shown, letting through");
-                    onSuccess.run();
                     break;
                 default:
                     DebugLog.d("App lock: not unlocked (screen-lock check)");
-                    if (fingerprintFailures > 0) {
-                        net.typeblog.shelter.plus.SafetyMain.recordIntruder(activity, "lock", fingerprintFailures);
-                    }
-                    onFailure.run();
                     break;
+            }
+            // Wrong fingerprints before, and the PIN not given either (refused, closed, swiped away)
+            if (fingerprintFailures > 0) {
+                net.typeblog.shelter.plus.SafetyMain.recordIntruder(activity, "lock", fingerprintFailures);
+            }
+            if (answer == net.typeblog.shelter.ui.ConfirmCredentialActivity.NO_ANSWER) {
+                onInterrupted.run();
+            } else if (answer == net.typeblog.shelter.ui.ConfirmCredentialActivity.UNAVAILABLE) {
+                onSuccess.run();
+            } else {
+                onFailure.run();
             }
         });
         if (!started) {
@@ -567,39 +689,110 @@ public class AppLock {
         authenticate(activity, title, onSuccess, onFailure, onFailure);
     }
 
-    // Shelter's own questions that are open (asked, not answered yet), with when they were
-    // asked; main thread. One that never gets an answer counts for ten minutes at most.
-    private static final java.util.Map<Object, Long> sQuestions = new java.util.HashMap<>();
+    // Shelter's own questions that are open (asked, not answered yet): when each was asked, and
+    // which screen asked; main thread. One that never gets an answer counts for ten minutes at most.
+    private static final java.util.Map<Object, Object[]> sQuestions = new java.util.HashMap<>();
     private static final long QUESTION_TIMEOUT = 10 * 60 * 1000;
-    private static long sQuestionAnsweredAt = 0;
+    // When one was last answered with the right fingerprint, face or PIN
+    private static long sQuestionPassedAt = 0;
 
-    private static boolean questionOpen() {
+    // A question asked by one of the screens that show what Shelter holds is open
+    private static boolean guardedQuestionOpen() {
         long now = SystemClock.elapsedRealtime();
-        for (long askedAt : sQuestions.values()) {
-            if (now - askedAt < QUESTION_TIMEOUT) return true;
+        for (Object[] q : sQuestions.values()) {
+            Activity asker = (Activity) ((java.lang.ref.WeakReference<?>) q[1]).get();
+            if (now - (Long) q[0] < QUESTION_TIMEOUT && asker != null && !asker.isDestroyed()
+                    && sGuarded.contains(asker)) return true;
         }
         return false;
     }
 
-    // Open, or answered a moment ago: the answer may come before Shelter's screen is back
-    private static boolean questionRecent() {
-        return questionOpen()
-                || (sQuestionAnsweredAt > 0 && SystemClock.elapsedRealtime() - sQuestionAnsweredAt < 30_000);
+    // Answered right a moment ago: Shelter's screen comes back right after the PIN screen.
+    // Not a refusal, nor a question taken away: the next person in would be let through too.
+    private static boolean questionPassedJustNow() {
+        return sQuestionPassedAt > 0 && SystemClock.elapsedRealtime() - sQuestionPassedAt < 30_000;
     }
 
     // The answer, once (Android 9's Cancel button may be followed by an error for the same
     // question): it goes to the screen that asked only while that screen is still there (one
     // closed meanwhile cannot take it any more)
-    private static Runnable answered(Object question, Activity activity, Runnable then) {
+    private static Runnable answered(Object question, Activity activity, Runnable then, boolean passed) {
         return () -> {
             if (sQuestions.remove(question) == null) return;
-            sQuestionAnsweredAt = SystemClock.elapsedRealtime();
+            if (passed) sQuestionPassedAt = SystemClock.elapsedRealtime();
+            // Shelter came back before this answer (awaitAnswer()): it decides now
+            verdict(passed);
             if (activity.isDestroyed()) {
                 DebugLog.d("App lock: the screen that asked is gone, its answer is dropped");
                 return;
             }
             then.run();
         };
+    }
+
+    // ---- back while the question is still open ----
+    // Shelter's screens came back after more than the grace period while one of their questions
+    // was still open: its answer is on its way (Android's PIN screen closed a moment ago), or
+    // nobody answered (the phone was left on that PIN screen). The screens show nothing until it
+    // comes: right, they come back as they were; refused, taken away or not there within a few
+    // seconds, they ask again (askAgain()).
+    private static boolean sAwaiting = false;
+    private static final java.util.List<Object[]> sHiddenContent = new java.util.ArrayList<>();
+    private static final Runnable sAwaitTimeout = () -> {
+        if (!sAwaiting) return;
+        DebugLog.d("App lock: no answer came back, asking again");
+        verdict(false);
+    };
+
+    private static void awaitAnswer() {
+        DebugLog.d("App lock: back while a question is open, waiting for its answer");
+        sAwaiting = true;
+        for (Activity a : new java.util.ArrayList<>(sGuarded)) {
+            if (a.isFinishing() || a.isDestroyed()) continue;
+            // A main screen that is still asking shows nothing anyway
+            if (a instanceof net.typeblog.shelter.ui.MainActivity
+                    && !((net.typeblog.shelter.ui.MainActivity) a).unlockedHere()) continue;
+            View content = a.findViewById(android.R.id.content);
+            if (content != null && content.getVisibility() == View.VISIBLE) {
+                sHiddenContent.add(new Object[]{new java.lang.ref.WeakReference<>(content), View.VISIBLE});
+                content.setVisibility(View.INVISIBLE);
+            }
+        }
+        sHandler.removeCallbacks(sAwaitTimeout);
+        sHandler.postDelayed(sAwaitTimeout, 5000);
+    }
+
+    private static void verdict(boolean passed) {
+        if (!sAwaiting) return;
+        if (passed) {
+            endAwaiting(true);
+            showHiddenAway();
+            return;
+        }
+        Activity from = null;
+        for (Activity a : new java.util.ArrayList<>(sGuarded)) {
+            if (!a.isDestroyed()) from = a;
+        }
+        if (from != null && dueToClose()) {
+            sHiddenAway.clear();
+            askAgain(from);
+        } else {
+            endAwaiting(true);
+            showHiddenAway();
+        }
+    }
+
+    // show: put the hidden screens back (not when they are about to close or be rebuilt)
+    private static void endAwaiting(boolean show) {
+        sAwaiting = false;
+        sHandler.removeCallbacks(sAwaitTimeout);
+        if (show) {
+            for (Object[] entry : sHiddenContent) {
+                View view = (View) ((java.lang.ref.WeakReference<?>) entry[0]).get();
+                if (view != null) view.setVisibility((Integer) entry[1]);
+            }
+        }
+        sHiddenContent.clear();
     }
 
     // onInterrupted: the question was taken away by Android, not by the person (another prompt
@@ -614,9 +807,9 @@ public class AppLock {
         // Open until answered: time on Android's own screen for it is not time away (Android 10's
         // PIN screen, Android 9's screen-lock check)
         Object question = new Object();
-        sQuestions.put(question, SystemClock.elapsedRealtime());
-        prompt(activity, title, answered(question, activity, onSuccess), answered(question, activity, onFailure),
-                answered(question, activity, onInterrupted));
+        sQuestions.put(question, new Object[]{SystemClock.elapsedRealtime(), new java.lang.ref.WeakReference<>(activity)});
+        prompt(activity, title, answered(question, activity, onSuccess, true),
+                answered(question, activity, onFailure, false), answered(question, activity, onInterrupted, false));
     }
 
     @RequiresApi(Build.VERSION_CODES.P)
@@ -656,7 +849,7 @@ public class AppLock {
 
                         @Override
                         public void onAuthenticationSucceeded(BiometricPrompt.AuthenticationResult result) {
-                            noteUnlock();
+                            noteUnlock(true);
                             // The owner: a wet finger before does not count, and they hear about
                             // what happened meanwhile
                             net.typeblog.shelter.plus.SafetyMain.onOwner(activity);

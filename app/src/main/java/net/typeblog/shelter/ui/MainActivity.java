@@ -107,7 +107,7 @@ public class MainActivity extends AppCompatActivity {
         sOperationStartedAt = android.os.SystemClock.elapsedRealtime();
     }
 
-    static void endOperation() {
+    public static void endOperation() {
         if (sOperationStartedAt != -1) sOperationEndedAt = android.os.SystemClock.elapsedRealtime();
         sOperationStartedAt = -1;
     }

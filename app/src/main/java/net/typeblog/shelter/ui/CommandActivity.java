@@ -75,6 +75,10 @@ public class CommandActivity extends Activity {
     }
     // The owner was already asked for this request
     private boolean mOwnerAsked = false;
+    // Shelter's lock is asking for this command: "owner" (kids mode) or "launch" (waking work
+    // apps). Kept when Android rebuilds this screen: the answer went to the old one, so the new
+    // one asks again instead of leaving the app that sent the command without an answer.
+    private String mChecking = null;
 
     // ---- requests that arrive while this screen is busy ----
     // Android hands a new request to this screen instead of a new one in some cases (a caller
@@ -305,6 +309,7 @@ public class CommandActivity extends Activity {
             mArgs = savedInstanceState.getBundle("args");
             mSlowToken = savedInstanceState.getString("slow");
             mOwnerAsked = savedInstanceState.getBoolean("ownerAsked", false);
+            mChecking = savedInstanceState.getString("checking");
             mCaller = savedInstanceState.getString("caller");
             // Unknown: the safe side
             mPrivate = savedInstanceState.getBoolean("private", true);
@@ -350,6 +355,11 @@ public class CommandActivity extends Activity {
             if (savedInstanceState.getBoolean("workQueued", false) && mWorkToken == null && mSlowToken == null
                     && mCommand != null && mArgs != null) {
                 run();
+            } else if (mChecking != null && mWorkToken == null && mSlowToken == null
+                    && mCommand != null && mArgs != null) {
+                // Rebuilt while Shelter's lock was asking: ask again
+                if ("owner".equals(mChecking)) askOwner(null);
+                else askLaunch();
             }
             return;
         }
@@ -405,6 +415,7 @@ public class CommandActivity extends Activity {
         mCaller = null;
         mPrivate = false;
         mOwnerAsked = false;
+        mChecking = null;
         mSlowToken = null;
         android.view.Window window = getWindow();
         window.clearFlags(android.view.WindowManager.LayoutParams.FLAG_NOT_TOUCHABLE);
@@ -533,11 +544,27 @@ public class CommandActivity extends Activity {
         }
         // Waking work apps is behind the same check as opening them
         if (Api.wakesApps(mCommand, mArgs) && AppLock.isLaunchLocked() && !AppLock.recentlyUnlocked()) {
-            AppLock.authenticate(this, getString(R.string.app_lock_launch_title), this::run,
-                    () -> done(PlusCommands.error(getString(R.string.api_lock_refused))));
+            askLaunch();
             return;
         }
         run();
+    }
+
+    private void askLaunch() {
+        if (AppLock.recentlyUnlocked()) {
+            // Passed a moment ago (the screen was rebuilt after the answer)
+            mChecking = null;
+            run();
+            return;
+        }
+        mChecking = "launch";
+        AppLock.authenticate(this, getString(R.string.app_lock_launch_title), () -> {
+            mChecking = null;
+            run();
+        }, () -> {
+            mChecking = null;
+            done(PlusCommands.error(getString(R.string.api_lock_refused)));
+        });
     }
 
     @Override
@@ -549,6 +576,7 @@ public class CommandActivity extends Activity {
         outState.putBundle("args", mArgs);
         outState.putString("slow", mSlowToken);
         outState.putBoolean("ownerAsked", mOwnerAsked);
+        outState.putString("checking", mChecking);
         outState.putString("caller", mCaller);
         outState.putBoolean("private", mPrivate);
         outState.putBoolean("done", mDone);
@@ -716,12 +744,15 @@ public class CommandActivity extends Activity {
     // a refusal made here, with kidsLocked=true like the work side's).
     private void askOwner(@Nullable Bundle refused) {
         mOwnerAsked = true;
+        mChecking = "owner";
         String title = getString(PlusCommands.MODE_APPLY.equals(mCommand)
                 ? R.string.modes_kids_leave : R.string.modes_kids_owner_title);
         AppLock.authenticate(this, title, () -> {
+            mChecking = null;
             mArgs.putBoolean("owner", true);
             run();
         }, () -> {
+            mChecking = null;
             if (refused != null) {
                 done(refused);
                 return;
