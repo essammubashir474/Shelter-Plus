@@ -63,7 +63,8 @@ public class MoreTimeActivity extends Activity {
     }
 
     private void approve(boolean work, String pkg, String label, boolean opens, int amount, String what) {
-        AppLock.authenticate(this, getString(R.string.life_more_parent, what, label), () -> {
+        // (No minute without questions after it: the child gets the phone back right away)
+        AppLock.authenticateOnce(this, getString(R.string.life_more_parent, what, label), () -> {
             Bundle args = new Bundle();
             args.putString("package", pkg);
             args.putInt(opens ? "opens" : "minutes", amount);

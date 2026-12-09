@@ -79,6 +79,17 @@ public class CommandActivity extends Activity {
     // apps). Kept when Android rebuilds this screen: the answer went to the old one, so the new
     // one asks again instead of leaving the app that sent the command without an answer.
     private String mChecking = null;
+    // That check's own mark, kept with it (checkPassed())
+    private String mCheckKey = null;
+    // Stopped (Android's own PIN screen in front, on Android 9 and 10): what was saved then
+    // still says "asking"
+    private boolean mStopped = false;
+    // The check passed while this screen was stopped: the command runs once it is back (onStart())
+    private boolean mRunWhenBack = false;
+    // Checks that passed while their screen was stopped. Android may rebuild that screen from what
+    // was saved before the answer (the phone was turned meanwhile): the new one runs the command
+    // instead of asking again, and the old one never ran it. Main thread only.
+    private static final Set<String> sChecksPassed = new HashSet<>();
 
     // ---- requests that arrive while this screen is busy ----
     // Android hands a new request to this screen instead of a new one in some cases (a caller
@@ -270,12 +281,17 @@ public class CommandActivity extends Activity {
         if (isFinishing() && !isChangingConfigurations()) {
             // Closed while the work profile had not answered (Back while Android's work PIN
             // screen was up, for example), or before its turn came: its answer could no longer
-            // find this screen
-            if (!mDone && (mWorkToken != null || queued)) {
+            // find this screen. Likewise while Shelter's lock was asking (its answer goes nowhere
+            // now), or after it passed, before the command ran.
+            if (mCheckKey != null) sChecksPassed.remove(mCheckKey);
+            if (!mDone && (mWorkToken != null || queued || mChecking != null || mRunWhenBack)) {
                 mDone = true;
+                String why = mWorkToken != null || queued ? getString(R.string.api_work_no_answer)
+                        : mChecking != null ? getString(R.string.api_lock_refused)
+                        : "Shelter was closed before this command ran. Send it again.";
                 try {
                     Api.sendResult(getApplicationContext(), mAsked == null ? "" : mAsked, mRequestId,
-                            PlusCommands.error(getString(R.string.api_work_no_answer)), mPrivate, mCaller);
+                            PlusCommands.error(why), mPrivate, mCaller);
                 } catch (RuntimeException e) {
                     DebugLog.e("API: could not answer a request", e);
                 }
@@ -310,6 +326,7 @@ public class CommandActivity extends Activity {
             mSlowToken = savedInstanceState.getString("slow");
             mOwnerAsked = savedInstanceState.getBoolean("ownerAsked", false);
             mChecking = savedInstanceState.getString("checking");
+            mCheckKey = savedInstanceState.getString("checkKey");
             mCaller = savedInstanceState.getString("caller");
             // Unknown: the safe side
             mPrivate = savedInstanceState.getBoolean("private", true);
@@ -357,9 +374,18 @@ public class CommandActivity extends Activity {
                 run();
             } else if (mChecking != null && mWorkToken == null && mSlowToken == null
                     && mCommand != null && mArgs != null) {
-                // Rebuilt while Shelter's lock was asking: ask again
-                if ("owner".equals(mChecking)) askOwner(null);
-                else askLaunch();
+                if (mCheckKey != null && sChecksPassed.remove(mCheckKey)) {
+                    // Rebuilt after the check passed behind Android's PIN screen: the old screen
+                    // left the command to this one
+                    if ("owner".equals(mChecking)) mArgs.putBoolean("owner", true);
+                    mChecking = null;
+                    run();
+                } else if ("owner".equals(mChecking)) {
+                    // Rebuilt while Shelter's lock was asking: ask again
+                    askOwner(null);
+                } else {
+                    askLaunch();
+                }
             }
             return;
         }
@@ -416,6 +442,8 @@ public class CommandActivity extends Activity {
         mPrivate = false;
         mOwnerAsked = false;
         mChecking = null;
+        mCheckKey = null;
+        mRunWhenBack = false;
         mSlowToken = null;
         android.view.Window window = getWindow();
         window.clearFlags(android.view.WindowManager.LayoutParams.FLAG_NOT_TOUCHABLE);
@@ -558,13 +586,48 @@ public class CommandActivity extends Activity {
             return;
         }
         mChecking = "launch";
+        final String key = newCheckKey();
         AppLock.authenticate(this, getString(R.string.app_lock_launch_title), () -> {
             mChecking = null;
-            run();
+            checkPassed(key);
         }, () -> {
             mChecking = null;
             done(PlusCommands.error(getString(R.string.api_lock_refused)));
         });
+    }
+
+    private String newCheckKey() {
+        mCheckKey = java.util.UUID.randomUUID().toString();
+        return mCheckKey;
+    }
+
+    // The lock's check passed. Behind Android's PIN screen (stopped), this screen may yet be
+    // rebuilt from what was saved before the answer, which would ask again and run the command a
+    // second time: it runs once this screen is back instead, or in the rebuilt one (onCreate()).
+    private void checkPassed(String key) {
+        if (mStopped && !isFinishing() && !isDestroyed()) {
+            sChecksPassed.add(key);
+            mRunWhenBack = true;
+            return;
+        }
+        run();
+    }
+
+    @Override
+    protected void onStart() {
+        super.onStart();
+        mStopped = false;
+        if (mRunWhenBack) {
+            mRunWhenBack = false;
+            sChecksPassed.remove(mCheckKey);
+            if (!mDone && !isFinishing()) run();
+        }
+    }
+
+    @Override
+    protected void onStop() {
+        super.onStop();
+        mStopped = true;
     }
 
     @Override
@@ -577,6 +640,7 @@ public class CommandActivity extends Activity {
         outState.putString("slow", mSlowToken);
         outState.putBoolean("ownerAsked", mOwnerAsked);
         outState.putString("checking", mChecking);
+        outState.putString("checkKey", mCheckKey);
         outState.putString("caller", mCaller);
         outState.putBoolean("private", mPrivate);
         outState.putBoolean("done", mDone);
@@ -747,10 +811,11 @@ public class CommandActivity extends Activity {
         mChecking = "owner";
         String title = getString(PlusCommands.MODE_APPLY.equals(mCommand)
                 ? R.string.modes_kids_leave : R.string.modes_kids_owner_title);
+        final String key = newCheckKey();
         AppLock.authenticate(this, title, () -> {
             mChecking = null;
             mArgs.putBoolean("owner", true);
-            run();
+            checkPassed(key);
         }, () -> {
             mChecking = null;
             if (refused != null) {

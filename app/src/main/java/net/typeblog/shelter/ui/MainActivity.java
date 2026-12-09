@@ -267,8 +267,7 @@ public class MainActivity extends AppCompatActivity {
         if (isFinishing() || isDestroyed() || mRelocking) return;
         mRelocking = true;
         mUnlocked = false;
-        android.view.View content = findViewById(android.R.id.content);
-        if (content != null) content.setVisibility(android.view.View.INVISIBLE);
+        net.typeblog.shelter.util.AppLock.hideScreen(this);
         net.typeblog.shelter.util.AppLock.hideDialogsOf(this);
         recreate();
     }

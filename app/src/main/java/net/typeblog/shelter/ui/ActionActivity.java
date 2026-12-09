@@ -135,7 +135,35 @@ public class ActionActivity extends Activity {
         }, () -> {
             mWaitingForCheck = false;
             finish();
+        }, () -> {
+            // Taken away by Android, not by the person. On a slow phone the question can come up
+            // while Android still counts the home screen as in front, and it is taken away at
+            // once: asked again while this screen is in front, twice at most. Left meanwhile
+            // (Home also takes it away): closed.
+            if (++mCheckTakenAway <= 2 && !isFinishing() && !isDestroyed()) {
+                mCheckHandler.postDelayed(() -> {
+                    if (isFinishing() || isDestroyed()) return;
+                    if (hasWindowFocus()) {
+                        check(title, then);
+                    } else {
+                        mWaitingForCheck = false;
+                        finish();
+                    }
+                }, 500);
+                return;
+            }
+            mWaitingForCheck = false;
+            finish();
         });
+    }
+
+    private int mCheckTakenAway = 0;
+    private final android.os.Handler mCheckHandler = new android.os.Handler(android.os.Looper.getMainLooper());
+
+    @Override
+    protected void onDestroy() {
+        super.onDestroy();
+        mCheckHandler.removeCallbacksAndMessages(null);
     }
 
     // Left (the home screen, another app, the screen off) with nothing waiting: gone, as before
