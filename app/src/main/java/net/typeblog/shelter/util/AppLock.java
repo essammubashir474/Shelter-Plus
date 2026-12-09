@@ -119,8 +119,12 @@ public class AppLock {
                     // open keep what they passed; they close or ask again on their own.
                     sLastUnlock = 0;
                     sCarryOver = 0;
-                    if (sShown > 0 && interactive()) {
-                        // Heard only now, with the screen on again and Shelter in front
+                    // Heard only now, with the screen on again and Shelter in front
+                    boolean late = sShown > 0 && interactive();
+                    if (isShelterLocked()) {
+                        DebugLog.d("App lock: the screen went off" + (late ? " (heard only now)" : ""));
+                    }
+                    if (late) {
                         lateScreenOff();
                         return;
                     }
