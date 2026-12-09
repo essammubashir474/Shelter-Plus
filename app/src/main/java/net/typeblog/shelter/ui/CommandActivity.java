@@ -90,6 +90,25 @@ public class CommandActivity extends Activity {
     // was saved before the answer (the phone was turned meanwhile): the new one runs the command
     // instead of asking again, and the old one never ran it. Main thread only.
     private static final Set<String> sChecksPassed = new HashSet<>();
+    // Checks refused while Android rebuilt their screen: the new one answers so (main thread)
+    private static final Set<String> sChecksRefused = new HashSet<>();
+    // The questions that are up, by the mark of their check (AppLock.isOpen()), and the screen
+    // that takes each one's answer: the one that asked, or the one Android rebuilt it as. A
+    // rebuilt screen takes over the question still up instead of asking again (the PIN typed
+    // before the phone was turned is not lost, and on Android 10 an answer that comes just
+    // after the rebuild still finds a screen). Main thread only.
+    private static final Map<String, Object> sChecksOpen = new HashMap<>();
+    private static final Map<String, CommandActivity> sCheckOwners = new HashMap<>();
+    private static final int CHECK_PASSED = 1;
+    private static final int CHECK_REFUSED = 2;
+    private static final int CHECK_TAKEN_AWAY = 3;
+    // This screen took its question over from the screen it was rebuilt from (asked again once,
+    // if Android takes that one away)
+    private boolean mAdopted = false;
+    // askOwner(): the work side's answer to give if the owner's check is not passed
+    private Bundle mOwnerRefused = null;
+    // A question that waits until this screen is in front (whenInFront())
+    private Runnable mAskWhenFocused = null;
 
     // ---- requests that arrive while this screen is busy ----
     // Android hands a new request to this screen instead of a new one in some cases (a caller
@@ -283,7 +302,7 @@ public class CommandActivity extends Activity {
             // screen was up, for example), or before its turn came: its answer could no longer
             // find this screen. Likewise while Shelter's lock was asking (its answer goes nowhere
             // now), or after it passed, before the command ran.
-            if (mCheckKey != null) sChecksPassed.remove(mCheckKey);
+            if (mCheckKey != null) forgetCheck(mCheckKey);
             if (!mDone && (mWorkToken != null || queued || mChecking != null || mRunWhenBack)) {
                 mDone = true;
                 String why = mWorkToken != null || queued ? getString(R.string.api_work_no_answer)
@@ -327,6 +346,7 @@ public class CommandActivity extends Activity {
             mOwnerAsked = savedInstanceState.getBoolean("ownerAsked", false);
             mChecking = savedInstanceState.getString("checking");
             mCheckKey = savedInstanceState.getString("checkKey");
+            mOwnerRefused = savedInstanceState.getBundle("ownerRefused");
             mCaller = savedInstanceState.getString("caller");
             // Unknown: the safe side
             mPrivate = savedInstanceState.getBoolean("private", true);
@@ -374,15 +394,27 @@ public class CommandActivity extends Activity {
                 run();
             } else if (mChecking != null && mWorkToken == null && mSlowToken == null
                     && mCommand != null && mArgs != null) {
+                boolean owner = "owner".equals(mChecking);
                 if (mCheckKey != null && sChecksPassed.remove(mCheckKey)) {
-                    // Rebuilt after the check passed behind Android's PIN screen: the old screen
-                    // left the command to this one
-                    if ("owner".equals(mChecking)) mArgs.putBoolean("owner", true);
+                    // Rebuilt after the check passed behind Android's PIN screen (or while this
+                    // screen was being rebuilt): the old screen left the command to this one
+                    forgetCheck(mCheckKey);
+                    if (owner) mArgs.putBoolean("owner", true);
                     mChecking = null;
                     run();
-                } else if ("owner".equals(mChecking)) {
-                    // Rebuilt while Shelter's lock was asking: ask again
-                    askOwner(null);
+                } else if (mCheckKey != null && sChecksRefused.remove(mCheckKey)) {
+                    // Refused while this screen was being rebuilt
+                    forgetCheck(mCheckKey);
+                    mChecking = null;
+                    refuseCheck(owner);
+                } else if (mCheckKey != null && AppLock.isOpen(sChecksOpen.get(mCheckKey))) {
+                    // The old screen's question is still up (Android 11 and later keep it over a
+                    // turned screen), or its answer is on its way: this screen takes it
+                    sCheckOwners.put(mCheckKey, this);
+                    mAdopted = true;
+                } else if (owner) {
+                    // Rebuilt while Shelter's lock was asking, and that question is gone: ask again
+                    askOwner(mOwnerRefused);
                 } else {
                     askLaunch();
                 }
@@ -442,8 +474,12 @@ public class CommandActivity extends Activity {
         mPrivate = false;
         mOwnerAsked = false;
         mChecking = null;
+        if (mCheckKey != null) forgetCheck(mCheckKey);
         mCheckKey = null;
         mRunWhenBack = false;
+        mAdopted = false;
+        mOwnerRefused = null;
+        mAskWhenFocused = null;
         mSlowToken = null;
         android.view.Window window = getWindow();
         window.clearFlags(android.view.WindowManager.LayoutParams.FLAG_NOT_TOUCHABLE);
@@ -586,19 +622,121 @@ public class CommandActivity extends Activity {
             return;
         }
         mChecking = "launch";
-        final String key = newCheckKey();
-        AppLock.authenticate(this, getString(R.string.app_lock_launch_title), () -> {
-            mChecking = null;
-            checkPassed(key);
-        }, () -> {
-            mChecking = null;
-            done(PlusCommands.error(getString(R.string.api_lock_refused)));
-        });
+        ask(newCheckKey(), getString(R.string.app_lock_launch_title));
     }
 
     private String newCheckKey() {
+        // The question before (asked by the screen this one was rebuilt from) is not waited for
+        if (mCheckKey != null) forgetCheck(mCheckKey);
+        mAdopted = false;
         mCheckKey = java.util.UUID.randomUUID().toString();
         return mCheckKey;
+    }
+
+    // Shelter's lock for this command, once this screen is in front. Its answers go to whichever
+    // screen holds the check then (checkAnswered()).
+    private void ask(final String key, String title) {
+        sCheckOwners.put(key, this);
+        whenInFront(() -> {
+            if (!key.equals(mCheckKey) || mChecking == null || mDone) return;
+            Object question = AppLock.authenticateHandedOn(this, title,
+                    () -> checkAnswered(key, CHECK_PASSED),
+                    () -> checkAnswered(key, CHECK_REFUSED),
+                    () -> checkAnswered(key, CHECK_TAKEN_AWAY));
+            if (question != null && sCheckOwners.containsKey(key)) sChecksOpen.put(key, question);
+        });
+    }
+
+    // Put up while this screen is still on its way to the front, the question can be taken away
+    // by Android at once (it still counts the app below as in front). Asked once this screen has
+    // the focus, or after two seconds all the same (a phone that is locked, for example).
+    private void whenInFront(Runnable ask) {
+        if (hasWindowFocus()) {
+            ask.run();
+            return;
+        }
+        mAskWhenFocused = ask;
+        mHandler.postDelayed(() -> {
+            if (mAskWhenFocused != ask) return;
+            mAskWhenFocused = null;
+            if (!isFinishing() && !isDestroyed()) ask.run();
+        }, 2000);
+    }
+
+    @Override
+    public void onWindowFocusChanged(boolean hasFocus) {
+        super.onWindowFocusChanged(hasFocus);
+        if (!hasFocus || mAskWhenFocused == null) return;
+        Runnable ask = mAskWhenFocused;
+        mAskWhenFocused = null;
+        if (!isFinishing() && !isDestroyed()) ask.run();
+    }
+
+    // The answer to a check, for the screen that holds it now
+    private static void checkAnswered(String key, int answer) {
+        sChecksOpen.remove(key);
+        CommandActivity holder = sCheckOwners.get(key);
+        // Closed for good meanwhile: the app that sent the command was answered then
+        if (holder == null) return;
+        if (holder.isDestroyed()) {
+            // Being rebuilt by Android: the new screen takes the answer (onCreate()). Taken away,
+            // it asks again.
+            if (answer == CHECK_PASSED) sChecksPassed.add(key);
+            if (answer == CHECK_REFUSED) sChecksRefused.add(key);
+            return;
+        }
+        if (holder.isFinishing() || !key.equals(holder.mCheckKey) || holder.mChecking == null) return;
+        holder.checkAnswered(answer);
+    }
+
+    private void checkAnswered(int answer) {
+        boolean owner = "owner".equals(mChecking);
+        if (answer == CHECK_PASSED) {
+            sCheckOwners.remove(mCheckKey);
+            mChecking = null;
+            if (owner) mArgs.putBoolean("owner", true);
+            checkPassed(mCheckKey);
+            return;
+        }
+        if (answer == CHECK_TAKEN_AWAY && mAdopted) {
+            // The question the old screen asked was taken away by Android (with the rebuild,
+            // for example): this screen asks its own, once
+            if (owner) {
+                askOwner(mOwnerRefused);
+            } else {
+                askLaunch();
+            }
+            return;
+        }
+        // Refused, or taken away (another question in its place: asking again could only take
+        // that one away in turn)
+        sCheckOwners.remove(mCheckKey);
+        mChecking = null;
+        refuseCheck(owner);
+    }
+
+    // The lock was not passed: the app that sent the command hears so
+    private void refuseCheck(boolean owner) {
+        if (!owner) {
+            done(PlusCommands.error(getString(R.string.api_lock_refused)));
+            return;
+        }
+        if (mOwnerRefused != null) {
+            done(mOwnerRefused);
+            return;
+        }
+        Bundle r = PlusCommands.error(getString(PlusCommands.MODE_APPLY.equals(mCommand)
+                ? R.string.modes_kids_locked : R.string.api_lock_refused));
+        r.putBoolean("kidsLocked", true);
+        done(r);
+    }
+
+    // Done with a check: nothing waits for its answer any more
+    private static void forgetCheck(String key) {
+        sChecksPassed.remove(key);
+        sChecksRefused.remove(key);
+        sChecksOpen.remove(key);
+        sCheckOwners.remove(key);
     }
 
     // The lock's check passed. Behind Android's PIN screen (stopped), this screen may yet be
@@ -608,6 +746,15 @@ public class CommandActivity extends Activity {
         if (mStopped && !isFinishing() && !isDestroyed()) {
             sChecksPassed.add(key);
             mRunWhenBack = true;
+            // Not back after a while (the home screen was pressed as the PIN passed, and this
+            // screen is not in the recent apps to come back from): closed, which answers the app
+            // that sent the command (onDestroy())
+            mHandler.postDelayed(() -> {
+                if (!mRunWhenBack || !mStopped || mDone || isFinishing() || isDestroyed()
+                        || !key.equals(mCheckKey)) return;
+                DebugLog.d("API: " + mCommand + " did not run, its screen did not come back after the check");
+                finish();
+            }, 30_000);
             return;
         }
         run();
@@ -641,6 +788,7 @@ public class CommandActivity extends Activity {
         outState.putBoolean("ownerAsked", mOwnerAsked);
         outState.putString("checking", mChecking);
         outState.putString("checkKey", mCheckKey);
+        outState.putBundle("ownerRefused", mOwnerRefused);
         outState.putString("caller", mCaller);
         outState.putBoolean("private", mPrivate);
         outState.putBoolean("done", mDone);
@@ -809,24 +957,10 @@ public class CommandActivity extends Activity {
     private void askOwner(@Nullable Bundle refused) {
         mOwnerAsked = true;
         mChecking = "owner";
+        mOwnerRefused = refused;
         String title = getString(PlusCommands.MODE_APPLY.equals(mCommand)
                 ? R.string.modes_kids_leave : R.string.modes_kids_owner_title);
-        final String key = newCheckKey();
-        AppLock.authenticate(this, title, () -> {
-            mChecking = null;
-            mArgs.putBoolean("owner", true);
-            checkPassed(key);
-        }, () -> {
-            mChecking = null;
-            if (refused != null) {
-                done(refused);
-                return;
-            }
-            Bundle r = PlusCommands.error(getString(PlusCommands.MODE_APPLY.equals(mCommand)
-                    ? R.string.modes_kids_locked : R.string.api_lock_refused));
-            r.putBoolean("kidsLocked", true);
-            done(r);
-        });
+        ask(newCheckKey(), title);
     }
 
     // ---- commands the personal side answers itself ----

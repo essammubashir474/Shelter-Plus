@@ -126,9 +126,25 @@ public class ActionActivity extends Activity {
         handleAndFinish();
     }
 
-    // Shelter's lock for this request: then, or closed
+    // Shelter's lock for this request: then, or closed. Asked once this screen is in front: put
+    // up while it was still on its way there (from a tile, on a slow phone), the question was
+    // taken away by Android at once, which still counted the home screen as in front, and
+    // Android 12 and 13 say so as if the person had cancelled it.
     private void check(String title, Runnable then) {
         mWaitingForCheck = true;
+        whenInFront(() -> ask(title, then), () -> {
+            if (mVisible) {
+                // No focus after all (a phone that is locked, for example): asked all the same
+                ask(title, then);
+            } else {
+                // Left meanwhile
+                mWaitingForCheck = false;
+                finish();
+            }
+        });
+    }
+
+    private void ask(String title, Runnable then) {
         net.typeblog.shelter.util.AppLock.authenticate(this, title, () -> {
             mWaitingForCheck = false;
             then.run();
@@ -136,20 +152,15 @@ public class ActionActivity extends Activity {
             mWaitingForCheck = false;
             finish();
         }, () -> {
-            // Taken away by Android, not by the person. On a slow phone the question can come up
-            // while Android still counts the home screen as in front, and it is taken away at
-            // once: asked again while this screen is in front, twice at most. Left meanwhile
-            // (Home also takes it away): closed.
+            // Taken away by Android, not by the person (another question in its place, for
+            // example): asked again once this screen is in front again, twice at most. Not in
+            // front again within a few seconds (Home also takes it away): closed.
             if (++mCheckTakenAway <= 2 && !isFinishing() && !isDestroyed()) {
-                mCheckHandler.postDelayed(() -> {
-                    if (isFinishing() || isDestroyed()) return;
-                    if (hasWindowFocus()) {
-                        check(title, then);
-                    } else {
-                        mWaitingForCheck = false;
-                        finish();
-                    }
-                }, 500);
+                // (After the focus has moved: the question that took this one's place has it)
+                mCheckHandler.postDelayed(() -> whenInFront(() -> ask(title, then), () -> {
+                    mWaitingForCheck = false;
+                    finish();
+                }), 500);
                 return;
             }
             mWaitingForCheck = false;
@@ -159,6 +170,40 @@ public class ActionActivity extends Activity {
 
     private int mCheckTakenAway = 0;
     private final android.os.Handler mCheckHandler = new android.os.Handler(android.os.Looper.getMainLooper());
+    // A question that waits until this screen has the focus (whenInFront())
+    private Runnable mAskWhenFocused = null;
+    // Between onStart() and onStop()
+    private boolean mVisible = false;
+
+    // ask now if this screen has the focus, or once it gets it; timedOut if not within 3 seconds
+    private void whenInFront(Runnable ask, Runnable timedOut) {
+        if (isFinishing() || isDestroyed()) return;
+        if (hasWindowFocus()) {
+            ask.run();
+            return;
+        }
+        mAskWhenFocused = ask;
+        mCheckHandler.postDelayed(() -> {
+            if (mAskWhenFocused != ask) return;
+            mAskWhenFocused = null;
+            if (!isFinishing() && !isDestroyed()) timedOut.run();
+        }, 3000);
+    }
+
+    @Override
+    public void onWindowFocusChanged(boolean hasFocus) {
+        super.onWindowFocusChanged(hasFocus);
+        if (!hasFocus || mAskWhenFocused == null) return;
+        Runnable ask = mAskWhenFocused;
+        mAskWhenFocused = null;
+        if (!isFinishing() && !isDestroyed()) ask.run();
+    }
+
+    @Override
+    protected void onStart() {
+        super.onStart();
+        mVisible = true;
+    }
 
     @Override
     protected void onDestroy() {
@@ -172,6 +217,7 @@ public class ActionActivity extends Activity {
     @Override
     protected void onStop() {
         super.onStop();
+        mVisible = false;
         if (mWaitingForCheck || isChangingConfigurations() || isFinishing()) return;
         if (mConfirm != null) mConfirm.dismiss();
         finish();

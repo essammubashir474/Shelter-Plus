@@ -16,6 +16,7 @@ public class ConfirmCredentialActivity extends Activity {
     private static final String EXTRA_ID = "id";
     private static final String EXTRA_PROCESS = "process";
     private static final String EXTRA_TITLE = "title";
+    private static final String EXTRA_ONCE = "once";
     private static final int REQUEST_CONFIRM = 1;
 
     // The answers handed back
@@ -38,14 +39,17 @@ public class ConfirmCredentialActivity extends Activity {
     // brings back from the old one must not answer a newer question that got the same number
     private static final long sProcess = new java.security.SecureRandom().nextLong();
 
-    // From an activity on the main thread. False if the check could not be started.
-    public static boolean ask(Activity from, CharSequence title, Answer answer) {
+    // From an activity on the main thread. False if the check could not be started. once: a
+    // check for one thing only (AppLock.authenticateOnce()), also when its answer comes back to
+    // a new process.
+    public static boolean ask(Activity from, CharSequence title, boolean once, Answer answer) {
         int id = sNext++;
         sWaiting.put(id, answer);
         try {
             from.startActivity(new Intent(from, ConfirmCredentialActivity.class)
                     .putExtra(EXTRA_ID, id)
                     .putExtra(EXTRA_PROCESS, sProcess)
+                    .putExtra(EXTRA_ONCE, once)
                     .putExtra(EXTRA_TITLE, title == null ? null : title.toString()));
             return true;
         } catch (RuntimeException e) {
@@ -114,7 +118,9 @@ public class ConfirmCredentialActivity extends Activity {
         // The phone's own check passed all the same: the screen that asks again now (rebuilt in
         // this process) need not have the PIN typed twice.
         if (!ours()) {
-            if (answer == CONFIRMED) net.typeblog.shelter.util.AppLock.confirmedElsewhere(this);
+            if (answer == CONFIRMED) {
+                net.typeblog.shelter.util.AppLock.confirmedElsewhere(this, getIntent().getBooleanExtra(EXTRA_ONCE, false));
+            }
             return;
         }
         Answer waiting = sWaiting.remove(mId);

@@ -34,10 +34,14 @@ public class SettingsActivity extends AppCompatActivity
         Bundle extras = getIntent().getParcelableExtra("extras");
         IBinder binder = extras != null ? extras.getBinder("profile_service") : null;
         // Brought back by Android in a new process (from the recent apps) while Shelter's lock is
-        // on: no check has passed here, so it goes through the main screen, which asks
+        // on: no check has passed here, so it goes through the main screen, which asks. Not while
+        // Shelter's screens wait for a question's answer: this one stays hidden until it comes,
+        // and is shown or closed then (AppLock.awaiting()); going through the main screen
+        // meanwhile only sent it back here, again and again.
         boolean unchecked = net.typeblog.shelter.util.AppLock.isShelterLocked()
                 && net.typeblog.shelter.util.AppLock.isAvailable(this)
-                && !net.typeblog.shelter.util.AppLock.passedHere();
+                && !net.typeblog.shelter.util.AppLock.passedHere()
+                && !net.typeblog.shelter.util.AppLock.awaiting();
         if (binder == null || !binder.pingBinder() || unchecked) {
             // Nothing in here works without the work profile; let MainActivity reconnect, and
             // open the page asked for once it has

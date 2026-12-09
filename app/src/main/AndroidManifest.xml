@@ -264,6 +264,7 @@
              and a noHistory activity was closed then, so its confirmation crashed after the PIN.
              Every path finishes it itself. -->
         <activity android:name=".ui.ActionActivity"
+            android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboard|keyboardHidden|navigation"
             android:excludeFromRecents="true"
             android:taskAffinity=""
             android:theme="@android:style/Theme.Translucent.NoTitleBar"
@@ -276,6 +277,7 @@
         <!-- Android hands a second command, sent while the first still waits for the work -->
         <!-- profile, to the screen that is busy, and the second one is lost. -->
         <activity android:name=".ui.CommandActivity"
+            android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboard|keyboardHidden|navigation"
             android:excludeFromRecents="true"
             android:documentLaunchMode="always"
             android:taskAffinity=""
@@ -861,6 +863,7 @@
         <!-- "Ask for more time": opened from the notification that a daily limit was reached; -->
         <!-- a parent approves with the phone's own lock -->
         <activity android:name=".ui.MoreTimeActivity"
+            android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboard|keyboardHidden|navigation"
             android:excludeFromRecents="true"
             android:taskAffinity=""
             android:theme="@android:style/Theme.Translucent.NoTitleBar"
