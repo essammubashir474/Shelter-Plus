@@ -187,8 +187,9 @@ public class AppLock {
         final long at = sLastUnlock;
         try {
             RECORDS.execute(() -> {
-                prepareRecords();
+                // The screen-off first: the week of records may take a while the first time
                 noteOffBefore(wallAt, at);
+                prepareRecords();
             });
         } catch (RuntimeException e) {
             // Found out on the main thread then; no screen-off before is known (asks more often)
@@ -208,14 +209,16 @@ public class AppLock {
 
     @android.annotation.SuppressLint("InlinedApi")
     private static void noteOffBefore(long wallAt, long at) {
-        // Only right after the check: a screen-off later than that would come after it. (One
-        // within that moment, while Shelter is in front, is heard as it happens anyway.)
-        if (sApp == null || wallAt <= 0 || at <= 0 || SystemClock.elapsedRealtime() - at > 500) return;
+        // Only the records up to the check itself: a screen-off a moment after it (the shortcut
+        // opened, then the power button) must still end the minute, also while Android holds the
+        // broadcast back. And only soon after the check: the records' own clock may differ from
+        // the phone's a little (screenOffSince()), and a screen-off much later must not slip in.
+        if (sApp == null || wallAt <= 0 || at <= 0 || SystemClock.elapsedRealtime() - at > 2000) return;
         try {
             if (!Utility.checkUsageStatsPermission(sApp)) return;
             android.app.usage.UsageStatsManager usage = sApp.getSystemService(android.app.usage.UsageStatsManager.class);
             if (usage == null) return;
-            android.app.usage.UsageEvents events = usage.queryEvents(wallAt - 3000, System.currentTimeMillis());
+            android.app.usage.UsageEvents events = usage.queryEvents(wallAt - 3000, wallAt + 1);
             android.app.usage.UsageEvents.Event event = new android.app.usage.UsageEvents.Event();
             long newest = 0;
             while (events != null && events.hasNextEvent()) {
@@ -306,6 +309,8 @@ public class AppLock {
     // week. A yes is kept; a no is looked at again after ten minutes. Any thread.
     private static volatile Boolean sScreenRecordsKept = null;
     private static volatile long sScreenRecordsCheckedAt = 0;
+    // When there were no records at all (elapsed time; 0: not so)
+    private static volatile long sScreenRecordsEmptyAt = 0;
 
     @RequiresApi(Build.VERSION_CODES.P)
     private static boolean screenRecordsKept(android.app.usage.UsageStatsManager usage) {
@@ -313,13 +318,21 @@ public class AppLock {
         if (kept != null && (kept || SystemClock.elapsedRealtime() - sScreenRecordsCheckedAt < 10 * 60 * 1000)) {
             return kept;
         }
+        // None at all a moment ago: not looked at again for half a minute (a week of them is a
+        // slow look, and the main thread asks on every return)
+        long empty = sScreenRecordsEmptyAt;
+        if (empty > 0 && SystemClock.elapsedRealtime() - empty < 30_000) return false;
         long now = System.currentTimeMillis();
         boolean found = false;
         java.util.List<android.app.usage.EventStats> stats = usage.queryEventStats(
                 android.app.usage.UsageStatsManager.INTERVAL_BEST, now - 7L * 24 * 3600 * 1000, now);
         // No records at all: Android has not loaded them yet (a moment after the phone started).
         // Not known yet, rather than a no for ten minutes.
-        if (stats == null || stats.isEmpty()) return false;
+        if (stats == null || stats.isEmpty()) {
+            sScreenRecordsEmptyAt = SystemClock.elapsedRealtime();
+            return false;
+        }
+        sScreenRecordsEmptyAt = 0;
         for (android.app.usage.EventStats s : stats) {
             if (s.getEventType() == android.app.usage.UsageEvents.Event.SCREEN_NON_INTERACTIVE
                     && s.getCount() > 0) found = true;
@@ -533,6 +546,12 @@ public class AppLock {
 
             @Override
             public void onActivityStopped(Activity activity) {
+                // Android 10: one of Android's PIN screens for a question came over this screen
+                // (see settling())
+                if (Build.VERSION.SDK_INT == Build.VERSION_CODES.Q && !activity.isChangingConfigurations()
+                        && (anyQuestionOpen() || SystemClock.elapsedRealtime() - sLastPromptAt < 5000)) {
+                    sPinCovered = true;
+                }
                 if (!counted(activity)) return;
                 if (activity.isChangingConfigurations()) {
                     // Rebuilt by Android while in front (a new theme or language, split screen):
@@ -571,6 +590,11 @@ public class AppLock {
 
             @Override
             public void onActivityResumed(Activity activity) {
+                // Back from under Android's PIN screen (see settling())
+                if (sPinCovered) {
+                    sPinCovered = false;
+                    sUncoveredAt = SystemClock.elapsedRealtime();
+                }
                 // A dialog such a screen opens as it comes up stays out of sight too. (This runs
                 // as its onResume() begins; the dialog comes later in it, and shows only with the
                 // next frame: just before that.)
@@ -911,10 +935,14 @@ public class AppLock {
     // proved who they are after that screen-off. Until a check passes, nothing gets a free pass
     // (sMustAsk): a screen being replaced at that moment (its link to the work profile died, a
     // new main screen on its way) cannot carry the old pass over.
+    // A screen-off Android held back is handed over as soon as Shelter is in front again, before
+    // or just after a check put up then. One heard much later than the check came after it (the
+    // power button pressed twice on Shelter's own screen, heard only once the screen was back on).
     private static void lateScreenOff() {
         if (!lockDue()) return;
         // (Unless the phone slept after that check: then this screen-off came after it too)
-        if (sRealCheckAt > 0 && sRealCheckAt >= sReturnAt && !sleptSince(sSleptAtRealCheck)) return;
+        if (sRealCheckAt > 0 && sRealCheckAt >= sReturnAt && !sleptSince(sSleptAtRealCheck)
+                && SystemClock.elapsedRealtime() - sRealCheckAt < 10_000) return;
         DebugLog.d("App lock: the screen went off while Shelter was away (heard late), asking again");
         sMustAsk = true;
         sHoldResultsUntil = 0;
@@ -1035,6 +1063,74 @@ public class AppLock {
     // When one was last answered with the right fingerprint, face or PIN
     private static long sQuestionPassedAt = 0;
 
+    // Any of Shelter's questions is open (main thread)
+    private static boolean anyQuestionOpen() {
+        long now = SystemClock.elapsedRealtime();
+        for (Object[] q : sQuestions.values()) {
+            if (now - (Long) q[0] < QUESTION_TIMEOUT) return true;
+        }
+        return false;
+    }
+
+    // ---- Android 10: a PIN screen that closes late ----
+    // Android 10's PIN screen for a question is a screen of Android's own, over the one that
+    // asked. Closed, it tells Android it was cancelled only once it is gone, up to a second after
+    // Shelter's screen is back in front, and Android hands that to the question up then: a new
+    // one put up at once (asked again after the first was taken away, or by a screen Android
+    // rebuilt meanwhile) was refused that way, and its own PIN screen was left behind, answering
+    // nothing. So a question waits until that PIN screen is surely gone. Main thread.
+    private static final long SETTLE = 1500;
+    // One of Android's PIN screens came over a screen of Shelter's since it was last in front
+    private static boolean sPinCovered = false;
+    // When a screen of Shelter's came back from under one (elapsed time)
+    private static long sUncoveredAt = 0;
+    // When a question was last put up (elapsed time)
+    private static long sLastPromptAt = 0;
+
+    // How long a question must wait still (ms; 0: none)
+    private static long settling() {
+        if (Build.VERSION.SDK_INT != Build.VERSION_CODES.Q || sUncoveredAt == 0) return 0;
+        long left = sUncoveredAt + SETTLE - SystemClock.elapsedRealtime();
+        return left > 0 && left <= SETTLE ? left : 0;
+    }
+
+    // ---- a question nobody answers ----
+    // A question that is up holds the focus: Android's prompt, or its PIN screen, comes over the
+    // screen that asked. That screen in front with the focus for a while all the same: the
+    // question went without an answer (SystemUI restarted under it, for example), and none would
+    // ever come. Shelter's see-through screens stayed over the app below, taking its taps.
+    // Taken away then (the screen asks again, or closes), and what may be left of it put down.
+    // Not on Android 9, whose prompt is not known to take the focus.
+    private static final long UNANSWERED_AFTER = 15_000;
+
+    private static void watchUnanswered(Object question, Activity activity, CancellationSignal cancel,
+                                        Runnable onInterrupted) {
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.Q) return;
+        final long[] focusedSince = {0};
+        sHandler.postDelayed(new Runnable() {
+            @Override
+            public void run() {
+                if (!sQuestions.containsKey(question) || activity.isFinishing() || activity.isDestroyed()) return;
+                long now = SystemClock.elapsedRealtime();
+                if (!activity.hasWindowFocus()) {
+                    focusedSince[0] = 0;
+                } else if (focusedSince[0] == 0) {
+                    focusedSince[0] = now;
+                } else if (now - focusedSince[0] >= UNANSWERED_AFTER) {
+                    DebugLog.d("App lock: the question is not up any more and nothing answered it, it counts as taken away");
+                    onInterrupted.run();
+                    try {
+                        cancel.cancel();
+                    } catch (RuntimeException e) {
+                        // Gone already
+                    }
+                    return;
+                }
+                sHandler.postDelayed(this, 1000);
+            }
+        }, 1000);
+    }
+
     // A question asked by one of the screens that show what Shelter holds is open
     private static boolean guardedQuestionOpen() {
         long now = SystemClock.elapsedRealtime();
@@ -1052,8 +1148,8 @@ public class AppLock {
         return sQuestionPassedAt > 0 && SystemClock.elapsedRealtime() - sQuestionPassedAt < 30_000;
     }
 
-    // The answer, once (Android 9's Cancel button may be followed by an error for the same
-    // question): it goes to the screen that asked only while that screen is still there (one
+    // The answer, once (Android 9's Cancel button may be followed or preceded by an error for the
+    // same question): it goes to the screen that asked only while that screen is still there (one
     // closed meanwhile cannot take it any more), unless the question was handed on
     // (authenticateHandedOn()). once: see authenticateOnce().
     private static Runnable answered(Object question, Activity activity, Runnable then, boolean passed,
@@ -1164,21 +1260,40 @@ public class AppLock {
         // PIN screen, Android 9's screen-lock check)
         Object question = new Object();
         sQuestions.put(question, new Object[]{SystemClock.elapsedRealtime(), new java.lang.ref.WeakReference<>(activity)});
-        prompt(activity, title, answered(question, activity, onSuccess, true, once, handedOn),
-                answered(question, activity, onFailure, false, once, handedOn),
-                answered(question, activity, onInterrupted, false, once, handedOn), once);
+        Runnable passed = answered(question, activity, onSuccess, true, once, handedOn);
+        Runnable refused = answered(question, activity, onFailure, false, once, handedOn);
+        Runnable interrupted = answered(question, activity, onInterrupted, false, once, handedOn);
+        long settle = settling();
+        if (settle <= 0) {
+            prompt(question, activity, title, passed, refused, interrupted, once, false);
+            return question;
+        }
+        // Android 10's PIN screen from before may still be closing (settling())
+        DebugLog.d("App lock: Android's PIN screen from before may still be closing, asking in " + settle + " ms");
+        sHandler.postDelayed(() -> {
+            if (!sQuestions.containsKey(question)) return;
+            if (activity.isFinishing() || activity.isDestroyed()) {
+                // Gone meanwhile: as if Android had taken the question away
+                interrupted.run();
+                return;
+            }
+            prompt(question, activity, title, passed, refused, interrupted, once, true);
+        }, settle);
         return question;
     }
 
+    // settled: put up after waiting for Android 10's PIN screen from before (settling())
     @RequiresApi(Build.VERSION_CODES.P)
-    private static void prompt(Activity activity, String title, Runnable onSuccess, Runnable onFailure,
-                               Runnable onInterrupted, boolean once) {
+    private static void prompt(Object question, Activity activity, String title, Runnable onSuccess,
+                               Runnable onFailure, Runnable onInterrupted, boolean once, boolean settled) {
+        sLastPromptAt = SystemClock.elapsedRealtime();
         if (Build.VERSION.SDK_INT == Build.VERSION_CODES.P && !fingerprintReady(activity)) {
             // Android 9's prompt takes only a fingerprint: without one, Android's own screen-lock
             // check (the PIN) instead. Before, the lock could only fail and kept the owner out.
             confirmCredential(activity, title, onSuccess, onFailure, onInterrupted, 0, once);
             return;
         }
+        final long shownAt = SystemClock.elapsedRealtime();
         try {
             BiometricPrompt.Builder builder = new BiometricPrompt.Builder(activity)
                     .setTitle(title)
@@ -1193,7 +1308,8 @@ public class AppLock {
                         activity.getMainExecutor(), (dialog, which) -> onFailure.run());
             }
 
-            builder.build().authenticate(new CancellationSignal(), activity.getMainExecutor(),
+            CancellationSignal cancel = new CancellationSignal();
+            builder.build().authenticate(cancel, activity.getMainExecutor(),
                     new BiometricPrompt.AuthenticationCallback() {
                         // Fingerprints or faces not recognised in this attempt (Shelter Plus,
                         // intruder alert). A wrong PIN typed here is reported by Android itself
@@ -1240,13 +1356,27 @@ public class AppLock {
                             if (mFailures > 0 || lockout) {
                                 net.typeblog.shelter.plus.SafetyMain.recordIntruder(activity, "lock", Math.max(1, mFailures));
                             }
-                            if (errorCode == BiometricPrompt.BIOMETRIC_ERROR_CANCELED && mFailures == 0) {
+                            if (settled && Build.VERSION.SDK_INT == Build.VERSION_CODES.Q && mFailures == 0
+                                    && errorCode == BiometricPrompt.BIOMETRIC_ERROR_USER_CANCELED
+                                    && SystemClock.elapsedRealtime() - shownAt < SETTLE) {
+                                // Android 10: the PIN screen from before closed later still
+                                // (settling()), and took this question with it
+                                DebugLog.d("App lock: Android's PIN screen from before took this question with it");
                                 onInterrupted.run();
+                            } else if (errorCode == BiometricPrompt.BIOMETRIC_ERROR_CANCELED && mFailures == 0) {
+                                if (Build.VERSION.SDK_INT == Build.VERSION_CODES.P) {
+                                    // Android 9: its Cancel button may report a moment after
+                                    // this; a refusal it is then, not a question taken away
+                                    sHandler.postDelayed(onInterrupted, 300);
+                                } else {
+                                    onInterrupted.run();
+                                }
                             } else {
                                 onFailure.run();
                             }
                         }
                     });
+            watchUnanswered(question, activity, cancel, onInterrupted);
         } catch (RuntimeException e) {
             // The prompt could not be shown: Android's own screen-lock check instead (and if
             // that cannot be shown either, the owner is let through, never kept out)

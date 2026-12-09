@@ -2,6 +2,7 @@ package net.typeblog.shelter.ui;
 
 import android.app.Activity;
 import android.content.Intent;
+import android.os.Build;
 import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
@@ -108,18 +109,31 @@ public class CommandActivity extends Activity {
     private boolean mAdopted = false;
     // askOwner(): the work side's answer to give if the owner's check is not passed
     private Bundle mOwnerRefused = null;
-    // A question that waits until this screen is in front (whenInFront())
+    // A question that waits until this screen is in front (whenInFront()), and what is done
+    // instead once its time is up
     private Runnable mAskWhenFocused = null;
+    private Runnable mAskTimedOut = null;
+    // Until when a question asked again may still be put up (elapsed time, which goes on while
+    // the phone sleeps; 0: no such question waits). Kept when Android rebuilds this screen.
+    private long mAskDeadline = 0;
     // Questions Android took away from this request so far (asked again twice at most)
     private int mTakenAway = 0;
     // The mark of this request (one per request, kept when Android rebuilds this screen)
     private String mRequestKey = null;
+    // When this request came (elapsed time; kept when Android rebuilds this screen)
+    private long mRequestAt = 0;
+    // A screen rebuilt from what was saved long ago does not put a question up any more
+    private static final long STALE_REQUEST = 5 * 60 * 1000;
     // Requests answered, by their mark: a screen Android rebuilds from what it saved before the
     // answer (when it was stopped, behind Android's PIN screen) must not ask or run them again,
-    // nor answer them twice. Main thread only.
+    // nor answer them twice. Kept until this screen closes for good. Main thread only.
     private static final Set<String> sAnswered = new HashSet<>();
+    private final ArrayList<String> mAnsweredKeys = new ArrayList<>();
     // The next request in line waits until this screen is back (afterAnswer())
     private boolean mNextWhenBack = false;
+    // Its turn to go to the work profile came while this screen was stopped: it goes once this
+    // screen is back (releaseWork())
+    private boolean mWorkWhenBack = false;
 
     // ---- requests that arrive while this screen is busy ----
     // Android hands a new request to this screen instead of a new one in some cases (a caller
@@ -149,14 +163,22 @@ public class CommandActivity extends Activity {
     // starts its own, so two commands sent close together lost one of them. A screen sends its
     // work request only once the one before was answered or ran out of time (WORK_DEADLINE); the
     // others wait in line, each for its own answer. Main thread only.
-    // The token of the work request on its way (null: none)
+    // The token of the work request on its way (null: none), and when it was sent (elapsed time)
     private static String sWorkBusyToken = null;
+    private static long sWorkBusySince = 0;
     // The screen picked to send next, between the end of the one before and its run()
     private static CommandActivity sWorkReserved = null;
     private static final ArrayList<CommandActivity> sWorkLine = new ArrayList<>();
 
     // Whether this screen may send its work request now; if not, it waits in line
     private boolean mayGoToWork() {
+        if (sWorkBusyToken != null && SystemClock.elapsedRealtime() - sWorkBusySince > WORK_DEADLINE + 10_000) {
+            // Its screen was lost while the request was on its way (rebuilt by Android from what
+            // it saved before sending it): nobody waits for that answer any more, and the line
+            // must not wait for it for ever
+            DebugLog.d("API: the work profile's answer to the command before is not waited for any more");
+            sWorkBusyToken = null;
+        }
         if (sWorkBusyToken != null || (sWorkReserved != null && sWorkReserved != this)) {
             if (!sWorkLine.contains(this)) sWorkLine.add(this);
             DebugLog.d("API: " + mCommand + " waits until the work profile answered the command before");
@@ -180,9 +202,28 @@ public class CommandActivity extends Activity {
             CommandActivity next = sWorkLine.remove(0);
             if (next.isDestroyed() || next.isFinishing() || next.mDone) continue;
             sWorkReserved = next;
-            next.mHandler.post(next::run);
+            if (next.mStopped) {
+                // Not from a screen in the background: Android may block what it starts, or
+                // rebuild it from what it saved before (without the request on its way)
+                next.workWhenBack();
+            } else {
+                next.mHandler.post(next::run);
+            }
             return;
         }
+    }
+
+    // Its turn came while this screen was stopped: sent once it is back (onStart()). Not back
+    // after a while (the home screen was pressed, and this screen is not in the recent apps to
+    // come back from): the app that sent it hears so, and the next one in line goes.
+    private void workWhenBack() {
+        mWorkWhenBack = true;
+        mHandler.postDelayed(() -> {
+            if (!mWorkWhenBack || !mStopped || mDone || isFinishing() || isDestroyed()) return;
+            mWorkWhenBack = false;
+            DebugLog.d("API: " + mCommand + " did not run, its screen did not come back in time");
+            done(PlusCommands.error("Shelter was closed before this command ran. Send it again."));
+        }, 30_000);
     }
 
     // A work request is signed, and the work side accepts it only until the signature runs out
@@ -315,6 +356,7 @@ public class CommandActivity extends Activity {
             // now), or after it passed, before the command ran.
             if (mCheckKey != null) forgetCheck(mCheckKey);
             if (mRequestKey != null) sAnswered.remove(mRequestKey);
+            sAnswered.removeAll(mAnsweredKeys);
             if (!mDone && (mWorkToken != null || queued || mChecking != null || mRunWhenBack)) {
                 mDone = true;
                 String why = mWorkToken != null || queued ? getString(R.string.api_work_no_answer)
@@ -359,6 +401,11 @@ public class CommandActivity extends Activity {
             mChecking = savedInstanceState.getString("checking");
             mCheckKey = savedInstanceState.getString("checkKey");
             mRequestKey = savedInstanceState.getString("requestKey");
+            mRequestAt = savedInstanceState.getLong("requestAt", 0);
+            mTakenAway = savedInstanceState.getInt("takenAway", 0);
+            mAskDeadline = savedInstanceState.getLong("askDeadline", 0);
+            ArrayList<String> answeredKeys = savedInstanceState.getStringArrayList("answeredKeys");
+            if (answeredKeys != null) mAnsweredKeys.addAll(answeredKeys);
             mOwnerRefused = savedInstanceState.getBundle("ownerRefused");
             mCaller = savedInstanceState.getString("caller");
             // Unknown: the safe side
@@ -433,11 +480,22 @@ public class CommandActivity extends Activity {
                     // turned screen), or its answer is on its way: this screen takes it
                     sCheckOwners.put(mCheckKey, this);
                     mAdopted = true;
-                } else if (owner) {
-                    // Rebuilt while Shelter's lock was asking, and that question is gone: ask again
-                    askOwner(mOwnerRefused);
                 } else {
-                    askLaunch();
+                    // Rebuilt while Shelter's lock was asking, and that question is gone: ask
+                    // again. Not once its time is up (a question taken away, then Shelter's
+                    // process ended while the phone slept), nor for a request from long ago.
+                    long now = SystemClock.elapsedRealtime();
+                    boolean again = mAskDeadline > 0 || mTakenAway > 0;
+                    if ((mAskDeadline > 0 && now > mAskDeadline) || (mRequestAt > 0 && now - mRequestAt > STALE_REQUEST)) {
+                        DebugLog.d("API: " + mCommand + " was not back in front to be asked again");
+                        if (mCheckKey != null) forgetCheck(mCheckKey);
+                        mChecking = null;
+                        refuseCheck(owner);
+                    } else if (owner) {
+                        askOwner(mOwnerRefused, again);
+                    } else {
+                        askLaunch(again);
+                    }
                 }
             }
             return;
@@ -471,12 +529,15 @@ public class CommandActivity extends Activity {
             // Answered behind Android's PIN screen: Android may yet rebuild this screen from what
             // it saved before (with the request just answered, and the next ones in line), and
             // one started now would run twice. Started once this screen is back, or in the
-            // rebuilt one; not back after a while (the home screen was pressed), all the same.
+            // rebuilt one. Not back after a while (the home screen was pressed): closed, which
+            // answers the ones in line (onDestroy()); started in the background, their questions
+            // came up over whatever app was in front.
             mNextWhenBack = true;
             mHandler.postDelayed(() -> {
                 if (!mNextWhenBack || !mStopped || isFinishing() || isDestroyed()) return;
                 mNextWhenBack = false;
-                next();
+                DebugLog.d("API: this screen did not come back, the requests in line are answered");
+                finish();
             }, 30_000);
             return;
         }
@@ -497,10 +558,15 @@ public class CommandActivity extends Activity {
             while (!mQueue.isEmpty()) handOver(mQueue.remove(0), mQueueCallers.remove(0));
             return;
         }
-        // A clean slate for the new request
+        // A clean slate for the new request (the answered one stays known until this screen
+        // closes: see sAnswered)
         mNextWhenBack = false;
-        if (mRequestKey != null) sAnswered.remove(mRequestKey);
+        mWorkWhenBack = false;
+        if (mRequestKey != null) mAnsweredKeys.add(mRequestKey);
         mRequestKey = null;
+        mRequestAt = 0;
+        mAskDeadline = 0;
+        mAskTimedOut = null;
         forgetWork();
         mCommand = null;
         mAsked = null;
@@ -587,6 +653,7 @@ public class CommandActivity extends Activity {
     // Runs one request. caller: the app that sent it (null: not known).
     private void start(Intent in, @Nullable String caller) {
         mRequestKey = java.util.UUID.randomUUID().toString();
+        mRequestAt = SystemClock.elapsedRealtime();
         mCommand = in.getStringExtra(Api.EXTRA_COMMAND);
         mAsked = mCommand;
         mRequestId = in.getStringExtra(Api.EXTRA_REQUEST);
@@ -683,6 +750,7 @@ public class CommandActivity extends Activity {
         sCheckOwners.put(key, this);
         Runnable question = () -> {
             if (!key.equals(mCheckKey) || mChecking == null || mDone) return;
+            mAskDeadline = 0;
             Object asked = AppLock.authenticateHandedOn(this, title,
                     () -> checkAnswered(key, CHECK_PASSED),
                     () -> checkAnswered(key, CHECK_REFUSED),
@@ -690,13 +758,18 @@ public class CommandActivity extends Activity {
             if (asked != null && sCheckOwners.containsKey(key)) sChecksOpen.put(key, asked);
         };
         if (!again) {
+            mAskDeadline = 0;
             whenInFront(question, question, 2000);
             return;
         }
+        // A minute of real time (or what is left of it, in a screen Android rebuilt)
+        long now = SystemClock.elapsedRealtime();
+        if (mAskDeadline <= now) mAskDeadline = now + 60_000;
         whenInFront(question, () -> {
             DebugLog.d("API: " + mCommand + " was not back in front to be asked again");
+            mAskDeadline = 0;
             checkAnswered(key, CHECK_REFUSED);
-        }, 60_000);
+        }, mAskDeadline - now);
     }
 
     // Put up while this screen is still on its way to the front, the question can be taken away
@@ -704,8 +777,8 @@ public class CommandActivity extends Activity {
     // the focus; not within wait (ms): timedOut. A first question is asked after two seconds all
     // the same (a phone that is locked, for example). One asked again after Android took the
     // first away waits a minute, then counts as not answered: what took it away may still be in
-    // front (on Android 10, a PIN screen left over from the one taken away, which takes the new
-    // question away in turn as it closes).
+    // front (on Android 10, a PIN screen left over from the one taken away). That minute is real
+    // time: the timer stops while the phone sleeps, and an old command must not ask hours later.
     // No check possible on this phone (no screen lock): nothing to wait for.
     private void whenInFront(Runnable ask, Runnable timedOut, long wait) {
         if (hasWindowFocus() || !AppLock.isAvailable(this)) {
@@ -713,9 +786,11 @@ public class CommandActivity extends Activity {
             return;
         }
         mAskWhenFocused = ask;
+        mAskTimedOut = timedOut;
         mHandler.postDelayed(() -> {
             if (mAskWhenFocused != ask) return;
             mAskWhenFocused = null;
+            mAskTimedOut = null;
             if (!isFinishing() && !isDestroyed()) timedOut.run();
         }, wait);
     }
@@ -732,8 +807,16 @@ public class CommandActivity extends Activity {
         }
         if (!hasFocus || mAskWhenFocused == null) return;
         Runnable ask = mAskWhenFocused;
+        Runnable timedOut = mAskTimedOut;
         mAskWhenFocused = null;
-        if (!isFinishing() && !isDestroyed()) ask.run();
+        mAskTimedOut = null;
+        if (isFinishing() || isDestroyed()) return;
+        if (mAskDeadline > 0 && SystemClock.elapsedRealtime() > mAskDeadline && timedOut != null) {
+            // Its time ran out while the timer stood still (the phone slept, Shelter was on hold)
+            timedOut.run();
+        } else {
+            ask.run();
+        }
     }
 
     // A question taken over from the screen this one was rebuilt from (mAdopted) is up over this
@@ -786,6 +869,14 @@ public class CommandActivity extends Activity {
             final String was = mCheckKey;
             mHandler.postDelayed(() -> {
                 if (!was.equals(mCheckKey) || mChecking == null || mDone || isFinishing() || isDestroyed()) return;
+                if (leftForGood()) {
+                    // The person went elsewhere (the home screen): no use waiting a minute
+                    DebugLog.d("API: " + mCommand + " was left while Shelter's lock asked");
+                    sCheckOwners.remove(mCheckKey);
+                    mChecking = null;
+                    refuseCheck(owner);
+                    return;
+                }
                 if (owner) {
                     askOwner(mOwnerRefused, true);
                 } else {
@@ -798,6 +889,20 @@ public class CommandActivity extends Activity {
         sCheckOwners.remove(mCheckKey);
         mChecking = null;
         refuseCheck(owner);
+    }
+
+    // Stopped with the phone awake and unlocked, on Android 11 or later (which has no PIN screens
+    // of its own over this one): the person went to another app or the home screen, and this
+    // screen is not in the recent apps to come back from
+    private boolean leftForGood() {
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.R || !mStopped) return false;
+        try {
+            android.os.PowerManager power = getSystemService(android.os.PowerManager.class);
+            android.app.KeyguardManager keyguard = getSystemService(android.app.KeyguardManager.class);
+            return power != null && power.isInteractive() && keyguard != null && !keyguard.isKeyguardLocked();
+        } catch (RuntimeException e) {
+            return false;
+        }
     }
 
     // The lock was not passed: the app that sent the command hears so
@@ -854,6 +959,10 @@ public class CommandActivity extends Activity {
             long[] passedAt = mCheckKey == null ? null : sChecksPassed.remove(mCheckKey);
             if (!mDone && !isFinishing()) runIfStill(passedAt);
         }
+        if (mWorkWhenBack) {
+            mWorkWhenBack = false;
+            if (!mDone && !isFinishing()) mHandler.post(this::run);
+        }
         if (mNextWhenBack) {
             mNextWhenBack = false;
             mHandler.post(this::next);
@@ -891,6 +1000,10 @@ public class CommandActivity extends Activity {
         outState.putString("checking", mChecking);
         outState.putString("checkKey", mCheckKey);
         outState.putString("requestKey", mRequestKey);
+        outState.putLong("requestAt", mRequestAt);
+        outState.putInt("takenAway", mTakenAway);
+        outState.putLong("askDeadline", mAskDeadline);
+        outState.putStringArrayList("answeredKeys", new ArrayList<>(mAnsweredKeys));
         outState.putBundle("ownerRefused", mOwnerRefused);
         outState.putString("caller", mCaller);
         outState.putBoolean("private", mPrivate);
@@ -951,6 +1064,7 @@ public class CommandActivity extends Activity {
         forgetWork();
         mWorkToken = java.util.UUID.randomUUID().toString();
         sWorkBusyToken = mWorkToken;
+        sWorkBusySince = SystemClock.elapsedRealtime();
         sWorkSeq = (sWorkSeq + 1) % 1000;
         mWorkCode = REQUEST_WORK + sWorkSeq;
         sWorkWaiting.put(mWorkToken, this);
