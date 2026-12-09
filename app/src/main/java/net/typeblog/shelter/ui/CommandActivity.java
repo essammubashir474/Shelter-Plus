@@ -131,9 +131,6 @@ public class CommandActivity extends Activity {
     private final ArrayList<String> mAnsweredKeys = new ArrayList<>();
     // The next request in line waits until this screen is back (afterAnswer())
     private boolean mNextWhenBack = false;
-    // Its turn to go to the work profile came while this screen was stopped: it goes once this
-    // screen is back (releaseWork())
-    private boolean mWorkWhenBack = false;
 
     // ---- requests that arrive while this screen is busy ----
     // Android hands a new request to this screen instead of a new one in some cases (a caller
@@ -170,25 +167,44 @@ public class CommandActivity extends Activity {
     private static CommandActivity sWorkReserved = null;
     private static final ArrayList<CommandActivity> sWorkLine = new ArrayList<>();
 
-    // Whether this screen may send its work request now; if not, it waits in line
-    private boolean mayGoToWork() {
+    // A work request whose screen was lost while it was on its way (rebuilt by Android from what
+    // it saved before sending it): nobody waits for that answer any more, and the line must not
+    // wait for it for ever
+    private static void dropStaleWork() {
         if (sWorkBusyToken != null && SystemClock.elapsedRealtime() - sWorkBusySince > WORK_DEADLINE + 10_000) {
-            // Its screen was lost while the request was on its way (rebuilt by Android from what
-            // it saved before sending it): nobody waits for that answer any more, and the line
-            // must not wait for it for ever
             DebugLog.d("API: the work profile's answer to the command before is not waited for any more");
             sWorkBusyToken = null;
         }
+    }
+
+    // Whether this screen may send its work request now; if not, it waits in line
+    private boolean mayGoToWork() {
+        dropStaleWork();
         if (sWorkBusyToken != null || (sWorkReserved != null && sWorkReserved != this)) {
             if (!sWorkLine.contains(this)) sWorkLine.add(this);
             DebugLog.d("API: " + mCommand + " waits until the work profile answered the command before");
             // The wait can last until the one before runs out of time: taps go to the app below
             letTouchesThrough();
+            lookAtLineLater();
             return false;
         }
         sWorkLine.remove(this);
         if (sWorkReserved == this) sWorkReserved = null;
         return true;
+    }
+
+    // Waiting in line: looked at again once the request on its way must be over, whatever became
+    // of its screen (one that was lost never moves the line on, and the app that sent this
+    // command would wait for ever)
+    private void lookAtLineLater() {
+        long left = sWorkBusyToken == null ? 0
+                : sWorkBusySince + WORK_DEADLINE + 10_000 - SystemClock.elapsedRealtime();
+        mHandler.postDelayed(() -> {
+            if (mDone || isFinishing() || isDestroyed() || !sWorkLine.contains(this)) return;
+            dropStaleWork();
+            nextToWork();
+            if (sWorkLine.contains(this)) lookAtLineLater();
+        }, Math.max(0, left) + 1000);
     }
 
     // This screen is done with the work profile (token: its request that ended, or null): the next
@@ -197,33 +213,21 @@ public class CommandActivity extends Activity {
         sWorkLine.remove(this);
         if (sWorkReserved == this) sWorkReserved = null;
         if (token != null && token.equals(sWorkBusyToken)) sWorkBusyToken = null;
+        nextToWork();
+    }
+
+    // The next screen in line sends its request, if none is on its way. Also from a screen that
+    // is stopped (the phone locked or its screen off, as when a macro freezes and then locks):
+    // nothing would bring it back, and its command would never run.
+    private static void nextToWork() {
         if (sWorkBusyToken != null || sWorkReserved != null) return;
         while (!sWorkLine.isEmpty()) {
             CommandActivity next = sWorkLine.remove(0);
             if (next.isDestroyed() || next.isFinishing() || next.mDone) continue;
             sWorkReserved = next;
-            if (next.mStopped) {
-                // Not from a screen in the background: Android may block what it starts, or
-                // rebuild it from what it saved before (without the request on its way)
-                next.workWhenBack();
-            } else {
-                next.mHandler.post(next::run);
-            }
+            next.mHandler.post(next::run);
             return;
         }
-    }
-
-    // Its turn came while this screen was stopped: sent once it is back (onStart()). Not back
-    // after a while (the home screen was pressed, and this screen is not in the recent apps to
-    // come back from): the app that sent it hears so, and the next one in line goes.
-    private void workWhenBack() {
-        mWorkWhenBack = true;
-        mHandler.postDelayed(() -> {
-            if (!mWorkWhenBack || !mStopped || mDone || isFinishing() || isDestroyed()) return;
-            mWorkWhenBack = false;
-            DebugLog.d("API: " + mCommand + " did not run, its screen did not come back in time");
-            done(PlusCommands.error("Shelter was closed before this command ran. Send it again."));
-        }, 30_000);
     }
 
     // A work request is signed, and the work side accepts it only until the signature runs out
@@ -458,7 +462,14 @@ public class CommandActivity extends Activity {
             // Was waiting for another command's trip to the work profile: back in line
             if (savedInstanceState.getBoolean("workQueued", false) && mWorkToken == null && mSlowToken == null
                     && mCommand != null && mArgs != null) {
-                run();
+                if (mRequestAt > 0 && SystemClock.elapsedRealtime() - mRequestAt > STALE_REQUEST) {
+                    // Brought back long after (Shelter's process had ended meanwhile): its check,
+                    // if it needed one, was for then
+                    DebugLog.d("API: " + mCommand + " did not run, it was brought back too late");
+                    done(PlusCommands.error("Shelter was closed before this command ran. Send it again."));
+                } else {
+                    run();
+                }
             } else if (mChecking != null && mWorkToken == null && mSlowToken == null
                     && mCommand != null && mArgs != null) {
                 boolean owner = "owner".equals(mChecking);
@@ -529,15 +540,21 @@ public class CommandActivity extends Activity {
             // Answered behind Android's PIN screen: Android may yet rebuild this screen from what
             // it saved before (with the request just answered, and the next ones in line), and
             // one started now would run twice. Started once this screen is back, or in the
-            // rebuilt one. Not back after a while (the home screen was pressed): closed, which
-            // answers the ones in line (onDestroy()); started in the background, their questions
-            // came up over whatever app was in front.
+            // rebuilt one. Not back after a while with the phone awake and unlocked (the home
+            // screen was pressed): closed, which answers the ones in line (onDestroy()); started
+            // in the background, their questions came up over whatever app was in front. With
+            // the phone locked or its screen off (a macro that runs then), nothing brings this
+            // screen back and nobody is in another app: started all the same.
             mNextWhenBack = true;
             mHandler.postDelayed(() -> {
                 if (!mNextWhenBack || !mStopped || isFinishing() || isDestroyed()) return;
                 mNextWhenBack = false;
-                DebugLog.d("API: this screen did not come back, the requests in line are answered");
-                finish();
+                if (awakeAndUnlocked()) {
+                    DebugLog.d("API: this screen did not come back, the requests in line are answered");
+                    finish();
+                } else {
+                    next();
+                }
             }, 30_000);
             return;
         }
@@ -561,7 +578,6 @@ public class CommandActivity extends Activity {
         // A clean slate for the new request (the answered one stays known until this screen
         // closes: see sAnswered)
         mNextWhenBack = false;
-        mWorkWhenBack = false;
         if (mRequestKey != null) mAnsweredKeys.add(mRequestKey);
         mRequestKey = null;
         mRequestAt = 0;
@@ -895,7 +911,11 @@ public class CommandActivity extends Activity {
     // of its own over this one): the person went to another app or the home screen, and this
     // screen is not in the recent apps to come back from
     private boolean leftForGood() {
-        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.R || !mStopped) return false;
+        return Build.VERSION.SDK_INT >= Build.VERSION_CODES.R && mStopped && awakeAndUnlocked();
+    }
+
+    // The screen is on and the lock screen is not up (false when that cannot be told)
+    private boolean awakeAndUnlocked() {
         try {
             android.os.PowerManager power = getSystemService(android.os.PowerManager.class);
             android.app.KeyguardManager keyguard = getSystemService(android.app.KeyguardManager.class);
@@ -958,10 +978,6 @@ public class CommandActivity extends Activity {
             mRunWhenBack = false;
             long[] passedAt = mCheckKey == null ? null : sChecksPassed.remove(mCheckKey);
             if (!mDone && !isFinishing()) runIfStill(passedAt);
-        }
-        if (mWorkWhenBack) {
-            mWorkWhenBack = false;
-            if (!mDone && !isFinishing()) mHandler.post(this::run);
         }
         if (mNextWhenBack) {
             mNextWhenBack = false;
