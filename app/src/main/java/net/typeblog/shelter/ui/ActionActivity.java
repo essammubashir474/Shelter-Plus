@@ -4,7 +4,6 @@ import android.app.Activity;
 import android.content.ComponentName;
 import android.content.Context;
 import android.content.Intent;
-import android.os.Build;
 import android.os.Bundle;
 import android.widget.Toast;
 
@@ -167,18 +166,14 @@ public class ActionActivity extends Activity {
         }, () -> {
             // Taken away by Android, not by the person (another question in its place, for
             // example): asked again once this screen is in front again, twice at most. Not in
-            // front again within a few seconds (Home also takes it away): closed. On Android 10
-            // a PIN screen of Android's may be left over the one taken away: the person may
-            // still type the PIN there, then this screen comes back (a minute at most).
+            // front again within a few seconds (Home also takes it away): closed. (Kept longer,
+            // it took the next tap of a tile for itself, or asked its old question after it.)
             if (++mCheckTakenAway <= 2 && !isFinishing() && !isDestroyed()) {
                 // (After the focus has moved: the question that took this one's place has it)
-                mCheckHandler.postDelayed(() -> {
-                    mReaskUnderPin = Build.VERSION.SDK_INT == Build.VERSION_CODES.Q && !mVisible;
-                    whenInFront(() -> ask(title, then), () -> {
-                        mWaitingForCheck = false;
-                        finish();
-                    }, mReaskUnderPin ? 60_000 : 3000);
-                }, 500);
+                mCheckHandler.postDelayed(() -> whenInFront(() -> ask(title, then), () -> {
+                    mWaitingForCheck = false;
+                    finish();
+                }, 3000), 500);
                 return;
             }
             mWaitingForCheck = false;
@@ -194,8 +189,6 @@ public class ActionActivity extends Activity {
     private Runnable mAskWhenFocused = null;
     private Runnable mAskTimedOut = null;
     private long mAskDeadline = 0;
-    // The question waiting to be asked again was taken away under a PIN screen of Android 10's
-    private boolean mReaskUnderPin = false;
     // Between onStart() and onStop()
     private boolean mVisible = false;
 
@@ -254,12 +247,11 @@ public class ActionActivity extends Activity {
         super.onStop();
         mVisible = false;
         if (isChangingConfigurations() || isFinishing()) return;
-        if (mAskWhenFocused != null && !mReaskUnderPin && !behindLockScreen()) {
+        if (mAskWhenFocused != null && !behindLockScreen()) {
             // Left before its question was put up: gone at once. Kept for the few seconds that
             // wait, it took the next request of the same kind (another app's, for another app)
             // for itself, and that one was lost. (Not when it only waits for the lock screen to
-            // go, or for Android 10's PIN screen left over a question taken away: the wait
-            // decides then.)
+            // go: the wait decides then.)
             mAskWhenFocused = null;
             mAskTimedOut = null;
             mWaitingForCheck = false;
