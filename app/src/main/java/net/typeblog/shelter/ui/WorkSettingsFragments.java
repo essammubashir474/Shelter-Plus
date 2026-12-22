@@ -1609,7 +1609,8 @@ public class WorkSettingsFragments {
         }
 
         // The switch is on only while the keyboard has the permission in both profiles. What
-        // stands out comes first in the row: half on, or the keyboard missing in a profile.
+        // stands out comes first in the row: half on, the keyboard missing in a profile, or a
+        // build that cannot sync.
         private void showKeyboard(net.typeblog.shelter.plus.FeatKeyboard.State s) {
             if (mKeyboardPref == null) return;
             mKeyboardPref.setChecked(s.on());
@@ -1623,14 +1624,17 @@ public class WorkSettingsFragments {
             }
         }
 
-        // A permission still held in one profile is said before a keyboard that is missing
+        // A permission still held in one profile is said before a keyboard that is missing; a
+        // build that cannot sync comes last (with the permission in both profiles or in none:
+        // half on, it is said after a tap).
         private static int keyboardStatus(net.typeblog.shelter.plus.FeatKeyboard.State s) {
-            if (s.on()) return 0;
-            if (s.personalGranted && !s.workGranted) return R.string.kbclip_personal_only;
-            if (s.workGranted && !s.personalGranted) return R.string.kbclip_work_only;
-            if (!s.personalInstalled) return R.string.kbclip_not_in_personal;
-            if (!s.workInstalled) return R.string.kbclip_not_in_work;
-            return 0;
+            if (!s.on()) {
+                if (s.personalGranted && !s.workGranted) return R.string.kbclip_personal_only;
+                if (s.workGranted && !s.personalGranted) return R.string.kbclip_work_only;
+                if (!s.personalInstalled) return R.string.kbclip_not_in_personal;
+                if (!s.workInstalled) return R.string.kbclip_not_in_work;
+            }
+            return s.tooOld() ? R.string.kbclip_old_build : 0;
         }
 
         // Why the last change did not end as asked, once, to whoever is looking at this page

@@ -991,13 +991,14 @@
     <string name="kbclip_work_only">صرف دفتری پروفائل میں آن ہے</string>
     <string name="kbclip_not_in_personal">ذاتی پروفائل میں Samsung Keyboard نہیں ہے</string>
     <string name="kbclip_not_in_work">دفتری پروفائل میں Samsung Keyboard نہیں ہے</string>
+    <string name="kbclip_old_build">پورٹ شدہ ورژن کی v5 یا اس کے بعد کی ریلیز درکار ہے</string>
     <string name="kbclip_partial">یہ اجازت Samsung Keyboard کے پاس صرف ایک پروفائل میں ہے۔ اسے دونوں پروفائلز میں آن کریں یا دونوں میں بند؟</string>
     <string name="kbclip_partial_on">دونوں میں آن</string>
     <string name="kbclip_partial_off">دونوں میں بند</string>
     <string name="kbclip_missing_personal">ذاتی پروفائل میں Samsung Keyboard انسٹال نہیں ہے۔ اسے وہاں انسٹال کریں، پھر دوبارہ کوشش کریں۔</string>
     <string name="kbclip_missing_work">دفتری پروفائل میں Samsung Keyboard انسٹال نہیں ہے۔ اسے دفتری پروفائل میں کاپی کریں، پھر دوبارہ کوشش کریں۔</string>
     <string name="kbclip_missing_both">کسی بھی پروفائل میں Samsung Keyboard انسٹال نہیں ہے۔ اسے انسٹال کر کے دفتری پروفائل میں کاپی کریں، پھر دوبارہ کوشش کریں۔</string>
-    <string name="kbclip_too_old">یہ Samsung Keyboard کا ایسا ورژن ہے جو یہ اجازت مانگتا ہی نہیں، اس لیے Android اسے دے نہیں سکتا۔ کی بورڈ کا نیا ورژن انسٹال کریں (پورٹ شدہ ورژن کا v5 یا اس کے بعد کا)، پھر دوبارہ کوشش کریں۔</string>
+    <string name="kbclip_too_old">یہ Samsung Keyboard کا ایسا ورژن ہے جو کلپ بورڈ سنک نہیں کر سکتا، اس لیے اجازت دینے کا کوئی فائدہ نہیں۔ پورٹ شدہ ورژن کی v5 یا اس کے بعد کی ریلیز انسٹال کریں، پھر دوبارہ کوشش کریں۔ (پورٹ شدہ ورژن کی ہر ریلیز کے لیے Android ایک ہی ورژن نمبر دکھاتا ہے۔)</string>
     <string name="kbclip_needs_clone">ابھی Shizuku دفتری پروفائل تک نہیں پہنچ سکتا۔ ترتیبات میں “%1$s” آن کریں، پھر دوبارہ کوشش کریں۔</string>
     <string name="kbclip_clone_stale">اگرچہ “%1$s” آن ہے، Shizuku پھر بھی دفتری پروفائل تک نہیں پہنچ سکتا۔ ترتیبات میں اسے بند کر کے دوبارہ آن کریں، پھر دوبارہ کوشش کریں۔</string>
     <string name="kbclip_failed_silent">یہ تبدیلی Android نے نہیں کی اور وجہ بھی نہیں بتائی۔ دوبارہ کوشش کریں۔</string>

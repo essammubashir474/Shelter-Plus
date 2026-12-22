@@ -1311,7 +1311,7 @@ adb shell am start -a net.typeblog.shelter.api.COMMAND -n net.typeblog.shelter/.
 
 #### `main.keyboardClipSync`
 
-The state of the switch **Samsung Keyboard: sync clipboard between profiles** (Sharing between profiles, Clipboard). The Samsung Keyboard port (package `com.samsung.android.honeyboard`) keeps one clipboard list in each profile. Its builds that make the two lists follow each other (a clip deleted in one profile is deleted in the other) need Android's permission `android.permission.INTERACT_ACROSS_USERS`, which only a shell can give. Shelter's whole part is that grant, in both profiles, through Shizuku. It does not touch the keyboard or its clips.
+The state of the switch **Samsung Keyboard: sync clipboard between profiles** (Sharing between profiles, Clipboard). The [Samsung Keyboard port](https://github.com/essammubashir474/samsung-keyboard-android17) (package `com.samsung.android.honeyboard`) keeps one clipboard list in each profile. Its builds that make the two lists follow each other (a clip deleted in one profile is deleted in the other) need Android's permission `android.permission.INTERACT_ACROSS_USERS`, which only a shell can give. Shelter's whole part is that grant, in both profiles, through Shizuku. It does not touch the keyboard or its clips.
 
 This is a strong permission: with it the keyboard can reach apps and data in the other profile, not only its clips. Android keeps permissions per app identity, so the apps that share the keyboard's (the Keys Cafe and Theme Park ports) get it too. What is done with it is up to the keyboard build.
 
@@ -1327,7 +1327,8 @@ No arguments.
 | `personalInstalled`, `workInstalled` | boolean | The keyboard is installed in that profile (in the work profile: frozen or not; on Android 7 a frozen copy reads as not installed). |
 | `workFrozen` | boolean | The work profile's copy is frozen. Android cannot change the permissions of a frozen app: unfreeze it first. |
 | `systemKeyboard` | boolean | It is the phone's own keyboard, not the port: nothing can be switched. |
-| `declaresPermission` | boolean | The installed keyboard asks for the permission in its manifest. Android can only grant what an app asks for. Read from the personal profile's copy (Android keeps one build of an app for all profiles), so it is `false` while the keyboard is not in the personal profile. |
+| `declaresPermission` | boolean | The installed keyboard asks for the permission in its manifest. Android can only grant what an app asks for. Read from the personal profile's copy (Android keeps one build of an app for all profiles), so it is `false` while the keyboard is not in the personal profile. It does not tell whether the build can sync: Samsung's own manifest asks for this permission, so the port's older builds do too. |
+| `supportsSync` | boolean | The installed build has the code that uses the permission (the port's release v5 and later). Shelter reads this from the keyboard's app file; the version number does not tell, Android shows the same one for every release of the port so far. Missing when that file could not be read (that does not stop switching on), when the keyboard is not installed, and for a phone's own keyboard. |
 | `personalGranted`, `workGranted` | boolean | The keyboard of that profile has the permission. (On Android 7 the work profile's cannot be read while the keyboard is not in the personal profile, and reads `false`.) |
 | `shizuku` | boolean | Shizuku is running and has allowed Shelter. |
 | `busy` | boolean | A change is running or waiting its turn right now, so the other keys may change in a moment. Only in this command's answer. |
@@ -1360,7 +1361,7 @@ Switch it on or off. On runs `pm grant --user <user> com.samsung.android.honeybo
 - *The work profile is gone. …* (switching on needs one).
 - *Samsung Keyboard is not installed in the personal profile. …*, *… in the work profile. …*, *Samsung Keyboard is not installed. …* (switching on needs it in both).
 - *Samsung Keyboard is frozen in the work profile, and Android cannot change the permissions of a frozen app. Unfreeze it, then try again.* (`workFrozen`).
-- *This build of Samsung Keyboard does not ask for the permission, so Android cannot give it. …* (`declaresPermission` is false).
+- *This build of Samsung Keyboard cannot sync its clipboard, so the permission would do nothing. …* (`supportsSync` is `false`, or `declaresPermission` is). Install release v5 of the port or later. Switching off works with every build. If such a build already has the permission in both profiles, `on` = `true` answers `ok=true` as always when nothing is left to do: look at `supportsSync`.
 - *This needs Shizuku. Start it in the Shizuku app …* and *Shizuku has not allowed Shelter yet. …* (allow it once in Shelter; a command cannot answer Shizuku's question).
 - *Shizuku cannot reach the work profile yet. Switch on "Copy apps with Shizuku" in Settings, then try again.* If it says *… although "Copy apps with Shizuku" is on. …*, the two sides of Shelter are out of step: switch that setting off and on again, or use the switch in Shelter once.
 - *Shizuku could not change this: …* with Android's own words, or *Android did not make the change and did not say why.*, for anything else; *Shizuku did not answer* when a run that has started does not end within a minute.

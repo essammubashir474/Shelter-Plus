@@ -1021,13 +1021,14 @@
     <string name="kbclip_work_only">Увімкнено лише в робочому профілі</string>
     <string name="kbclip_not_in_personal">В особистому профілі немає Samsung Keyboard</string>
     <string name="kbclip_not_in_work">У робочому профілі немає Samsung Keyboard</string>
+    <string name="kbclip_old_build">Потрібна портована збірка v5 або новіша</string>
     <string name="kbclip_partial">Samsung Keyboard має цей дозвіл лише в одному профілі. Увімкнути в обох профілях чи вимкнути в обох?</string>
     <string name="kbclip_partial_on">Увімкнути в обох</string>
     <string name="kbclip_partial_off">Вимкнути в обох</string>
     <string name="kbclip_missing_personal">Samsung Keyboard не встановлено в особистому профілі. Встановіть клавіатуру там і спробуйте ще раз.</string>
     <string name="kbclip_missing_work">Samsung Keyboard не встановлено в робочому профілі. Скопіюйте клавіатуру в робочий профіль і спробуйте ще раз.</string>
     <string name="kbclip_missing_both">Samsung Keyboard не встановлено. Встановіть клавіатуру, скопіюйте її в робочий профіль і спробуйте ще раз.</string>
-    <string name="kbclip_too_old">Ця версія Samsung Keyboard не просить потрібного дозволу, тому Android не може його надати. Встановіть новішу версію клавіатури (портована збірка v5 або новіша) і спробуйте ще раз.</string>
+    <string name="kbclip_too_old">Ця версія Samsung Keyboard не вміє синхронізувати буфер обміну, тому дозвіл нічого не дасть. Встановіть портовану збірку v5 або новішу і спробуйте ще раз. (Android показує один і той самий номер версії для всіх портованих збірок.)</string>
     <string name="kbclip_needs_clone">Shizuku ще не має доступу до робочого профілю. Увімкніть «%1$s» в Налаштуваннях і спробуйте ще раз.</string>
     <string name="kbclip_clone_stale">Shizuku не має доступу до робочого профілю, хоча налаштування «%1$s» увімкнено. Вимкніть його в Налаштуваннях і ввімкніть знову, а потім спробуйте ще раз.</string>
     <string name="kbclip_failed_silent">Android не вніс цю зміну й не пояснив чому. Спробуйте ще раз.</string>

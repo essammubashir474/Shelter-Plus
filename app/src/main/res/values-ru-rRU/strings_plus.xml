@@ -1021,13 +1021,14 @@
     <string name="kbclip_work_only">Включено только в рабочем профиле</string>
     <string name="kbclip_not_in_personal">В личном профиле нет Samsung Keyboard</string>
     <string name="kbclip_not_in_work">В рабочем профиле нет Samsung Keyboard</string>
+    <string name="kbclip_old_build">Нужна портированная сборка v5 или новее</string>
     <string name="kbclip_partial">У Samsung Keyboard это разрешение есть только в одном профиле. Включить в обоих профилях или выключить в обоих?</string>
     <string name="kbclip_partial_on">Включить в обоих</string>
     <string name="kbclip_partial_off">Выключить в обоих</string>
     <string name="kbclip_missing_personal">Клавиатура Samsung Keyboard не установлена в личном профиле. Установите её там и попробуйте снова.</string>
     <string name="kbclip_missing_work">Клавиатура Samsung Keyboard не установлена в рабочем профиле. Скопируйте её в рабочий профиль и попробуйте снова.</string>
     <string name="kbclip_missing_both">Клавиатура Samsung Keyboard не установлена. Установите её, скопируйте в рабочий профиль и попробуйте снова.</string>
-    <string name="kbclip_too_old">Эта версия Samsung Keyboard не просит нужное разрешение, поэтому Android не может его выдать. Установите более новую версию клавиатуры (портированная сборка v5 или новее) и попробуйте снова.</string>
+    <string name="kbclip_too_old">Эта версия Samsung Keyboard не умеет синхронизировать буфер обмена, поэтому разрешение ничего не даст. Установите портированную сборку v5 или новее и попробуйте снова. (Android показывает один и тот же номер версии для всех портированных сборок.)</string>
     <string name="kbclip_needs_clone">У Shizuku пока нет доступа к рабочему профилю. Включите «%1$s» в настройках и попробуйте снова.</string>
     <string name="kbclip_clone_stale">У Shizuku нет доступа к рабочему профилю, хотя настройка «%1$s» включена. Выключите её в настройках и включите обратно, затем попробуйте снова.</string>
     <string name="kbclip_failed_silent">Android не внёс изменение и не объяснил почему. Попробуйте снова.</string>

@@ -999,13 +999,14 @@
     <string name="kbclip_work_only">শুধু অফিস প্রোফাইলে চালু</string>
     <string name="kbclip_not_in_personal">Samsung Keyboard ব্যক্তিগত প্রোফাইলে নেই</string>
     <string name="kbclip_not_in_work">Samsung Keyboard অফিস প্রোফাইলে নেই</string>
+    <string name="kbclip_old_build">পোর্ট করা কীবোর্ডের v5 বা পরের রিলিজ লাগবে</string>
     <string name="kbclip_partial">Samsung Keyboard শুধু একটি প্রোফাইলে অনুমতিটি পেয়েছে। দুই প্রোফাইলেই চালু করবেন, নাকি দুটিতেই বন্ধ করবেন?</string>
     <string name="kbclip_partial_on">দুটিতেই চালু</string>
     <string name="kbclip_partial_off">দুটিতেই বন্ধ</string>
     <string name="kbclip_missing_personal">Samsung Keyboard ব্যক্তিগত প্রোফাইলে ইনস্টল করা নেই। সেখানে এটি ইনস্টল করুন, তারপর আবার চেষ্টা করুন।</string>
     <string name="kbclip_missing_work">Samsung Keyboard অফিস প্রোফাইলে ইনস্টল করা নেই। এটি অফিস প্রোফাইলে কপি করুন, তারপর আবার চেষ্টা করুন।</string>
     <string name="kbclip_missing_both">Samsung Keyboard ইনস্টল করা নেই। এটি ইনস্টল করে অফিস প্রোফাইলে কপি করুন, তারপর আবার চেষ্টা করুন।</string>
-    <string name="kbclip_too_old">Samsung Keyboard-এর এই সংস্করণ অনুমতিটি চায় না, তাই Android তা দিতে পারে না। কীবোর্ডের আরও নতুন সংস্করণ ইনস্টল করুন (পোর্ট করা কীবোর্ডের v5 বা তার পরের সংস্করণ), তারপর আবার চেষ্টা করুন।</string>
+    <string name="kbclip_too_old">Samsung Keyboard-এর এই সংস্করণ ক্লিপবোর্ড সিঙ্ক করতে পারে না, তাই অনুমতি দিলেও কোনো লাভ হবে না। পোর্ট করা কীবোর্ডের v5 বা তার পরের রিলিজ ইনস্টল করুন, তারপর আবার চেষ্টা করুন। (পোর্ট করা কীবোর্ডের সব রিলিজের জন্য Android একই সংস্করণ নম্বর দেখায়।)</string>
     <string name="kbclip_needs_clone">Shizuku এখনও অফিস প্রোফাইলে পৌঁছাতে পারছে না। সেটিংসে “%1$s” চালু করুন, তারপর আবার চেষ্টা করুন।</string>
     <string name="kbclip_clone_stale">“%1$s” চালু থাকলেও Shizuku অফিস প্রোফাইলে পৌঁছাতে পারছে না। সেটিংসে ওই সেটিংটি বন্ধ করে আবার চালু করুন, তারপর আবার চেষ্টা করুন।</string>
     <string name="kbclip_failed_silent">Android পরিবর্তনটি করেনি, আর কেন করেনি তাও জানায়নি। আবার চেষ্টা করুন।</string>

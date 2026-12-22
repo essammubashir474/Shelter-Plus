@@ -17196,6 +17196,11 @@
    "kind": "string",
    "text": "Samsung Keyboard is not in the work profile"
   },
+  "kbclip_old_build": {
+   "hash": "f3ae536d7fc15c34",
+   "kind": "string",
+   "text": "Needs release v5 or later of the keyboard port"
+  },
   "kbclip_partial": {
    "hash": "13e0800c3be377ab",
    "kind": "string",
@@ -17217,9 +17222,9 @@
    "text": "On in the personal profile only"
   },
   "kbclip_too_old": {
-   "hash": "7b873aebf9125e64",
+   "hash": "f5d9f7fa2d15546e",
    "kind": "string",
-   "text": "This build of Samsung Keyboard does not ask for the permission, so Android cannot give it. Install a newer build of the keyboard (the port\\'s v5 or later), then try again."
+   "text": "This build of Samsung Keyboard cannot sync its clipboard, so the permission would do nothing. Install release v5 or later of the keyboard port, then try again. (Android shows the same version number for all its releases.)"
   },
   "kbclip_work_only": {
    "hash": "e8e20dda6412ac4f",

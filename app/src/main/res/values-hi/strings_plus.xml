@@ -992,13 +992,14 @@
     <string name="kbclip_work_only">सिर्फ़ वर्क प्रोफ़ाइल में चालू है</string>
     <string name="kbclip_not_in_personal">Samsung Keyboard निजी प्रोफ़ाइल में नहीं है</string>
     <string name="kbclip_not_in_work">Samsung Keyboard वर्क प्रोफ़ाइल में नहीं है</string>
+    <string name="kbclip_old_build">पोर्ट किए गए कीबोर्ड की v5 या नई रिलीज़ चाहिए</string>
     <string name="kbclip_partial">Samsung Keyboard के पास यह अनुमति सिर्फ़ एक प्रोफ़ाइल में है। इसे दोनों प्रोफ़ाइलों में चालू करें या दोनों में बंद?</string>
     <string name="kbclip_partial_on">दोनों में चालू</string>
     <string name="kbclip_partial_off">दोनों में बंद</string>
     <string name="kbclip_missing_personal">Samsung Keyboard निजी प्रोफ़ाइल में इंस्टॉल नहीं है। इसे वहां इंस्टॉल करें और फिर से कोशिश करें।</string>
     <string name="kbclip_missing_work">Samsung Keyboard वर्क प्रोफ़ाइल में इंस्टॉल नहीं है। इसे वर्क प्रोफ़ाइल में कॉपी करें और फिर से कोशिश करें।</string>
     <string name="kbclip_missing_both">Samsung Keyboard इंस्टॉल नहीं है। इसे इंस्टॉल करके वर्क प्रोफ़ाइल में कॉपी करें और फिर से कोशिश करें।</string>
-    <string name="kbclip_too_old">Samsung Keyboard का यह वर्शन यह अनुमति मांगता ही नहीं, इसलिए Android इसे दे नहीं सकता। कीबोर्ड का नया वर्शन इंस्टॉल करें (पोर्ट किए गए वर्शन का v5 या उसके बाद का) और फिर से कोशिश करें।</string>
+    <string name="kbclip_too_old">Samsung Keyboard का यह वर्शन क्लिपबोर्ड सिंक नहीं कर सकता, इसलिए अनुमति देने से कोई फ़ायदा नहीं होगा। पोर्ट किए गए कीबोर्ड की रिलीज़ v5 या उसके बाद की रिलीज़ इंस्टॉल करें और फिर से कोशिश करें। (Android उसकी सभी रिलीज़ के लिए एक ही वर्शन नंबर दिखाता है।)</string>
     <string name="kbclip_needs_clone">Shizuku अभी वर्क प्रोफ़ाइल तक नहीं पहुंच सकता। सेटिंग में “%1$s” चालू करें और फिर से कोशिश करें।</string>
     <string name="kbclip_clone_stale">“%1$s” चालू होने पर भी Shizuku वर्क प्रोफ़ाइल तक नहीं पहुंच सकता। सेटिंग में इसे बंद करके दोबारा चालू करें और फिर से कोशिश करें।</string>
     <string name="kbclip_failed_silent">Android ने यह बदलाव नहीं किया और वजह भी नहीं बताई। फिर से कोशिश करें।</string>

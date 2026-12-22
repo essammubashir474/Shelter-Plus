@@ -1037,6 +1037,8 @@
     <string name="kbclip_not_in_personal">Samsung Keyboard is not in the personal profile</string>
     <!-- max 50 -->
     <string name="kbclip_not_in_work">Samsung Keyboard is not in the work profile</string>
+    <!-- max 50 -->
+    <string name="kbclip_old_build">Needs release v5 or later of the keyboard port</string>
     <!-- A question with the two buttons after it and Cancel -->
     <string name="kbclip_partial">Samsung Keyboard has the permission in one profile only. Switch it on in both profiles, or off in both?</string>
     <!-- max 20: a button -->
@@ -1046,7 +1048,7 @@
     <string name="kbclip_missing_personal">Samsung Keyboard is not installed in the personal profile. Install it there, then try again.</string>
     <string name="kbclip_missing_work">Samsung Keyboard is not installed in the work profile. Copy it into the work profile, then try again.</string>
     <string name="kbclip_missing_both">Samsung Keyboard is not installed. Install it and copy it into the work profile, then try again.</string>
-    <string name="kbclip_too_old">This build of Samsung Keyboard does not ask for the permission, so Android cannot give it. Install a newer build of the keyboard (the port\'s v5 or later), then try again.</string>
+    <string name="kbclip_too_old">This build of Samsung Keyboard cannot sync its clipboard, so the permission would do nothing. Install release v5 or later of the keyboard port, then try again. (Android shows the same version number for all its releases.)</string>
     <!-- %1$s: the name of the setting "Copy apps with Shizuku" -->
     <string name="kbclip_needs_clone">Shizuku cannot reach the work profile yet. Switch on \"%1$s\" in Settings, then try again.</string>
     <!-- %1$s: the name of the setting "Copy apps with Shizuku" -->

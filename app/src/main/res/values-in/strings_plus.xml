@@ -975,13 +975,14 @@
     <string name="kbclip_work_only">Aktif hanya di profil kerja</string>
     <string name="kbclip_not_in_personal">Samsung Keyboard tidak ada di profil pribadi</string>
     <string name="kbclip_not_in_work">Samsung Keyboard tidak ada di profil kerja</string>
+    <string name="kbclip_old_build">Perlu versi port v5 atau yang lebih baru</string>
     <string name="kbclip_partial">Samsung Keyboard baru punya izin itu di satu profil saja. Aktifkan di kedua profil, atau nonaktifkan di keduanya?</string>
     <string name="kbclip_partial_on">Aktif di keduanya</string>
     <string name="kbclip_partial_off">Nonaktif di keduanya</string>
     <string name="kbclip_missing_personal">Samsung Keyboard tidak terpasang di profil pribadi. Pasang dulu di sana, lalu coba lagi.</string>
     <string name="kbclip_missing_work">Samsung Keyboard tidak terpasang di profil kerja. Salin ke profil kerja, lalu coba lagi.</string>
     <string name="kbclip_missing_both">Samsung Keyboard tidak terpasang. Pasang dan salin ke profil kerja, lalu coba lagi.</string>
-    <string name="kbclip_too_old">Versi Samsung Keyboard ini tidak meminta izin tersebut, jadi Android tidak bisa memberikannya. Pasang versi keyboard yang lebih baru (versi port v5 atau yang lebih baru), lalu coba lagi.</string>
+    <string name="kbclip_too_old">Versi Samsung Keyboard ini tidak bisa menyinkronkan papan klip, jadi izin tersebut tidak akan berguna. Pasang versi port v5 atau yang lebih baru, lalu coba lagi. (Android menampilkan nomor versi yang sama untuk semua rilis versi port.)</string>
     <string name="kbclip_needs_clone">Shizuku belum bisa menjangkau profil kerja. Aktifkan \"%1$s\" di Pengaturan, lalu coba lagi.</string>
     <string name="kbclip_clone_stale">Shizuku tidak bisa menjangkau profil kerja, padahal \"%1$s\" aktif. Di Pengaturan, nonaktifkan setelan itu dan aktifkan lagi, lalu coba lagi.</string>
     <string name="kbclip_failed_silent">Android tidak melakukan perubahan itu dan tidak memberi tahu alasannya. Coba lagi.</string>

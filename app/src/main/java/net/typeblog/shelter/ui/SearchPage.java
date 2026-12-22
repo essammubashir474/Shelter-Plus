@@ -88,8 +88,7 @@ public class SearchPage extends Fragment {
         requireActivity().setTitle(R.string.search_settings_title);
         mAll.clear();
         // Samsung Keyboard's switch is only there where that keyboard's port is installed
-        net.typeblog.shelter.plus.FeatKeyboard.State keyboard = net.typeblog.shelter.plus.FeatKeyboard.read(c);
-        boolean keyboardHere = keyboard.offered();
+        boolean keyboardHere = net.typeblog.shelter.plus.FeatKeyboard.offered(c);
         for (SettingsIndex.Entry e : SettingsIndex.ENTRIES) {
             // The Android 17 check is only there on Android 17
             if (android.os.Build.VERSION.SDK_INT < 37

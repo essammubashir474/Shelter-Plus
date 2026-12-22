@@ -991,13 +991,14 @@
     <string name="kbclip_work_only">Yalnızca iş profilinde açık</string>
     <string name="kbclip_not_in_personal">Samsung Keyboard kişisel profilde yok</string>
     <string name="kbclip_not_in_work">Samsung Keyboard iş profilinde yok</string>
+    <string name="kbclip_old_build">Port sürümü v5 veya sonrası gerekli</string>
     <string name="kbclip_partial">Samsung Keyboard\'un izni yalnızca bir profilde var. İki profilde de açılsın mı, yoksa ikisinde de kapatılsın mı?</string>
     <string name="kbclip_partial_on">İkisinde de aç</string>
     <string name="kbclip_partial_off">İkisinde de kapat</string>
     <string name="kbclip_missing_personal">Samsung Keyboard kişisel profilde yüklü değil. Oraya yükleyin, ardından yeniden deneyin.</string>
     <string name="kbclip_missing_work">Samsung Keyboard iş profilinde yüklü değil. İş profiline kopyalayın, ardından yeniden deneyin.</string>
     <string name="kbclip_missing_both">Samsung Keyboard yüklü değil. Yükleyip iş profiline kopyalayın, ardından yeniden deneyin.</string>
-    <string name="kbclip_too_old">Samsung Keyboard\'un bu sürümü bu izni istemiyor, bu yüzden Android izni veremiyor. Klavyenin daha yeni bir sürümünü yükleyin (port sürümü v5 veya sonrası), ardından yeniden deneyin.</string>
+    <string name="kbclip_too_old">Samsung Keyboard\'un bu sürümü panoyu eşitleyemiyor, bu yüzden izin bir işe yaramaz. Port sürümü v5 veya sonrasını yükleyin, ardından yeniden deneyin. (Android tüm port sürümleri için aynı sürüm numarasını gösterir.)</string>
     <string name="kbclip_needs_clone">Shizuku henüz iş profiline erişemiyor. Ayarlar\'da \"%1$s\" seçeneğini açın, ardından yeniden deneyin.</string>
     <string name="kbclip_clone_stale">\"%1$s\" açık olduğu hâlde Shizuku iş profiline erişemiyor. Ayarlar\'da bu seçeneği kapatıp yeniden açın, ardından yeniden deneyin.</string>
     <string name="kbclip_failed_silent">Android değişikliği yapmadı ve nedenini de söylemedi. Yeniden deneyin.</string>

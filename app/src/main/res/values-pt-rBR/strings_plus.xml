@@ -1005,13 +1005,14 @@
     <string name="kbclip_work_only">Ativado só no perfil de trabalho</string>
     <string name="kbclip_not_in_personal">O Samsung Keyboard não está no perfil pessoal</string>
     <string name="kbclip_not_in_work">O Samsung Keyboard não está no perfil de trabalho</string>
+    <string name="kbclip_old_build">Precisa da versão portada v5 ou mais nova</string>
     <string name="kbclip_partial">O Samsung Keyboard tem a permissão em um perfil só. Ativar nos dois perfis ou desativar nos dois?</string>
     <string name="kbclip_partial_on">Ativar nos dois</string>
     <string name="kbclip_partial_off">Desativar nos dois</string>
     <string name="kbclip_missing_personal">O Samsung Keyboard não está instalado no perfil pessoal. Instale-o lá e tente de novo.</string>
     <string name="kbclip_missing_work">O Samsung Keyboard não está instalado no perfil de trabalho. Copie-o para o perfil de trabalho e tente de novo.</string>
     <string name="kbclip_missing_both">O Samsung Keyboard não está instalado. Instale-o, copie-o para o perfil de trabalho e tente de novo.</string>
-    <string name="kbclip_too_old">Esta versão do Samsung Keyboard não pede a permissão, então o Android não pode dá-la. Instale uma versão mais nova do teclado (a versão portada v5 ou mais nova) e tente de novo.</string>
+    <string name="kbclip_too_old">Esta versão do Samsung Keyboard não consegue sincronizar a área de transferência, então a permissão não serviria para nada. Instale a versão portada v5 ou mais nova e tente de novo. (O Android mostra o mesmo número para todas as versões portadas.)</string>
     <string name="kbclip_needs_clone">O Shizuku ainda não consegue acessar o perfil de trabalho. Ative \"%1$s\" nas Configurações e tente de novo.</string>
     <string name="kbclip_clone_stale">O Shizuku não consegue acessar o perfil de trabalho, mesmo com a opção \"%1$s\" ativada. Desative essa opção nas Configurações, ative-a outra vez e tente de novo.</string>
     <string name="kbclip_failed_silent">O Android não fez a mudança e não disse por quê. Tente de novo.</string>

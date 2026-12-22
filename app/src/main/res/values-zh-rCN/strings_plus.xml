@@ -976,13 +976,14 @@
     <string name="kbclip_work_only">仅在工作资料中已开启</string>
     <string name="kbclip_not_in_personal">个人资料中没有 Samsung Keyboard</string>
     <string name="kbclip_not_in_work">工作资料中没有 Samsung Keyboard</string>
+    <string name="kbclip_old_build">需要移植版 v5 或更高版本</string>
     <string name="kbclip_partial">Samsung Keyboard 只在一个资料中有这项权限。要在两个资料中都开启，还是都关闭？</string>
     <string name="kbclip_partial_on">两个都开启</string>
     <string name="kbclip_partial_off">两个都关闭</string>
     <string name="kbclip_missing_personal">个人资料中尚未安装 Samsung Keyboard。请在那里安装它，然后重试。</string>
     <string name="kbclip_missing_work">工作资料中尚未安装 Samsung Keyboard。请把它复制到工作资料，然后重试。</string>
     <string name="kbclip_missing_both">尚未安装 Samsung Keyboard。请安装它并把它复制到工作资料，然后重试。</string>
-    <string name="kbclip_too_old">这个版本的 Samsung Keyboard 没有申请这项权限，所以 Android 无法授予。请安装较新版本的键盘（移植版 v5 或更高版本），然后重试。</string>
+    <string name="kbclip_too_old">这个版本的 Samsung Keyboard 不能同步剪贴板，授予权限也没有用。请安装移植版 v5 或更高版本，然后重试。（Android 对所有移植版都显示相同的版本号。）</string>
     <string name="kbclip_needs_clone">Shizuku 还无法访问工作资料。请在设置中开启「%1$s」，然后重试。</string>
     <string name="kbclip_clone_stale">「%1$s」已开启，但 Shizuku 仍然无法访问工作资料。请在设置中把它关闭再重新开启，然后重试。</string>
     <string name="kbclip_failed_silent">Android 没有执行更改，也没有说明原因。请重试。</string>

@@ -18,6 +18,8 @@ import net.typeblog.shelter.util.DebugLog;
 import net.typeblog.shelter.util.SettingsManager;
 import net.typeblog.shelter.util.ShizukuHelper;
 
+import java.io.File;
+import java.io.IOException;
 import java.util.ArrayDeque;
 import java.util.ArrayList;
 import java.util.Collections;
@@ -58,6 +60,11 @@ public final class FeatKeyboard extends FeatureGroup {
         // build of an app for all profiles, so this holds for both; it can only be read while
         // the keyboard is in the personal profile.
         public boolean declares;
+        // The installed build has the code that uses the permission (the port's release v5 and
+        // later). null: not known (its app file could not be read, it is the phone's own
+        // keyboard, or it was not asked for). See syncs().
+        @Nullable
+        public Boolean syncs;
         // The permission is granted to the keyboard of that profile
         public boolean personalGranted, workGranted;
         // Whether the work profile's grant could be read at all (its copy's uid is known)
@@ -82,6 +89,11 @@ public final class FeatKeyboard extends FeatureGroup {
             return any() || (workInstalled && !workKnown);
         }
 
+        // The installed build cannot sync its lists, whatever it is given
+        public boolean tooOld() {
+            return (personalInstalled && !declares) || Boolean.FALSE.equals(syncs);
+        }
+
         // The row and the search entry are only there for the port
         public boolean offered() {
             return !system && (personalInstalled || workInstalled);
@@ -91,6 +103,43 @@ public final class FeatKeyboard extends FeatureGroup {
     private static boolean isSystem(ApplicationInfo info) {
         return info != null
                 && (info.flags & (ApplicationInfo.FLAG_SYSTEM | ApplicationInfo.FLAG_UPDATED_SYSTEM_APP)) != 0;
+    }
+
+    // The name of the call with which the keyboard tells its copy in the other profile what was
+    // deleted: every build that can sync has it in its code (the port's release v5 and later)
+    static final String SYNC_CALL = "PORT_CLIP_SYNC";
+    // The class of the port that records clips. Its releases since v2 have it in a small code
+    // file, and the sync is in that same file: found there without the sync, it is an older one.
+    // The whole name on purpose: every build has another small file of that package which never
+    // has the sync.
+    static final String PORT_CODE = "Lcom/samsung/android/honeyboard/patch/ClipFix;";
+    // The last answer of syncs(), for one installed app file: {which file, the answer}
+    private static volatile Object[] sSyncs = null;
+
+    // Whether the installed build can sync its lists at all. Asking for the permission does not
+    // tell: Samsung's own manifest does, so the port's older releases do too, and Android would
+    // give it to them, but they do nothing with it. The version numbers are the same for all of
+    // them as well. So the app file is looked at, which every app may read (nothing of the
+    // keyboard runs or changes): some milliseconds for the port, once per start of Shelter and
+    // installed build. (All of its code, tens of megabytes, only for a build that has neither
+    // text in a small code file: someone else's.)
+    @Nullable
+    private static Boolean syncs(@Nullable ApplicationInfo info) {
+        if (info == null || info.sourceDir == null) return null;
+        File apk = new File(info.sourceDir);
+        String which = info.sourceDir + ' ' + apk.length() + ' ' + apk.lastModified();
+        Object[] known = sSyncs;
+        if (known != null && which.equals(known[0])) return (Boolean) known[1];
+        try {
+            Boolean found = DexText.contains(apk, SYNC_CALL, PORT_CODE);
+            sSyncs = new Object[]{which, found};
+            return found;
+        } catch (IOException | RuntimeException e) {
+            // Not known, and looked at again the next time. The permission is then given as
+            // asked: better one that does nothing than a build that syncs kept from it.
+            DebugLog.e("Keyboard clipboard sync: could not read the keyboard's app file", e);
+            return null;
+        }
     }
 
     // The work profile's copy as the launcher service shows it to this side, or null when it
@@ -105,11 +154,21 @@ public final class FeatKeyboard extends FeatureGroup {
         }
     }
 
+    // Whether there is anything to show for it (the settings search asks only this). Any thread.
+    public static boolean offered(Context context) {
+        return read(context, false).offered();
+    }
+
     // Reads the state from the personal side. Quick, and needs neither Shizuku nor the work
     // profile's Shelter: the launcher service tells whether the work profile has the keyboard,
     // and a permission of another profile's copy of an app can be asked by that copy's uid.
     // Any thread.
     public static State read(Context context) {
+        return read(context, true);
+    }
+
+    // build: also look into the app file (State.syncs)
+    private static State read(Context context, boolean build) {
         State s = new State();
         PackageManager pm = context.getPackageManager();
         // The keyboard's number among the apps, the same in every profile
@@ -124,6 +183,7 @@ public final class FeatKeyboard extends FeatureGroup {
                 }
             }
             s.personalGranted = pm.checkPermission(PERMISSION, PACKAGE) == PackageManager.PERMISSION_GRANTED;
+            if (build && !s.system) s.syncs = syncs(info.applicationInfo);
             if (info.applicationInfo != null) appId = info.applicationInfo.uid % 100000;
         } catch (PackageManager.NameNotFoundException e) {
             // Not in the personal profile
@@ -148,6 +208,7 @@ public final class FeatKeyboard extends FeatureGroup {
                 s.workInstalled = true;
                 workUid = copy.uid;
                 if (isSystem(copy)) s.system = true;
+                if (build && !s.system && !s.personalInstalled) s.syncs = syncs(copy);
             } else if (launcher != null && Build.VERSION.SDK_INT < Build.VERSION_CODES.O) {
                 // Android 7: installed and switched on
                 s.workInstalled = launcher.isPackageEnabled(PACKAGE, work);
@@ -178,7 +239,7 @@ public final class FeatKeyboard extends FeatureGroup {
         if (!s.personalInstalled && !s.workInstalled) return R.string.kbclip_missing_both;
         if (!s.personalInstalled) return R.string.kbclip_missing_personal;
         if (!s.workInstalled) return R.string.kbclip_missing_work;
-        if (!s.declares) return R.string.kbclip_too_old;
+        if (s.tooOld()) return R.string.kbclip_too_old;
         if (s.workFrozen) return R.string.kbclip_frozen;
         return 0;
     }
@@ -456,6 +517,7 @@ public final class FeatKeyboard extends FeatureGroup {
         r.putBoolean("workFrozen", s.workFrozen);
         r.putBoolean("systemKeyboard", s.system);
         r.putBoolean("declaresPermission", s.declares);
+        if (s.syncs != null) r.putBoolean("supportsSync", s.syncs);
         r.putBoolean("personalGranted", s.personalGranted);
         r.putBoolean("workGranted", s.workGranted);
         r.putBoolean("shizuku", ShizukuHelper.isAvailable() && ShizukuHelper.hasPermission());
