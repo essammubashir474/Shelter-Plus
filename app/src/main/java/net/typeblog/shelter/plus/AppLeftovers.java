@@ -84,9 +84,16 @@ public final class AppLeftovers {
             gone.add(pkg);
             List<String> changed = forget(names(context), gone);
             if (!changed.isEmpty()) DebugLog.d("Leftovers: " + pkg + " was uninstalled, forgot it in " + changed);
+            watcherFollows(context, changed);
         } catch (RuntimeException e) {
             DebugLog.e("Leftovers: could not forget an uninstalled app", e);
         }
+    }
+
+    // The last app of a setting is gone: the work profile's watcher may have nothing left to do,
+    // or something less to name in its notification
+    private static void watcherFollows(Context context, List<String> changed) {
+        if (!changed.isEmpty() && Utility.isProfileOwner(context)) Watch.sync(context);
     }
 
     // ---- once: what was left before Shelter knew how to forget ----
@@ -140,6 +147,7 @@ public final class AppLeftovers {
                         if (gone.isEmpty()) return;
                         List<String> changed = forget(names, gone);
                         DebugLog.d("Leftovers: forgot " + gone.size() + " uninstalled app(s) in " + changed);
+                        watcherFollows(app, changed);
                     } catch (RuntimeException e) {
                         DebugLog.e("Leftovers: could not forget uninstalled apps", e);
                     } finally {

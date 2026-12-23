@@ -412,8 +412,8 @@
     <string name="automation_notification_desc">Shelter 正按「自动冻结与规则」中的设置，留意屏幕关闭或离开工作应用。</string>
     <string name="watch_notification_title">Shelter 正在后台运行</string>
     <string name="watch_notification_desc">用于：%1$s</string>
-    <string name="watch_notification_desc_other">你的某项设置需要它。</string>
     <string name="watch_reason_incognito">无痕应用</string>
+    <string name="watch_reason_app_rules">单个应用的自动冻结</string>
     <string name="automation_category_api">其他应用</string>
     <string name="automation_api">允许其他应用控制 Shelter</string>
     <string name="automation_api_desc">开启后，MacroDroid、Tasker 等应用就可以冻结、解冻、启动和锁定。默认关闭：开启期间，手机上的任何应用都能发送这些请求。</string>

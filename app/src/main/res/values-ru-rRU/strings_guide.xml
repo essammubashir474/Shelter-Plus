@@ -593,8 +593,8 @@
     <string name="guide_listeners_missing">На вашем телефоне нет такого экрана для рабочих приложений. Вместо этого доступ может запросить страница «Уведомления» в Shelter.</string>
     <string name="guide_self_status_filter_only">В сети только ради фильтра рекламы</string>
     <string name="guide_self_last_check">Последняя проверка: %1$s</string>
-    <string name="guide_self_update_how_auto">Примерно четыре раза в день, при открытии Shelter и когда вы нажимаете «Проверить обновления»</string>
-    <string name="guide_self_update_how_manual">Только когда вы нажимаете «Проверить обновления». Shelter спрашивает у GitHub, какая версия самая новая</string>
+    <string name="guide_self_update_how_auto">Примерно четыре раза в день, при открытии Shelter и когда вы нажимаете «Проверить»</string>
+    <string name="guide_self_update_how_manual">Только когда вы нажимаете «Проверить». Shelter спрашивает у GitHub, какая версия самая новая</string>
     <string name="guide_self_filter_counts">Проверено: %1$d, заблокировано: %2$d</string>
     <string name="guide_self_filter_how">Включено. Shelter проверяет, к каким сайтам обращаются рабочие приложения, и блокирует рекламу и трекеры. Он использует сервер вашей сети или Quad9, если его нет</string>
     <string name="guide_self_traffic_status">Личный: %1$s · Рабочий: %2$s</string>

@@ -398,8 +398,8 @@
     <string name="automation_notification_desc">“ऑटो फ़्रीज़ और नियम” में सेट किए मुताबिक Shelter देख रहा है कि स्क्रीन कब बंद होती है या कोई वर्क ऐप कब छोड़ा जाता है।</string>
     <string name="watch_notification_title">Shelter बैकग्राउंड में चल रहा है</string>
     <string name="watch_notification_desc">इनके लिए ज़रूरी: %1$s</string>
-    <string name="watch_notification_desc_other">आपकी एक सेटिंग को इसकी ज़रूरत है।</string>
     <string name="watch_reason_incognito">इनकॉग्निटो ऐप</string>
+    <string name="watch_reason_app_rules">अलग-अलग ऐप का अपने-आप फ़्रीज़ होना</string>
     <string name="automation_category_api">दूसरे ऐप</string>
     <string name="automation_api">दूसरे ऐप को Shelter नियंत्रित करने दें</string>
     <string name="automation_api_desc">तब MacroDroid, Tasker और ऐसे ऐप फ़्रीज़, अनफ़्रीज़, ऐप खोलने और लॉक करने का काम कर सकते हैं। डिफ़ॉल्ट रूप से बंद: चालू रहने पर फ़ोन का कोई भी ऐप ये अनुरोध भेज सकता है।</string>

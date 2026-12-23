@@ -538,8 +538,8 @@
     <string name="guide_self_update">Update check</string>
     <!-- max 40: first line of the update check row. %1$s: a date and time, or "never" -->
     <string name="guide_self_last_check">Last check: %1$s</string>
-    <string name="guide_self_update_how_auto">About four times a day, when you open Shelter, and when you tap Check for an update</string>
-    <string name="guide_self_update_how_manual">Only when you tap Check for an update. Shelter asks GitHub for the newest version</string>
+    <string name="guide_self_update_how_auto">About four times a day, when you open Shelter, and when you tap Check now</string>
+    <string name="guide_self_update_how_manual">Only when you tap Check now. Shelter asks GitHub for the newest version</string>
     <string name="guide_self_filter">Ad and tracker filter (work profile)</string>
     <!-- max 32 -->
     <string name="guide_self_filter_short">Ad and tracker filter</string>

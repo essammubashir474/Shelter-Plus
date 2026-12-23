@@ -553,8 +553,8 @@
     <string name="guide_listeners_missing">आपके फ़ोन में वर्क ऐप के लिए ऐसी कोई स्क्रीन नहीं है। इसके बजाय Shelter का सूचनाएं पेज यह ऐक्सेस मांग सकता है।</string>
     <string name="guide_self_status_filter_only">सिर्फ़ विज्ञापन फ़िल्टर के लिए ऑनलाइन</string>
     <string name="guide_self_last_check">पिछली जांच: %1$s</string>
-    <string name="guide_self_update_how_auto">दिन में करीब चार बार, Shelter खोलने पर, और जब आप “अपडेट देखें” पर टैप करें</string>
-    <string name="guide_self_update_how_manual">सिर्फ़ जब आप “अपडेट देखें” पर टैप करें। Shelter GitHub से सबसे नया वर्शन पूछता है</string>
+    <string name="guide_self_update_how_auto">दिन में करीब चार बार, Shelter खोलने पर, और जब आप “अभी देखें” पर टैप करें</string>
+    <string name="guide_self_update_how_manual">सिर्फ़ जब आप “अभी देखें” पर टैप करें। Shelter GitHub से सबसे नया वर्शन पूछता है</string>
     <string name="guide_self_filter_counts">जांची गईं: %1$d, ब्लॉक: %2$d</string>
     <string name="guide_self_filter_how">चालू। Shelter देखता है कि वर्क ऐप किन वेबसाइटों तक पहुंचना चाहते हैं, और विज्ञापन व ट्रैकर ब्लॉक करता है। यह आपके नेटवर्क का अपना सर्वर इस्तेमाल करता है, या अगर वह न हो तो Quad9</string>
     <string name="guide_self_traffic_status">निजी: %1$s · वर्क: %2$s</string>

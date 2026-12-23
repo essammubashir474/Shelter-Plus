@@ -499,8 +499,8 @@
     <string name="guide_self_online">Uso da internet</string>
     <string name="guide_self_update">Verificação de atualizações</string>
     <string name="guide_self_last_check">Última verificação: %1$s</string>
-    <string name="guide_self_update_how_auto">Umas quatro vezes por dia, quando você abre o Shelter e quando toca em Procurar atualização</string>
-    <string name="guide_self_update_how_manual">Só quando você toca em Procurar atualização. O Shelter pergunta ao GitHub qual é a versão mais nova</string>
+    <string name="guide_self_update_how_auto">Umas quatro vezes por dia, quando você abre o Shelter e quando toca em Verificar</string>
+    <string name="guide_self_update_how_manual">Só quando você toca em Verificar. O Shelter pergunta ao GitHub qual é a versão mais nova</string>
     <string name="guide_self_filter">Filtro de anúncios e rastreadores (perfil de trabalho)</string>
     <string name="guide_self_filter_short">Filtro de anúncios</string>
     <string name="guide_self_filter_counts">Verificadas: %1$d, bloqueadas: %2$d</string>

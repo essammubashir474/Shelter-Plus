@@ -630,8 +630,8 @@
     <string name="guide_listeners_missing">لا توجد في هاتفك شاشة كهذه لتطبيقات العمل. يمكن لصفحة «الإشعارات» في Shelter طلب هذا الوصول بدلًا منها.</string>
     <string name="guide_self_status_filter_only">متصل فقط لأجل فلتر الإعلانات</string>
     <string name="guide_self_last_check">آخر فحص: %1$s</string>
-    <string name="guide_self_update_how_auto">نحو أربع مرات يوميًا، وعند فتح Shelter، وعندما تنقر «البحث عن تحديث»</string>
-    <string name="guide_self_update_how_manual">فقط عندما تنقر «البحث عن تحديث». يسأل Shelter موقع GitHub عن أحدث إصدار</string>
+    <string name="guide_self_update_how_auto">نحو أربع مرات يوميًا، وعند فتح Shelter، وعندما تنقر «البحث الآن»</string>
+    <string name="guide_self_update_how_manual">فقط عندما تنقر «البحث الآن». يسأل Shelter موقع GitHub عن أحدث إصدار</string>
     <string name="guide_self_filter_counts">المفحوصة: %1$d، المحظورة: %2$d</string>
     <string name="guide_self_filter_how">مفعّل. يفحص Shelter المواقع التي تحاول تطبيقات العمل الوصول إليها ويحظر الإعلانات والمتتبِّعات. يستخدم خادم شبكتك نفسها، أو Quad9 إن لم يوجد</string>
     <string name="guide_self_traffic_status">الشخصي: %1$s · العمل: %2$s</string>

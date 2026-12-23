@@ -316,9 +316,7 @@ public class HealthPage extends PlusPage {
                         .putExtra(Intent.EXTRA_TEXT, mReport.toString()), getString(R.string.health_share))));
         item(share, R.string.health_report_issue, R.string.health_report_issue_desc, R.string.health_report_issue_desc_short,
                 R.drawable.ic_p_link, () -> {
-            String body = "**What happened**\n\n\n**What I expected**\n\n\n**Phone**\n" + CrashReport.deviceInfo(requireContext());
-            Uri uri = Uri.parse("https://github.com/" + net.typeblog.shelter.plus.Updater.REPO + "/issues/new").buildUpon()
-                    .appendQueryParameter("body", body).build();
+            Uri uri = AboutLinks.newReport(requireContext());
             expectReturn();
             try {
                 startActivity(new Intent(Intent.ACTION_VIEW, uri));

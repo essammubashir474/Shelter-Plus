@@ -548,10 +548,20 @@ public class GuideGoalPage extends PlusPage {
     }
 
     private void chooseGoal(String current) {
-        String[] labels = new String[GOALS.length];
-        for (int i = 0; i < GOALS.length; i++) labels[i] = goalTile(requireContext(), GOALS[i]).toString();
-        chooseOne(getString(R.string.guide_goal_choose), labels, Arrays.asList(GOALS).indexOf(current),
-                which -> setGoal(GOALS[which]));
+        pickGoal(requireContext(), getString(R.string.guide_goal_choose), null, current, this::setGoal);
+    }
+
+    // The goals as tiles, and "No guide" as the text button next to Cancel: a seventh tile made
+    // the window too tall for small screens
+    static void pickGoal(Context c, CharSequence title, CharSequence text, String current,
+                         java.util.function.Consumer<String> pick) {
+        List<String> goals = new ArrayList<>(Arrays.asList(GOALS));
+        goals.remove("none");
+        CharSequence[] labels = new CharSequence[goals.size()];
+        for (int i = 0; i < labels.length; i++) labels[i] = goalTile(c, goals.get(i));
+        PlusDialogs.tiles(c, R.drawable.ic_p_sparkle, R.color.cat_guide, title, text, labels, goals.indexOf(current),
+                which -> pick.accept(goals.get(which)),
+                "none".equals(current) ? null : goalTile(c, "none"), () -> pick.accept("none"));
     }
 
     // Steps done meanwhile tick off when the page comes back
@@ -660,9 +670,16 @@ public class GuideGoalPage extends PlusPage {
                 Preference row = item(doneSection, getString(stepTitle(step)),
                         byHand ? getText(R.string.guide_step_ticked) : doneSummary(step, s),
                         stepIcon(step), byHand ? () -> askTicked(step) : () -> run(step));
-                if ("strict".equals(step) && mStrictApplied) details(row, R.string.guide_goal_strict_on);
+                if (!byHand && "strict".equals(step) && mStrictApplied) details(row, R.string.guide_goal_strict_on);
                 mark(row, MARK_OK);
             }
+        }
+        // A screen opened for one section only ("Done"): once that section is gone the whole guide
+        // shows, and it stays when the section comes back
+        if (mOnly != 0 && findSection(screen, mOnly) == null && mOnly != R.string.guide_goal_yours
+                && mOnly != R.string.hub_help) {
+            mOnly = 0;
+            requireActivity().setTitle(getTitle());
         }
         // The goal itself: another one at any time
         PreferenceCategory yours = section(screen, R.string.guide_goal_yours);

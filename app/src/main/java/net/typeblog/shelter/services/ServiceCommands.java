@@ -223,6 +223,7 @@ public class ServiceCommands {
                 result.putBoolean("changed", changed);
                 // The notification that is up right now was written in the old language
                 if (changed && context instanceof ShelterService) ((ShelterService) context).languageChanged();
+                if (changed) AutomationService.sync(context);
                 return result;
             }
 

@@ -60,7 +60,9 @@ final class GuideChecks {
         ArrayList<String> applied = new ArrayList<>();
         // Untrusted apps and privacy: new apps start with camera, microphone, location and
         // contacts refused ("strict start"). The rest of a goal needs the user's own choices.
-        if (("untrusted".equals(goal) || "privacy".equals(goal)) && !Plus.store().getBoolean(Quarantine.PREF_STRICT, false)) {
+        // Not when the user has skipped that step.
+        if (("untrusted".equals(goal) || "privacy".equals(goal)) && !Plus.store().getBoolean(Quarantine.PREF_STRICT, false)
+                && !Plus.getSet(PREF_TICKED).contains("strict")) {
             Plus.store().setBoolean(Quarantine.PREF_STRICT, true);
             Set<String> seen = new HashSet<>();
             for (ApplicationInfo info : Plus.userApps(context)) seen.add(info.packageName);

@@ -426,8 +426,8 @@
     <string name="automation_notification_desc">Shelter стежить за вимкненням екрана або виходом із робочої програми, як задано в розділі «Автоматика й правила».</string>
     <string name="watch_notification_title">Shelter працює у фоні</string>
     <string name="watch_notification_desc">Потрібно для: %1$s</string>
-    <string name="watch_notification_desc_other">Це потрібно для одного з ваших налаштувань.</string>
     <string name="watch_reason_incognito">Програми інкогніто</string>
+    <string name="watch_reason_app_rules">Автоматичне заморожування окремих програм</string>
     <string name="automation_category_api">Інші програми</string>
     <string name="automation_api">Дозволити іншим програмам керувати Shelter</string>
     <string name="automation_api_desc">Тоді MacroDroid, Tasker та подібні програми зможуть заморожувати, розморожувати, запускати й блокувати. За замовчуванням вимкнено: поки це ввімкнено, будь-яка програма на телефоні може надсилати такі запити.</string>

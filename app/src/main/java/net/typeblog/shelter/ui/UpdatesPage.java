@@ -56,7 +56,7 @@ public class UpdatesPage extends PlusPage {
     protected void build(PreferenceScreen screen) {
         // What the last check found, without asking again (opened from the notification or the
         // Plus tab's card: the new version and its Install button are there at once)
-        if (mRelease == null && !mChecking && mError == null) mRelease = Updater.known(requireContext());
+        if (mRelease == null && !mChecking) mRelease = Updater.known(requireContext());
         Updater.seen(requireContext(), mRelease);
         // The version reads left to right in every language ("2.1.0-preview1", not "preview1-2.1.0")
         String installed = getString(R.string.update_installed, BidiFormatter.getInstance().unicodeWrap(
@@ -97,6 +97,9 @@ public class UpdatesPage extends PlusPage {
                 item(now, R.string.update_whats_new, 0, R.drawable.ic_p_sparkle,
                         () -> longMessage(mRelease.name, readable(mRelease.notes)));
             }
+            // The version may have been heard of a while ago: there can be a newer one by now
+            item(now, ShortText.pick(requireContext(), R.string.update_hero_check, R.string.update_check), null,
+                    R.drawable.ic_p_update, this::check);
         } else if (mRelease != null) {
             item(now, getString(R.string.update_latest), getString(R.string.update_latest_desc, mRelease.tag),
                     R.drawable.ic_p_update, this::check);
@@ -109,8 +112,10 @@ public class UpdatesPage extends PlusPage {
                     LocalStorageManager.getInstance().setBoolean(Updater.PREF_AUTO, value);
                     Updater.schedule(requireContext());
                     if (value) {
-                        ensureNotifications(null);
-                        Updater.onOpen(requireContext());
+                        // The check comes after Android's question, so its news can be shown
+                        ensureNotifications(() -> {
+                            if (isAdded()) Updater.onOpen(requireContext());
+                        });
                     }
                     return true;
                 });
@@ -164,7 +169,9 @@ public class UpdatesPage extends PlusPage {
             final String fe = err;
             new Handler(Looper.getMainLooper()).post(() -> {
                 mChecking = false;
-                mRelease = fr;
+                if (!isAdded()) return;
+                // No answer: a newer version heard of before can still be installed
+                mRelease = fr != null ? fr : Updater.known(requireContext());
                 mError = fe;
                 refresh();
             });

@@ -397,8 +397,8 @@ Ketuk OK, buka tab <b>Kerja</b> jika daftarnya punya tab itu, izinkan untuk <b>S
     <string name="automation_notification_desc">Shelter memantau layar yang mati atau aplikasi kerja yang ditinggalkan, sesuai setelan di Pembekuan dan aturan.</string>
     <string name="watch_notification_title">Shelter berjalan di latar belakang</string>
     <string name="watch_notification_desc">Diperlukan untuk: %1$s</string>
-    <string name="watch_notification_desc_other">Salah satu setelan Anda memerlukannya.</string>
     <string name="watch_reason_incognito">Aplikasi samaran</string>
+    <string name="watch_reason_app_rules">Pembekuan otomatis aplikasi tertentu</string>
     <string name="automation_category_api">Aplikasi lain</string>
     <string name="automation_api">Izinkan aplikasi lain mengontrol Shelter</string>
     <string name="automation_api_desc">MacroDroid, Tasker, dan aplikasi serupa jadi bisa membekukan, mencairkan, membuka, dan mengunci. Nonaktif secara default: selama aktif, aplikasi apa pun di ponsel bisa mengirim permintaan ini.</string>

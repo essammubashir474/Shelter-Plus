@@ -615,7 +615,7 @@
     <string name="update_available_desc">点按查看新功能并安装。</string>
     <string name="update_auto_title">自动</string>
     <string name="update_auto">有新版本时告诉我</string>
-    <string name="update_auto_desc">有新版本时会通过通知提醒你，并说明有哪些新内容。为此，Shelter 每天约四次以及在你打开它时询问 GitHub。关闭后，Shelter 只在你点按「检查更新」时才检查。</string>
+    <string name="update_auto_desc">有新版本时会通过通知提醒你，并说明有哪些新内容。为此，Shelter 每天约四次以及在你打开它时询问 GitHub。关闭后，Shelter 只在你点按「立即检查」时才检查。</string>
     <string name="update_other">其他方式</string>
     <string name="update_other_status">Obtainium 或发布页面</string>
     <string name="update_obtainium">用 Obtainium 获取更新</string>
@@ -624,7 +624,7 @@
     <string name="update_obtainium_get">打开</string>
     <string name="update_releases">所有版本</string>
     <string name="update_releases_desc">在浏览器中打开发布页面</string>
-    <string name="update_privacy">更新检查只会连接 github.com：在你点按「检查更新」时；如果开启了「有新版本时告诉我」，还会每天约四次以及在你打开 Shelter 时连接。和任何网站一样，GitHub 能看到你的 IP 地址。只有与你现有应用由同一开发者签名的下载文件才会被安装。</string>
+    <string name="update_privacy">更新检查只会连接 github.com：在你点按「立即检查」时；如果开启了「有新版本时告诉我」，还会每天约四次以及在你打开 Shelter 时连接。和任何网站一样，GitHub 能看到你的 IP 地址。只有与你现有应用由同一开发者签名的下载文件才会被安装。</string>
     <string name="update_offer_title">新版本消息</string>
     <string name="update_offer_text">从现在起，有新版本时 Shelter 会告诉你，并说明有哪些新内容。\n\n为此，它每天约四次以及在你打开 Shelter 时询问 GitHub。和任何网站一样，GitHub 能看到你的 IP 地址。不会发送任何关于你或你的应用的信息。\n\n你随时可以更改：Plus 标签页 →「更新」。</string>
     <string name="update_offer_off">保持关闭</string>

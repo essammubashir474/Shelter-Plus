@@ -170,7 +170,7 @@ public class SettingsFragment extends PreferenceFragmentCompat implements Prefer
         findPreference(SETTINGS_PATREON)
                 .setOnPreferenceClickListener(this::openUrl);
         findPreference(SETTINGS_DONATE).setOnPreferenceClickListener(pref -> {
-            showDonate();
+            AboutLinks.donate(requireContext());
             return true;
         });
         findPreference(SETTINGS_TRANSLATE)
@@ -422,31 +422,6 @@ public class SettingsFragment extends PreferenceFragmentCompat implements Prefer
                 : getResources().getQuantityString(R.plurals.auto_freeze_delay_minutes, minutes, minutes);
     }
 
-    // Where people can support Shelter Plus. The names are brands, so they are not translated;
-    // the line under each says what kind of gift it is. (GitHub Sponsors is left out until it
-    // is approved.)
-    private void showDonate() {
-        String[] names = {"Ko-fi", "Liberapay"};
-        int[] lines = {R.string.settings_donate_kofi_desc, R.string.settings_donate_liberapay_desc};
-        int[] urls = {R.string.settings_donate_kofi_url, R.string.settings_donate_liberapay_url};
-        CharSequence[] labels = new CharSequence[names.length];
-        int[] icons = new int[names.length];
-        for (int i = 0; i < names.length; i++) {
-            android.text.SpannableStringBuilder label = new android.text.SpannableStringBuilder(names[i]).append('\n');
-            int start = label.length();
-            label.append(getText(lines[i]));
-            label.setSpan(new android.text.style.RelativeSizeSpan(0.875f), start, label.length(),
-                    android.text.Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
-            label.setSpan(new android.text.style.ForegroundColorSpan(
-                            androidx.core.content.ContextCompat.getColor(requireContext(), R.color.colorTextSecondary)),
-                    start, label.length(), android.text.Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
-            labels[i] = label;
-            icons[i] = R.drawable.ic_p_favorite;
-        }
-        PlusDialogs.actions(requireContext(), R.drawable.ic_p_support, R.color.cat_support,
-                getString(R.string.settings_donate), labels, icons, -1, which -> openUrl(getString(urls[which])));
-    }
-
     // The web page of a row of About
     private String urlOf(Preference pref) {
         switch (pref.getKey()) {
@@ -467,20 +442,8 @@ public class SettingsFragment extends PreferenceFragmentCompat implements Prefer
 
     private boolean openUrl(Preference pref) {
         String url = urlOf(pref);
-        if (url != null) openUrl(url);
+        if (url != null) AboutLinks.open(requireContext(), url);
         return true;
-    }
-
-    private void openUrl(String url) {
-        try {
-            startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(url)));
-        } catch (android.content.ActivityNotFoundException e) {
-            // No browser: show the address, so it can be copied
-            PlusDialogs.card(requireContext(), R.drawable.ic_p_link, R.color.cat_help,
-                            getString(R.string.guide_no_browser), url)
-                    .setPositiveButton(android.R.string.ok, null)
-                    .show();
-        }
     }
 
     @Override

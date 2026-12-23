@@ -612,7 +612,7 @@
     <string name="update_available_desc">انقر لترى ما الجديد وتثبّته.</string>
     <string name="update_auto_title">تلقائيًا</string>
     <string name="update_auto">أخبرني بالإصدارات الجديدة</string>
-    <string name="update_auto_desc">يخبرك إشعار عند صدور إصدار جديد وبما هو جديد فيه. لهذا يسأل Shelter موقع GitHub نحو أربع مرات يوميًا وعندما تفتحه. عند الإيقاف: لا يبحث Shelter إلا عندما تنقر «البحث».</string>
+    <string name="update_auto_desc">يخبرك إشعار عند صدور إصدار جديد وبما هو جديد فيه. لهذا يسأل Shelter موقع GitHub نحو أربع مرات يوميًا وعندما تفتحه. عند الإيقاف: لا يبحث Shelter إلا عندما تنقر «البحث الآن».</string>
     <string name="update_other">طرق أخرى</string>
     <string name="update_obtainium">الحصول على التحديثات عبر Obtainium</string>
     <string name="update_obtainium_desc">&#x200F;Obtainium تطبيق مجاني يُبقي التطبيقات القادمة من GitHub محدَّثة</string>
@@ -620,7 +620,7 @@
     <string name="update_obtainium_get">فتح</string>
     <string name="update_releases">كل الإصدارات</string>
     <string name="update_releases_desc">فتح صفحة الإصدارات في متصفحك</string>
-    <string name="update_privacy">لا يتصل البحث عن التحديثات بالإنترنت إلا بموقع github.com: عندما تنقر «البحث»، وإذا كان «أخبرني بالإصدارات الجديدة» مفعّلًا فنحو أربع مرات يوميًا وعند فتح Shelter. يرى GitHub عنوانك على الإنترنت، كما يراه أي موقع. لا يُثبَّت أي ملف إلا إذا كان موقَّعًا من المطوّر نفسه الذي وقّع التطبيق الموجود لديك.</string>
+    <string name="update_privacy">لا يتصل البحث عن التحديثات بالإنترنت إلا بموقع github.com: عندما تنقر «البحث الآن»، وإذا كان «أخبرني بالإصدارات الجديدة» مفعّلًا فنحو أربع مرات يوميًا وعند فتح Shelter. يرى GitHub عنوانك على الإنترنت، كما يراه أي موقع. لا يُثبَّت أي ملف إلا إذا كان موقَّعًا من المطوّر نفسه الذي وقّع التطبيق الموجود لديك.</string>
     <string name="update_offer_title">أخبار الإصدارات الجديدة</string>
     <string name="update_offer_text">من الآن فصاعدًا يخبرك Shelter عند صدور إصدار جديد وبما هو جديد فيه.\n\nلهذا يسأل موقع GitHub نحو أربع مرات يوميًا وعندما تفتح Shelter. يرى GitHub عنوانك على الإنترنت، كما يراه أي موقع. لا يُرسَل أي شيء عنك أو عن تطبيقاتك.\n\nيمكنك تغيير ذلك في أي وقت: تبويب Plus، التحديثات.</string>
     <string name="update_offer_off">اتركه متوقفًا</string>

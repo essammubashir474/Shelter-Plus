@@ -53,7 +53,8 @@ public final class PlusNotify {
     public static final int ID_WEEKLY = 0x5e1702;
     public static final int ID_LIMIT = 0x5e1800;      // + hash
     public static final int ID_DISPOSABLE = 0x5e1900; // + hash
-    public static final int ID_UPDATE = 0x5e1703;
+    public static final int ID_UPDATE = 0x5e1703;          // a new version is out
+    public static final int ID_UPDATE_INSTALL = 0x5e1706;  // it is ready to install, or did not install
     public static final int ID_CODE = 0x5e1704;
     public static final int ID_ACHIEVEMENT = 0x5e1705;
 
@@ -76,6 +77,20 @@ public final class PlusNotify {
                 .setContentText(text)
                 .setStyle(new Notification.BigTextStyle().bigText(text))
                 .setAutoCancel(true);
+    }
+
+    // Would Android show one of these now? Not while Shelter's notifications, or this channel of
+    // them, are switched off.
+    public static boolean allowed(Context context) {
+        try {
+            NotificationManager nm = manager(context);
+            if (!nm.areNotificationsEnabled()) return false;
+            if (Build.VERSION.SDK_INT < Build.VERSION_CODES.O) return true;
+            NotificationChannel channel = nm.getNotificationChannel(CHANNEL);
+            return channel == null || channel.getImportance() != NotificationManager.IMPORTANCE_NONE;
+        } catch (RuntimeException e) {
+            return false;
+        }
     }
 
     public static void post(Context context, int id, String title, String text, PendingIntent tap) {

@@ -325,7 +325,8 @@ public final class FeatExposure extends FeatureGroup {
 
     @Override
     public void watcherReasons(java.util.Set<Integer> titles) {
-        if (wantsWatcher()) titles.add(R.string.exposure_ln_switch);
+        // The title the row shows (ExposurePage)
+        if (wantsWatcher()) titles.add(R.string.exposure_ln_switch_short);
     }
 
     // Work profile: a new or updated app. An update can add the local network permission, so

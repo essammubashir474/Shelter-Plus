@@ -540,6 +540,7 @@ public class HubFragment extends Fragment {
         Context context = view.getContext();
         int accent = ContextCompat.getColor(context, R.color.colorAccent);
         view.setBackgroundTintList(ColorStateList.valueOf(tint(context, accent, 0.16f)));
+        bindLinks(view);
         TextView title = view.findViewById(R.id.hub_header_title);
         TextView status = view.findViewById(R.id.hub_header_status);
         title.setText(PlusCommands.headerTitle(context, mSummary));
@@ -578,6 +579,42 @@ public class HubFragment extends Fragment {
                 () -> QuickActions.focus(this));
         addChip(actions, R.drawable.ic_p_modes, context.getText(R.string.hub_action_mode), null, R.color.cat_modes,
                 () -> QuickActions.chooseMode(this));
+    }
+
+    // The three round buttons in the card's free corner: who makes Shelter Plus, how to support
+    // it, and where to report a problem (the same as in About in the settings)
+    private void bindLinks(View view) {
+        bindLink(view.findViewById(R.id.hub_link_credits), R.color.cat_stats, R.string.settings_fork,
+                () -> AboutLinks.credits(requireActivity()));
+        bindLink(view.findViewById(R.id.hub_link_donate), R.color.cat_support, R.string.settings_donate,
+                () -> AboutLinks.donate(requireActivity()));
+        bindLink(view.findViewById(R.id.hub_link_report), R.color.cat_quarantine, R.string.settings_bug_report,
+                () -> AboutLinks.report(requireActivity(), () -> {
+                    MainActivity main = main();
+                    if (main != null) main.openPage(P + "HealthPage", null);
+                }));
+    }
+
+    // One quiet circle, a little lighter than the card, with the symbol in its own colour
+    private static void bindLink(ImageView button, int colorRes, int label, Runnable action) {
+        Context c = button.getContext();
+        android.graphics.drawable.GradientDrawable circle = new android.graphics.drawable.GradientDrawable();
+        circle.setShape(android.graphics.drawable.GradientDrawable.OVAL);
+        circle.setColor(tint(c, ContextCompat.getColor(c, R.color.colorAccent), 0.30f));
+        int inset = ListStyle.dp(c, 6);
+        button.setBackground(new android.graphics.drawable.RippleDrawable(
+                ColorStateList.valueOf(ColorUtils.setAlphaComponent(PlusDialogs.accentText(c, colorRes), 70)),
+                new android.graphics.drawable.InsetDrawable(circle, inset), null));
+        // The inset background brings a padding of its own, which made the symbol fill the circle
+        int pad = ListStyle.dp(c, 14);
+        button.setPadding(pad, pad, pad, pad);
+        button.setImageTintList(ColorStateList.valueOf(PlusDialogs.accentText(c, colorRes)));
+        // A long press says what it is
+        androidx.appcompat.widget.TooltipCompat.setTooltipText(button, c.getText(label));
+        button.setOnClickListener(v -> {
+            ListStyle.feedback(v);
+            action.run();
+        });
     }
 
     // Quick buttons in rows of two, so all of them are visible on a phone

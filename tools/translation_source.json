@@ -3176,6 +3176,26 @@
    "kind": "string",
    "text": "Your VPN app"
   },
+  "watch_notification_desc": {
+   "hash": "93e6e98a40b1d987",
+   "kind": "string",
+   "text": "Needed for: %1$s"
+  },
+  "watch_notification_title": {
+   "hash": "f2d9b0c5a12d01c7",
+   "kind": "string",
+   "text": "Shelter is running in the background"
+  },
+  "watch_reason_app_rules": {
+   "hash": "ad5169a2b370585e",
+   "kind": "string",
+   "text": "Automatic freezing of single apps"
+  },
+  "watch_reason_incognito": {
+   "hash": "ca97aecb63b522ba",
+   "kind": "string",
+   "text": "Incognito apps"
+  },
   "whats_new_text": {
    "hash": "c626ecfd2e66aba6",
    "kind": "string",
@@ -7880,6 +7900,16 @@
    "kind": "string",
    "text": "Set-up guide"
   },
+  "guide_goal_alone": {
+   "hash": "9086f6cec427eb9c",
+   "kind": "string",
+   "text": "On my own, without a guide"
+  },
+  "guide_goal_alone_desc": {
+   "hash": "433f7d1fd0dd19b0",
+   "kind": "string",
+   "text": "No steps and no reminders. Every feature is on the Plus tab."
+  },
   "guide_goal_change": {
    "hash": "a77a64d3926e4309",
    "kind": "string",
@@ -9559,9 +9589,9 @@
    "text": "Goes online only when you ask"
   },
   "guide_self_status_daily": {
-   "hash": "155b40ab5e9c568f",
+   "hash": "c0171a497d910ce5",
    "kind": "string",
-   "text": "Goes online once a day, for updates"
+   "text": "Goes online by itself, for updates"
   },
   "guide_self_status_filter": {
    "hash": "d7fb47b494bc1afa",
@@ -9594,14 +9624,14 @@
    "text": "Update check"
   },
   "guide_self_update_how_auto": {
-   "hash": "a4e9b87242db62d7",
+   "hash": "1e1501fcb70ac89c",
    "kind": "string",
-   "text": "Once a day, and when you tap Check for an update"
+   "text": "About four times a day, when you open Shelter, and when you tap Check now"
   },
   "guide_self_update_how_manual": {
-   "hash": "b57d0feb28834483",
+   "hash": "f5e41eeaf14ee6fb",
    "kind": "string",
-   "text": "Only when you tap Check for an update. Shelter asks GitHub for the newest version"
+   "text": "Only when you tap Check now. Shelter asks GitHub for the newest version"
   },
   "guide_self_why": {
    "hash": "dee03b00894bd77b",
@@ -9918,6 +9948,26 @@
    "kind": "string",
    "text": "New apps start with camera, microphone, location and contacts refused"
   },
+  "guide_step_tick": {
+   "hash": "f073b4ae5ed31e24",
+   "kind": "string",
+   "text": "Mark this step as done"
+  },
+  "guide_step_tick_desc": {
+   "hash": "4389a542376fcbe5",
+   "kind": "string",
+   "text": "Or skip it. It moves to \\\"Done\\\", where you can put it back"
+  },
+  "guide_step_ticked": {
+   "hash": "4fb5abb176f222f5",
+   "kind": "string",
+   "text": "You marked it as done"
+  },
+  "guide_step_ticked_text": {
+   "hash": "859e36032600ec48",
+   "kind": "string",
+   "text": "You marked this step as done yourself. Shelter changed no setting for it."
+  },
   "guide_step_trackers": {
    "hash": "c5ff8e32b6664a4e",
    "kind": "string",
@@ -9927,6 +9977,11 @@
    "hash": "e5b1d1673972b3da",
    "kind": "string",
    "text": "Which work apps carry analytics and ad kits"
+  },
+  "guide_step_untick": {
+   "hash": "81952a5a8ef99f91",
+   "kind": "string",
+   "text": "Put it back"
   },
   "guide_step_usage": {
    "hash": "3d2d03858847ed35",
@@ -13393,9 +13448,9 @@
    "text": "Filter lists, encrypted DNS and SafeSearch work through it"
   },
   "netx_intro": {
-   "hash": "310c8c065ad92754",
+   "hash": "e72dfa3fdd023458",
    "kind": "string",
-   "text": "More control over how work apps reach the internet. Everything here stays on this phone: Shelter only goes online when you tap a button that says so."
+   "text": "More control over how work apps reach the internet. Everything here stays on this phone: nothing on this page goes online until you tap something that says so."
   },
   "netx_kids_locked": {
    "hash": "a0b5ce3395600193",
@@ -19012,14 +19067,14 @@
    "text": "Apps unfrozen: %1$d."
   },
   "update_auto": {
-   "hash": "ad86934637ef2cb3",
+   "hash": "7b0b3c6aff108c53",
    "kind": "string",
-   "text": "Check once a day"
+   "text": "Tell me about new versions"
   },
   "update_auto_desc": {
-   "hash": "8a3a5f4a1c924b32",
+   "hash": "b2880f73f3ac42d8",
    "kind": "string",
-   "text": "A notification tells you when there is a new version. Off: Shelter only checks when you tap \\\"Check\\\"."
+   "text": "A notification tells you when there is a new version, and what is new in it. For this Shelter asks GitHub about four times a day and when you open it. Off: Shelter only checks when you tap \\\"Check now\\\"."
   },
   "update_auto_title": {
    "hash": "949ae7cc905290db",
@@ -19047,9 +19102,9 @@
    "text": "Checking…"
   },
   "update_confirm": {
-   "hash": "e172e9492f374c5f",
+   "hash": "be184637c0cedba5",
    "kind": "string",
-   "text": "Download %1$s from GitHub and install it? Android shows its install screen; confirm there. Shelter closes for a moment and comes back."
+   "text": "Download %1$s from GitHub and install it? Android shows its install screen; confirm there. Shelter closes for this; open it again afterwards."
   },
   "update_downloading": {
    "hash": "6cd6a9e350ece4aa",
@@ -19136,6 +19191,21 @@
    "kind": "string",
    "text": "Obtainium is not installed. Open its download page?"
   },
+  "update_offer_off": {
+   "hash": "18b4c793e66ffe3c",
+   "kind": "string",
+   "text": "Leave it off"
+  },
+  "update_offer_text": {
+   "hash": "dd11e66408e7530f",
+   "kind": "string",
+   "text": "From now on Shelter tells you when there is a new version, and what is new in it.\\n\\nFor this it asks GitHub about four times a day and when you open Shelter. GitHub sees your internet address, as every website does. Nothing about you or your apps is sent.\\n\\nYou can change this at any time: Plus tab, Updates."
+  },
+  "update_offer_title": {
+   "hash": "fd30eef89488a5d7",
+   "kind": "string",
+   "text": "News about new versions"
+  },
   "update_other": {
    "hash": "abd4b00ad99e9fcb",
    "kind": "string",
@@ -19147,9 +19217,9 @@
    "text": "Obtainium or the releases page"
   },
   "update_privacy": {
-   "hash": "29f4ce43a5ac60b4",
+   "hash": "88ee0cd86c174e16",
    "kind": "string",
-   "text": "The update check goes online only to github.com, and only when you tap \\\"Check\\\" or switched on the daily check. A download is installed only if it is signed by the same developer as the app you have."
+   "text": "The update check goes online only to github.com: when you tap \\\"Check now\\\" and, if \\\"Tell me about new versions\\\" is on, about four times a day and when you open Shelter. GitHub sees your internet address, as every website does. A download is installed only if it is signed by the same developer as the app you have."
   },
   "update_ready_title": {
    "hash": "b5a30ac0c2fe868b",
@@ -20503,6 +20573,11 @@
   }
  },
  "strings_ui_firstrun.xml": {
+  "guide_goal_alone_short": {
+   "hash": "da13e5b116c1ae8c",
+   "kind": "string",
+   "text": "No guide"
+  },
   "guide_goal_explore_short": {
    "hash": "b13a849113c7fed4",
    "kind": "string",

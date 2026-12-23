@@ -79,15 +79,12 @@ final class FirstRun {
     // The goal tiles. A choice opens the Plus tab and the goal's checklist, which sets the goal.
     static void chooseGoal(MainActivity a) {
         if (a == null || a.isFinishing() || a.isDestroyed()) return;
-        String[] goals = GuideGoalPage.GOALS;
-        CharSequence[] labels = new CharSequence[goals.length];
-        for (int i = 0; i < goals.length; i++) labels[i] = GuideGoalPage.goalTile(a, goals[i]);
-        PlusDialogs.tiles(a, R.drawable.ic_p_sparkle, R.color.cat_guide, a.getString(R.string.guide_goal_lead),
-                a.getString(R.string.welcome_goal_text), labels, -1, which -> {
+        GuideGoalPage.pickGoal(a, a.getString(R.string.guide_goal_lead), a.getString(R.string.welcome_goal_text), "",
+                goal -> {
                     if (a.isFinishing() || a.isDestroyed()) return;
                     a.showTab(2);
                     Bundle args = new Bundle();
-                    args.putString(GuideGoalPage.ARG_SET_GOAL, goals[which]);
+                    args.putString(GuideGoalPage.ARG_SET_GOAL, goal);
                     a.openPage(GOAL_PAGE, args);
                 });
     }

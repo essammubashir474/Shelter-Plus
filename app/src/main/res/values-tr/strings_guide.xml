@@ -469,7 +469,7 @@
     <string name="guide_self_intro">Shelter, telefonunuzda iş profili üzerinde çok yetkisi olan bir misafirdir. Burada neye sahip olduğunu ve internetle ne yaptığını görebilirsiniz.</string>
     <string name="guide_self_lead">Shelter telefonunuzda neler yapabilir ve ne zaman internete bağlanır.</string>
     <string name="guide_self_status_ask">Yalnızca siz isteyince bağlanır</string>
-    <string name="guide_self_status_daily">Güncellemeler için kendisi bağlanır</string>
+    <string name="guide_self_status_daily">Güncelleme için kendiliğinden bağlanır</string>
     <string name="guide_self_status_filter">Reklam filtresi ve güncelleme için bağlı</string>
     <string name="guide_self_online">İnternete bağlanma</string>
     <string name="guide_self_update">Güncelleme denetimi</string>
@@ -555,8 +555,8 @@
     <string name="guide_listeners_missing">Telefonunuzda iş uygulamaları için böyle bir ekran yok. Bunun yerine Shelter\'ın Bildirimler sayfası bu erişimi isteyebilir.</string>
     <string name="guide_self_status_filter_only">Yalnızca reklam filtresi için çevrimiçi</string>
     <string name="guide_self_last_check">Son kontrol: %1$s</string>
-    <string name="guide_self_update_how_auto">Günde yaklaşık dört kez, Shelter\'ı açtığınızda ve \"Güncellemeleri denetle\" düğmesine dokunduğunuzda</string>
-    <string name="guide_self_update_how_manual">Yalnızca \"Güncellemeleri denetle\" düğmesine dokunduğunuzda. Shelter en yeni sürümü GitHub\'a sorar</string>
+    <string name="guide_self_update_how_auto">Günde yaklaşık dört kez, Shelter\'ı açtığınızda ve \"Şimdi denetle\" düğmesine dokunduğunuzda</string>
+    <string name="guide_self_update_how_manual">Yalnızca \"Şimdi denetle\" düğmesine dokunduğunuzda. Shelter en yeni sürümü GitHub\'a sorar</string>
     <string name="guide_self_filter_counts">Kontrol edilen: %1$d, engellenen: %2$d</string>
     <string name="guide_self_filter_how">Açık. Shelter iş uygulamalarının hangi sitelere ulaşmaya çalıştığını kontrol eder ve reklamları ve izleyicileri engeller. Ağınızın kendi sunucusunu, yoksa Quad9\'u kullanır</string>
     <string name="guide_self_traffic_status">Kişisel: %1$s · İş: %2$s</string>

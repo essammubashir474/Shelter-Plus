@@ -462,8 +462,8 @@
     <string name="guide_self_online">連網</string>
     <string name="guide_self_update">檢查更新</string>
     <string name="guide_self_last_check">上次檢查：%1$s</string>
-    <string name="guide_self_update_how_auto">每天約四次、開啟 Shelter 時，以及你輕觸「檢查更新」時</string>
-    <string name="guide_self_update_how_manual">只在你輕觸「檢查更新」時。Shelter 會向 GitHub 查詢最新版本</string>
+    <string name="guide_self_update_how_auto">每天約四次、開啟 Shelter 時，以及你輕觸「立即檢查」時</string>
+    <string name="guide_self_update_how_manual">只在你輕觸「立即檢查」時。Shelter 會向 GitHub 查詢最新版本</string>
     <string name="guide_self_filter">廣告與追蹤器過濾器（工作資料夾）</string>
     <string name="guide_self_filter_short">廣告與追蹤器過濾器</string>
     <string name="guide_self_filter_counts">已檢查：%1$d，已封鎖：%2$d</string>

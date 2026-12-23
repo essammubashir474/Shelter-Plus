@@ -493,14 +493,14 @@
     <string name="guide_self_intro">Shelter es un invitado en tu teléfono con mucho poder sobre el perfil de trabajo. Esto es lo que tiene y lo que hace con internet.</string>
     <string name="guide_self_lead">Qué puede hacer Shelter en tu teléfono y cuándo se conecta a internet.</string>
     <string name="guide_self_status_ask">Solo se conecta cuando lo pides</string>
-    <string name="guide_self_status_daily">Se conecta solo para actualizaciones</string>
+    <string name="guide_self_status_daily">Se conecta por sí solo para actualizar</string>
     <string name="guide_self_status_filter">En línea: filtro y actualizaciones</string>
     <string name="guide_self_status_filter_only">Internet solo para el filtro de anuncios</string>
     <string name="guide_self_online">Conexiones a internet</string>
     <string name="guide_self_update">Comprobación de actualizaciones</string>
     <string name="guide_self_last_check">Última comprobación: %1$s</string>
-    <string name="guide_self_update_how_auto">Unas cuatro veces al día, al abrir Shelter y cuando tocas Buscar actualizaciones</string>
-    <string name="guide_self_update_how_manual">Solo cuando tocas Buscar actualizaciones. Shelter pregunta a GitHub por la versión más reciente</string>
+    <string name="guide_self_update_how_auto">Unas cuatro veces al día, al abrir Shelter y cuando tocas Buscar ahora</string>
+    <string name="guide_self_update_how_manual">Solo cuando tocas Buscar ahora. Shelter pregunta a GitHub por la versión más reciente</string>
     <string name="guide_self_filter">Filtro de anuncios y rastreadores (perfil de trabajo)</string>
     <string name="guide_self_filter_short">Filtro de anuncios</string>
     <string name="guide_self_filter_counts">Revisadas: %1$d, bloqueadas: %2$d</string>

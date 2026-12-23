@@ -71,7 +71,9 @@ final class GuideSelf {
             r.putLong("filterForwarded", log.getLong("allowedCount"));
             r.putLong("filterBlocked", log.getLong("blockedCount"));
         } else {
-            r.putLong("lastUpdateCheck", Plus.store().getLong(Updater.PREF_LAST_CHECK, 0));
+            // Also one that got no answer: it went online
+            r.putLong("lastUpdateCheck", Math.max(Plus.store().getLong(Updater.PREF_LAST_CHECK, 0),
+                    Plus.store().getLong(Updater.PREF_ONLINE, 0)));
             r.putBoolean("autoUpdate", Plus.store().getBoolean(Updater.PREF_AUTO, false));
         }
         // The history, after a fresh reading
@@ -189,7 +191,9 @@ final class GuideSelf {
     private static String reason(Context context, long from, long to) {
         ArrayList<String> why = new ArrayList<>();
         long check = Plus.store().getLong(Updater.PREF_LAST_CHECK, 0);
-        if (check > from && check <= to) why.add("update");
+        // A check GitHub did not answer, and the download of an update, went online too
+        long online = Plus.store().getLong(Updater.PREF_ONLINE, 0);
+        if (check > from && check <= to || online > from && online <= to) why.add("update");
         if (Utility.isProfileOwner(context) && Plus.store().getBoolean(DnsFilter.PREF_ON, false)) why.add("filter");
         return String.join(",", why);
     }

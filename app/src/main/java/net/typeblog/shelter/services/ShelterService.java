@@ -84,6 +84,12 @@ public class ShelterService extends Service {
                     return;
                 }
 
+                if (kill && mIsProfileOwner && AutomationService.isRunning()) {
+                    // The watcher is meant to keep running too: Android would only start it again,
+                    // blind to what happened in between
+                    return;
+                }
+
                 if (kill && !(mIsProfileOwner && FreezeService.hasPendingAppToFreeze())) {
                     // Just kill the entire process if this signal is received and the process has nothing to do
                     System.exit(0);

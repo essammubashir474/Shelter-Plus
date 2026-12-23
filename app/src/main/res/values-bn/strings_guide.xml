@@ -46,7 +46,7 @@
     <string name="guide_goal_explore">শুধু ঘুরে দেখছি</string>
     <string name="guide_goal_alone">নিজের মতো, গাইড ছাড়া</string>
     <string name="guide_goal_explore_desc">অফিস প্রোফাইল কী করতে পারে, দেখার জন্য প্রথম কয়েকটি ধাপ</string>
-    <string name="guide_goal_alone_desc">কোনো ধাপ নেই, কোনো মনে করানো নেই। সব ফিচার Plus ট্যাবে আছে।</string>
+    <string name="guide_goal_alone_desc">কোনো ধাপ নেই, কোনো রিমাইন্ডার নেই। সব ফিচার Plus ট্যাবে আছে।</string>
 
     <!-- একটি লক্ষ্যের চেকলিস্ট -->
     <string name="guide_goal_lead">অফিস প্রোফাইলটি কী কাজে ব্যবহার করবেন?</string>
@@ -481,8 +481,8 @@
     <string name="guide_self_online">অনলাইনে যাওয়া</string>
     <string name="guide_self_update">আপডেট পরীক্ষা</string>
     <string name="guide_self_last_check">শেষ পরীক্ষা: %1$s</string>
-    <string name="guide_self_update_how_auto">দিনে প্রায় চারবার, Shelter খুললে, আর যখন আপনি “আপডেট আছে কি না দেখুন”-এ ট্যাপ করেন</string>
-    <string name="guide_self_update_how_manual">শুধু যখন আপনি “আপডেট আছে কি না দেখুন”-এ ট্যাপ করেন। Shelter GitHub-এর কাছে সবচেয়ে নতুন সংস্করণ জানতে চায়</string>
+    <string name="guide_self_update_how_auto">দিনে প্রায় চারবার, Shelter খুললে, আর যখন আপনি “এখনই পরীক্ষা করুন”-এ ট্যাপ করেন</string>
+    <string name="guide_self_update_how_manual">শুধু যখন আপনি “এখনই পরীক্ষা করুন”-এ ট্যাপ করেন। Shelter GitHub-এর কাছে সবচেয়ে নতুন সংস্করণ জানতে চায়</string>
     <string name="guide_self_filter">বিজ্ঞাপন ও ট্র্যাকার ফিল্টার (অফিস প্রোফাইল)</string>
     <string name="guide_self_filter_short">বিজ্ঞাপন ও ট্র্যাকার ফিল্টার</string>
     <string name="guide_self_filter_counts">পরীক্ষা: %1$d, ব্লক: %2$d</string>

@@ -1,44 +1,88 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<!-- The top card of the Plus tab -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:layout_margin="6dp"
-    android:background="@drawable/hub_card_bg"
-    android:orientation="vertical"
-    android:padding="18dp">
-
-    <TextView
-        android:textAlignment="viewStart"
-        android:id="@+id/hub_header_title"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:textColor="@color/colorTextPrimary"
-        android:textSize="20sp"
-        android:textStyle="bold" />
-
-    <TextView
-        android:textAlignment="viewStart"
-        android:id="@+id/hub_header_status"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="4dp"
-        android:textColor="@color/colorTextSecondary"
-        android:textSize="14sp" />
-
-    <TextView
-        android:textAlignment="viewStart"
-        android:id="@+id/hub_header_tip"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="10dp"
-        android:textColor="@color/colorTextPrimary"
-        android:textSize="13sp"
-        android:visibility="gone" />
+    android:background="@drawable/hub_card_bg">
 
     <LinearLayout
-        android:id="@+id/hub_header_actions"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="12dp"
-        android:orientation="vertical" />
-</LinearLayout>
+        android:orientation="vertical"
+        android:padding="18dp">
+
+        <!-- Only the title stays clear of the round buttons: they end above the status line -->
+        <TextView
+            android:textAlignment="viewStart"
+            android:id="@+id/hub_header_title"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginEnd="134dp"
+            android:textColor="@color/colorTextPrimary"
+            android:textSize="20sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:textAlignment="viewStart"
+            android:id="@+id/hub_header_status"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:textColor="@color/colorTextSecondary"
+            android:textSize="14sp" />
+
+        <TextView
+            android:textAlignment="viewStart"
+            android:id="@+id/hub_header_tip"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:textColor="@color/colorTextPrimary"
+            android:textSize="13sp"
+            android:visibility="gone" />
+
+        <LinearLayout
+            android:id="@+id/hub_header_actions"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:orientation="vertical" />
+    </LinearLayout>
+
+    <!-- Who makes Shelter Plus, support, report a problem (HubFragment.bindLinks()). Laid over
+         the free corner, so the card keeps its height and nothing in it moves. Each button takes
+         taps on 48dp; the circle drawn in it is 36dp, 12dp from the card's edges. -->
+    <LinearLayout
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="top|end"
+        android:layout_marginTop="6dp"
+        android:layout_marginEnd="6dp"
+        android:orientation="horizontal">
+
+        <ImageView
+            android:id="@+id/hub_link_credits"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:contentDescription="@string/settings_fork"
+            android:padding="14dp"
+            android:src="@drawable/ic_p_sparkle" />
+
+        <ImageView
+            android:id="@+id/hub_link_donate"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:contentDescription="@string/settings_donate"
+            android:padding="14dp"
+            android:src="@drawable/ic_p_support" />
+
+        <ImageView
+            android:id="@+id/hub_link_report"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:contentDescription="@string/settings_bug_report"
+            android:padding="14dp"
+            android:src="@drawable/ic_p_bug" />
+    </LinearLayout>
+</FrameLayout>

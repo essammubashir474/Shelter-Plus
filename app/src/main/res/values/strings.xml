@@ -459,10 +459,10 @@ Tap OK, open the <b>Work</b> tab if the list has one, allow it for <b>Shelter</b
     <string name="watch_notification_title">Shelter is running in the background</string>
     <!-- %1$s: names of settings, separated by a dot in the middle of the line -->
     <string name="watch_notification_desc">Needed for: %1$s</string>
-    <!-- When the setting must not be named (Emergencies: anyone holding the phone can read this) -->
-    <string name="watch_notification_desc_other">One of your settings needs this.</string>
     <!-- Short name for the list in watch_notification_desc -->
     <string name="watch_reason_incognito">Incognito apps</string>
+    <!-- The same list: an app's own rule on its Manage page (manage_rule) -->
+    <string name="watch_reason_app_rules">Automatic freezing of single apps</string>
     <string name="automation_category_api">Other apps</string>
     <string name="automation_api">Let other apps control Shelter</string>
     <string name="automation_api_desc">MacroDroid, Tasker and similar apps can then freeze, unfreeze, launch and lock. Off by default: while it is on, any app on the phone can send these requests.</string>

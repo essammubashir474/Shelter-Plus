@@ -596,7 +596,7 @@
     <string name="update_available_desc">نیا کیا ہے دیکھنے اور انسٹال کرنے کے لیے ٹیپ کریں۔</string>
     <string name="update_auto_title">خودکار طور پر</string>
     <string name="update_auto">نئے ورژن کے بارے میں بتائیں</string>
-    <string name="update_auto_desc">نیا ورژن آنے پر ایک اطلاع آپ کو بتائے گی کہ اس میں نیا کیا ہے۔ اس کے لیے Shelter دن میں تقریباً چار بار اور اسے کھولنے پر GitHub سے پوچھتا ہے۔ بند ہو تو Shelter صرف تب جانچتا ہے جب آپ “اپ ڈیٹ کی جانچ کریں” پر ٹیپ کریں۔</string>
+    <string name="update_auto_desc">نیا ورژن آنے پر ایک اطلاع آپ کو بتائے گی کہ اس میں نیا کیا ہے۔ اس کے لیے Shelter دن میں تقریباً چار بار اور اسے کھولنے پر GitHub سے پوچھتا ہے۔ بند ہو تو Shelter صرف تب جانچتا ہے جب آپ “ابھی جانچیں” پر ٹیپ کریں۔</string>
     <string name="update_other">دوسرے طریقے</string>
     <string name="update_obtainium">Obtainium سے اپ ڈیٹس حاصل کریں</string>
     <string name="update_obtainium_desc">Obtainium ایک مفت ایپ ہے جو GitHub کی ایپس کو اپ ٹو ڈیٹ رکھتی ہے</string>
@@ -604,7 +604,7 @@
     <string name="update_obtainium_get">کھولیں</string>
     <string name="update_releases">تمام ریلیزز</string>
     <string name="update_releases_desc">اپنے براؤزر میں ریلیزز کا صفحہ کھولیں</string>
-    <string name="update_privacy">اپ ڈیٹ کی جانچ صرف github.com پر آن لائن جاتی ہے: جب آپ “اپ ڈیٹ کی جانچ کریں” پر ٹیپ کریں، اور اگر “نئے ورژن کے بارے میں بتائیں” آن ہو تو دن میں تقریباً چار بار اور Shelter کھولنے پر۔ ہر ویب سائٹ کی طرح GitHub کو آپ کا انٹرنیٹ ایڈریس نظر آتا ہے۔ ڈاؤن لوڈ صرف تب انسٹال ہوتا ہے جب اس پر اسی ڈویلپر کے دستخط ہوں جس کی ایپ آپ کے پاس ہے۔</string>
+    <string name="update_privacy">اپ ڈیٹ کی جانچ صرف github.com پر آن لائن جاتی ہے: جب آپ “ابھی جانچیں” پر ٹیپ کریں، اور اگر “نئے ورژن کے بارے میں بتائیں” آن ہو تو دن میں تقریباً چار بار اور Shelter کھولنے پر۔ ہر ویب سائٹ کی طرح GitHub کو آپ کا انٹرنیٹ ایڈریس نظر آتا ہے۔ ڈاؤن لوڈ صرف تب انسٹال ہوتا ہے جب اس پر اسی ڈویلپر کے دستخط ہوں جس کی ایپ آپ کے پاس ہے۔</string>
     <string name="update_offer_title">نئے ورژن کی خبر</string>
     <string name="update_offer_text">اب سے نیا ورژن آنے پر Shelter آپ کو بتائے گا کہ اس میں نیا کیا ہے۔\n\nاس کے لیے یہ دن میں تقریباً چار بار اور Shelter کھولنے پر GitHub سے پوچھتا ہے۔ ہر ویب سائٹ کی طرح GitHub کو آپ کا انٹرنیٹ ایڈریس نظر آتا ہے۔ آپ یا آپ کی ایپس کے بارے میں کچھ نہیں بھیجا جاتا۔\n\nآپ اسے کبھی بھی بدل سکتے ہیں: Plus ٹیب، اپ ڈیٹس۔</string>
     <string name="update_offer_off">بند ہی رہنے دیں</string>

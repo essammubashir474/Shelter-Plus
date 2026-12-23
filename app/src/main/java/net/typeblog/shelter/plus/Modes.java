@@ -231,6 +231,8 @@ public final class Modes {
         for (Mode m : modes) if (!m.id.equals(id)) kept.add(m);
         save(kept);
         if (id.equals(current())) Plus.store().setString(PREF_CURRENT, "");
+        // "During meetings" had this mode: off, as its page showed it anyway
+        if (id.equals(Plus.store().getString(Focus.PREF_CAL_MODE, ""))) Focus.setCalendarMode(context, "");
         // App settings the deleted mode changed go back to what they were
         AutoConfigs.applyModeFilters(context, find(current()));
         schedule(context);

@@ -40,9 +40,16 @@ public class AutomationService extends Service {
     // How far back the first look goes, to learn what is on screen right now
     private static final long FIRST_LOOK_BACK = 2 * 3600 * 1000L;
 
-    // Freezing by the screen or by leaving an app (Auto Freeze and rules)
-    public static boolean wantsFreezing() {
-        return wantsScreenRule() || FreezeAutomation.watchesClosing();
+    private static volatile boolean sRunning = false;
+
+    // Runs in this process now: it must not be ended when Shelter's screens close
+    // (ShelterService). Android started the service again each time, with a new notification.
+    public static boolean isRunning() {
+        return sRunning;
+    }
+
+    private static boolean wanted() {
+        return wantsScreenRule() || FreezeAutomation.watchesClosing() || net.typeblog.shelter.plus.Watch.wanted();
     }
 
     private static boolean wantsScreenRule() {
@@ -53,7 +60,7 @@ public class AutomationService extends Service {
     public static void sync(Context context) {
         try {
             if (!Utility.isProfileOwner(context)) return;
-            boolean wanted = wantsFreezing() || net.typeblog.shelter.plus.Watch.wanted();
+            boolean wanted = wanted();
             Intent intent = new Intent(context, AutomationService.class);
             if (!wantsScreenRule()) FreezeAutomation.cancelScreenOff(context);
             if (!wanted) {
@@ -256,27 +263,26 @@ public class AutomationService extends Service {
     // later let the user swipe it away, and it must not come back for nothing
     private String mSaid = null;
 
-    // The settings that need this service, by the names the user knows them by. Only automatic
-    // freezing: its own text. Anything else said "Automatic freezing is on" too, although
-    // nothing was set there (GitHub issue 1).
+    // Title and text: the settings that need this service, by the names the user knows them by.
+    // "Automatic freezing is on" was said for all of them once, also when nothing was set there
+    // (GitHub issue 1). It is right when only that is on, and it stays for what must not be named
+    // (FeatSafety.watcherReasons): a sentence of its own would give that away.
     private String[] notificationTexts() {
         java.util.List<Integer> reasons = net.typeblog.shelter.plus.Watch.reasons();
-        if (wantsFreezing()) {
-            if (reasons.isEmpty()) {
-                return new String[]{getString(R.string.automation_notification_title),
-                        getString(R.string.automation_notification_desc)};
-            }
-            reasons.add(0, R.string.hub_automation_short);
+        if (FreezeAutomation.anyAppRule()) reasons.add(0, R.string.watch_reason_app_rules);
+        boolean freezing = wantsScreenRule() || FreezeAutomation.closesAll();
+        if (reasons.isEmpty()) {
+            return new String[]{getString(R.string.automation_notification_title),
+                    getString(R.string.automation_notification_desc)};
         }
+        if (freezing) reasons.add(0, R.string.hub_automation_short);
         StringBuilder names = new StringBuilder();
         for (int title : reasons) {
             if (names.length() > 0) names.append(" · ");
             names.append(getString(title));
         }
-        // No name: the setting must not be named (FeatSafety.watcherReasons)
-        return new String[]{getString(R.string.watch_notification_title), names.length() == 0
-                ? getString(R.string.watch_notification_desc_other)
-                : getString(R.string.watch_notification_desc, names.toString())};
+        return new String[]{getString(R.string.watch_notification_title),
+                getString(R.string.watch_notification_desc, names.toString())};
     }
 
     private android.app.Notification notification(String[] texts) {
@@ -295,9 +301,17 @@ public class AutomationService extends Service {
         }
     }
 
+    // The phone's language changed (Shelter's own: ServiceCommands.SET_APP_LOCALES)
+    @Override
+    public void onConfigurationChanged(android.content.res.Configuration newConfig) {
+        super.onConfigurationChanged(newConfig);
+        renewNotification();
+    }
+
     @Override
     public void onCreate() {
         super.onCreate();
+        sRunning = true;
         android.app.Notification notification = notification(notificationTexts());
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE) {
             startForeground(NOTIFICATION_ID, notification, ServiceInfo.FOREGROUND_SERVICE_TYPE_SYSTEM_EXEMPTED);
@@ -319,6 +333,13 @@ public class AutomationService extends Service {
 
     @Override
     public int onStartCommand(Intent intent, int flags, int startId) {
+        // Switched off again before this start got here, or Android started the service again by
+        // itself for a setting that is gone: nothing to do, and no notification to renew
+        if (!wanted()) {
+            // (Not when a newer start is already on its way)
+            stopSelf(startId);
+            return START_NOT_STICKY;
+        }
         // Settings may have changed
         renewNotification();
         schedulePoll();
@@ -364,6 +385,13 @@ public class AutomationService extends Service {
     @Override
     public void onDestroy() {
         super.onDestroy();
+        sRunning = false;
+        try {
+            // One renewed at the last moment would stay
+            getSystemService(android.app.NotificationManager.class).cancel(NOTIFICATION_ID);
+        } catch (RuntimeException e) {
+            // Gone already
+        }
         mHandler.removeCallbacks(mPoll);
         stopSlowTick();
         net.typeblog.shelter.plus.Watch.stopPackageWatch();

@@ -584,7 +584,7 @@
     <string name="update_whats_new">Yenilikler</string>
     <string name="update_error">Denetlenemedi: %1$s</string>
     <string name="update_no_apk">Bu sürümde henüz bir uygulama dosyası yok. Daha sonra yeniden deneyin.</string>
-    <string name="update_confirm">%1$s sürümü GitHub\'dan indirilip yüklensin mi? Android kendi yükleme ekranını gösterir; orada onaylayın. Shelter bunun için kapanır; sonra yeniden açın.</string>
+    <string name="update_confirm">GitHub\'dan %1$s indirilip yüklensin mi? Android kendi yükleme ekranını gösterir; orada onaylayın. Shelter bunun için kapanır; sonra yeniden açın.</string>
     <string name="update_install">İndir ve yükle</string>
     <string name="update_downloading">İndiriliyor…</string>
     <string name="update_installing">Android\'in yükleyicisine aktarılıyor…</string>
@@ -598,7 +598,7 @@
     <string name="update_available_desc">Yenilikleri görmek ve yüklemek için dokunun.</string>
     <string name="update_auto_title">Otomatik</string>
     <string name="update_auto">Yeni sürümleri bana bildir</string>
-    <string name="update_auto_desc">Yeni bir sürüm çıktığında ve içinde ne olduğu bir bildirimle haber verilir. Shelter bunun için günde yaklaşık dört kez ve onu açtığınızda GitHub\'a sorar. Kapalıysa Shelter yalnızca \"Güncellemeleri denetle\" seçeneğine dokunduğunuzda denetler.</string>
+    <string name="update_auto_desc">Yeni bir sürüm çıktığında bir bildirim size haber verir ve yenilikleri gösterir. Shelter bunun için günde yaklaşık dört kez ve onu açtığınızda GitHub\'a sorar. Kapalıysa Shelter yalnızca \"Şimdi denetle\" seçeneğine dokunduğunuzda denetler.</string>
     <string name="update_other">Diğer yollar</string>
     <string name="update_obtainium">Güncellemeleri Obtainium ile alın</string>
     <string name="update_obtainium_desc">Obtainium, GitHub\'daki uygulamaları güncel tutan ücretsiz bir uygulamadır</string>
@@ -606,9 +606,9 @@
     <string name="update_obtainium_get">Aç</string>
     <string name="update_releases">Tüm sürümler</string>
     <string name="update_releases_desc">Sürümler sayfasını tarayıcınızda açar</string>
-    <string name="update_privacy">Güncelleme denetimi internette yalnızca github.com adresine bağlanır: \"Güncellemeleri denetle\" seçeneğine dokunduğunuzda ve \"Yeni sürümleri bana bildir\" açıksa günde yaklaşık dört kez ve Shelter\'ı açtığınızda. GitHub, her web sitesi gibi internet adresinizi görür. İndirilen bir dosya yalnızca sizdeki uygulamayla aynı geliştirici tarafından imzalanmışsa yüklenir.</string>
+    <string name="update_privacy">Güncelleme denetimi internette yalnızca github.com adresine bağlanır: \"Şimdi denetle\" seçeneğine dokunduğunuzda ve \"Yeni sürümleri bana bildir\" açıksa günde yaklaşık dört kez ve Shelter\'ı açtığınızda. GitHub, her web sitesi gibi internet adresinizi görür. İndirilen bir dosya yalnızca sizdeki uygulamayla aynı geliştirici tarafından imzalanmışsa yüklenir.</string>
     <string name="update_offer_title">Yeni sürüm haberleri</string>
-    <string name="update_offer_text">Shelter artık yeni bir sürüm çıktığında size haber verir ve içinde ne olduğunu söyler.\n\nBunun için günde yaklaşık dört kez ve Shelter\'ı açtığınızda GitHub\'a sorar. GitHub, her web sitesi gibi internet adresinizi görür. Sizinle veya uygulamalarınızla ilgili hiçbir şey gönderilmez.\n\nBunu istediğiniz zaman değiştirebilirsiniz: Plus sekmesi, Güncellemeler.</string>
+    <string name="update_offer_text">Shelter artık yeni bir sürüm çıktığında size haber verir ve içindeki yenilikleri söyler.\n\nBunun için günde yaklaşık dört kez ve Shelter\'ı açtığınızda GitHub\'a sorar. GitHub, her web sitesi gibi internet adresinizi görür. Sizinle veya uygulamalarınızla ilgili hiçbir şey gönderilmez.\n\nBunu istediğiniz zaman değiştirebilirsiniz: Plus sekmesi, Güncellemeler.</string>
     <string name="update_offer_off">Kapalı kalsın</string>
 
     <!-- Crash report -->

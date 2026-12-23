@@ -615,7 +615,7 @@
     <string name="update_available_desc">Ketuk untuk melihat yang baru dan memasangnya.</string>
     <string name="update_auto_title">Otomatis</string>
     <string name="update_auto">Beri tahu saya tentang versi baru</string>
-    <string name="update_auto_desc">Notifikasi memberi tahu Anda saat ada versi baru dan apa yang baru di dalamnya. Untuk itu Shelter bertanya ke GitHub sekitar empat kali sehari dan saat Anda membukanya. Jika nonaktif, Shelter hanya memeriksa saat Anda mengetuk \"Periksa\".</string>
+    <string name="update_auto_desc">Notifikasi memberi tahu Anda saat ada versi baru dan apa yang baru di dalamnya. Untuk itu Shelter bertanya ke GitHub sekitar empat kali sehari dan saat Anda membukanya. Jika nonaktif, Shelter hanya memeriksa saat Anda mengetuk \"Cek sekarang\".</string>
     <string name="update_other">Cara lain</string>
     <string name="update_other_status">Obtainium atau halaman rilis</string>
     <string name="update_obtainium">Dapatkan pembaruan dengan Obtainium</string>
@@ -624,7 +624,7 @@
     <string name="update_obtainium_get">Buka</string>
     <string name="update_releases">Semua rilis</string>
     <string name="update_releases_desc">Buka halaman rilis di browser Anda</string>
-    <string name="update_privacy">Pemeriksaan pembaruan hanya online ke github.com: saat Anda mengetuk \"Periksa\" dan, jika \"Beri tahu saya tentang versi baru\" aktif, sekitar empat kali sehari dan saat Anda membuka Shelter. GitHub melihat alamat internet Anda, seperti setiap situs web. Unduhan hanya dipasang jika ditandatangani oleh pengembang yang sama dengan aplikasi yang Anda punya.</string>
+    <string name="update_privacy">Pemeriksaan pembaruan hanya online ke github.com: saat Anda mengetuk \"Cek sekarang\" dan, jika \"Beri tahu saya tentang versi baru\" aktif, sekitar empat kali sehari dan saat Anda membuka Shelter. GitHub melihat alamat internet Anda, seperti setiap situs web. Unduhan hanya dipasang jika ditandatangani oleh pengembang yang sama dengan aplikasi yang Anda punya.</string>
     <string name="update_offer_title">Kabar tentang versi baru</string>
     <string name="update_offer_text">Mulai sekarang Shelter memberi tahu Anda saat ada versi baru dan apa yang baru di dalamnya.\n\nUntuk itu Shelter bertanya ke GitHub sekitar empat kali sehari dan saat Anda membuka Shelter. GitHub melihat alamat internet Anda, seperti setiap situs web. Tidak ada apa pun tentang Anda atau aplikasi Anda yang dikirim.\n\nAnda bisa mengubahnya kapan saja: tab Plus, Pembaruan.</string>
     <string name="update_offer_off">Biarkan nonaktif</string>

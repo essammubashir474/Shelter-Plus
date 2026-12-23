@@ -6,7 +6,7 @@ How to send a command, read the answer and listen to events is explained in [the
 
 Commands named `plus.guide.*` run in the work profile; `main.guide.*` run on the personal side.
 
-These arguments always stay text, even when they look like a number or like true/false: `pack`, `goal`, `screen` and `result` (this group), and `package`, `country`, `home` and `note` (every command).
+These arguments always stay text, even when they look like a number or like true/false: `pack`, `goal`, `step`, `screen` and `result` (this group), and `package`, `country`, `home` and `note` (every command).
 
 | Access | Meaning |
 |---|---|
@@ -215,7 +215,7 @@ adb shell am start -a net.typeblog.shelter.api.COMMAND -n net.typeblog.shelter/.
 
 #### `plus.guide.goalSet`
 
-Say what the profile is for. For `untrusted` and `privacy` this also switches on "strict start" (new apps start with camera, microphone, location and contacts refused) if it was off. Changing the goal undoes nothing.
+Say what the profile is for. For `untrusted` and `privacy` this also switches on "strict start" (new apps start with camera, microphone, location and contacts refused) if it was off and you have not marked that step as done yourself. Changing the goal undoes nothing.
 
 | Argument | Type | Required | Meaning |
 |---|---|---|---|
@@ -248,7 +248,7 @@ Mark a step of the set-up guide as done (or skip it), or put it back on the list
 | Argument | Type | Required | Meaning |
 |---|---|---|---|
 | `step` | text | yes | `dual`, `codes`, `keyboard`, `passwords`, `notify`, `battery`, `apps`, `quarantine`, `strict`, `usage`, `kids`, `limits`, `lock`, `modes`, `filter`, `permissions` or `freeze`. |
-| `done` | switch | no | `true` (the default) marks it as done, `false` puts it back. |
+| `done` | boolean | no | `true` (the default) marks it as done, `false` puts it back. |
 
 **Returns:** everything `plus.guide.goal` returns.
 **Access:** normal.

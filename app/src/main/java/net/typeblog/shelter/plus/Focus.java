@@ -671,6 +671,13 @@ public final class Focus {
         return false;
     }
 
+    // "During meetings" is on, with a mode that still exists. (Up to 2.1.1 deleting the mode left
+    // its id here, and the work profile was watched for nothing.)
+    static boolean calendarModeOn() {
+        String id = Plus.store().getString(PREF_CAL_MODE, "");
+        return !id.isEmpty() && Modes.find(id) != null;
+    }
+
     static Bundle setCalendarMode(Context context, String modeId) {
         Plus.store().setString(PREF_CAL_MODE, modeId == null ? "" : modeId);
         if (modeId != null && !modeId.isEmpty()) {

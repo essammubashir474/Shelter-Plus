@@ -553,8 +553,8 @@
     <string name="guide_listeners_missing">آپ کے فون میں دفتری ایپس کے لیے ایسی کوئی اسکرین نہیں۔ اس کی جگہ Shelter کا اطلاعات والا صفحہ یہ رسائی مانگ سکتا ہے۔</string>
     <string name="guide_self_status_filter_only">صرف اشتہار فلٹر کے لیے آن لائن</string>
     <string name="guide_self_last_check">آخری جانچ: %1$s</string>
-    <string name="guide_self_update_how_auto">دن میں تقریباً چار بار، Shelter کھولنے پر، اور جب آپ “اپ ڈیٹ کی جانچ کریں” پر ٹیپ کریں</string>
-    <string name="guide_self_update_how_manual">صرف جب آپ “اپ ڈیٹ کی جانچ کریں” پر ٹیپ کریں۔ پھر Shelter نیا ترین ورژن GitHub سے پوچھتا ہے</string>
+    <string name="guide_self_update_how_auto">دن میں تقریباً چار بار، Shelter کھولنے پر، اور جب آپ “ابھی جانچیں” پر ٹیپ کریں</string>
+    <string name="guide_self_update_how_manual">صرف جب آپ “ابھی جانچیں” پر ٹیپ کریں۔ پھر Shelter نیا ترین ورژن GitHub سے پوچھتا ہے</string>
     <string name="guide_self_filter_counts">جانچی گئیں: %1$d، بلاک: %2$d</string>
     <string name="guide_self_filter_how">آن۔ Shelter دیکھتا ہے کہ دفتری ایپس کن ویب سائٹس تک پہنچنا چاہتی ہیں اور اشتہارات اور ٹریکرز بلاک کرتا ہے۔ یہ آپ کے نیٹ ورک کا اپنا سرور استعمال کرتا ہے، یا اگر وہ نہ ہو تو Quad9</string>
     <string name="guide_self_traffic_status">ذاتی: %1$s · دفتری: %2$s</string>

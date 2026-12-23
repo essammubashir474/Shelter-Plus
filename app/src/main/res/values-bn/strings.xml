@@ -425,8 +425,8 @@
     <string name="automation_notification_desc">“অটো ফ্রিজ ও নিয়ম”-এ যেমন সেট করা আছে, সেই অনুযায়ী Shelter স্ক্রিন বন্ধ হওয়া বা কোনো অফিস অ্যাপ ছেড়ে যাওয়ার দিকে নজর রাখছে।</string>
     <string name="watch_notification_title">Shelter ব্যাকগ্রাউন্ডে চলছে</string>
     <string name="watch_notification_desc">যার জন্য দরকার: %1$s</string>
-    <string name="watch_notification_desc_other">আপনার একটি সেটিংসের জন্য এটি দরকার।</string>
     <string name="watch_reason_incognito">ইনকগনিটো অ্যাপ</string>
+    <string name="watch_reason_app_rules">আলাদা অ্যাপের স্বয়ংক্রিয় ফ্রিজ</string>
     <string name="automation_category_api">অন্য অ্যাপ</string>
     <string name="automation_api">অন্য অ্যাপকে Shelter নিয়ন্ত্রণ করতে দিন</string>
     <string name="automation_api_desc">তখন MacroDroid, Tasker ও এমন অ্যাপ ফ্রিজ, আনফ্রিজ, খোলা ও লক করতে পারবে। ডিফল্টভাবে বন্ধ: চালু থাকলে ফোনের যেকোনো অ্যাপ এই অনুরোধ পাঠাতে পারে।</string>

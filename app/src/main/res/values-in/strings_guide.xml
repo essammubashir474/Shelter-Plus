@@ -455,14 +455,14 @@
     <string name="guide_self_intro">Shelter adalah tamu di ponsel Anda dengan banyak kuasa atas profil kerja. Inilah yang dipegangnya, dan apa yang dilakukannya dengan internet.</string>
     <string name="guide_self_lead">Apa yang bisa dilakukan Shelter di ponsel Anda, dan kapan ia online.</string>
     <string name="guide_self_status_ask">Online hanya saat Anda meminta</string>
-    <string name="guide_self_status_daily">Online sendiri untuk pembaruan</string>
+    <string name="guide_self_status_daily">Online otomatis untuk pembaruan</string>
     <string name="guide_self_status_filter">Online untuk filter iklan dan pembaruan</string>
     <string name="guide_self_status_filter_only">Online hanya untuk filter iklan</string>
     <string name="guide_self_online">Saat online</string>
     <string name="guide_self_update">Cek pembaruan</string>
     <string name="guide_self_last_check">Cek terakhir: %1$s</string>
-    <string name="guide_self_update_how_auto">Sekitar empat kali sehari, saat Anda membuka Shelter, dan saat Anda mengetuk Periksa pembaruan</string>
-    <string name="guide_self_update_how_manual">Hanya saat Anda mengetuk Periksa pembaruan. Shelter menanyakan versi terbaru ke GitHub</string>
+    <string name="guide_self_update_how_auto">Sekitar empat kali sehari, saat Anda membuka Shelter, dan saat Anda mengetuk Cek sekarang</string>
+    <string name="guide_self_update_how_manual">Hanya saat Anda mengetuk Cek sekarang. Shelter menanyakan versi terbaru ke GitHub</string>
     <string name="guide_self_filter">Filter iklan dan pelacak (profil kerja)</string>
     <string name="guide_self_filter_short">Filter iklan dan pelacak</string>
     <string name="guide_self_filter_counts">Diperiksa: %1$d, diblokir: %2$d</string>

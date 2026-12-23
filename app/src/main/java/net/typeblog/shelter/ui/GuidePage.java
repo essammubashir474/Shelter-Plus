@@ -79,7 +79,9 @@ public class GuidePage extends PlusPage {
             hero.status(progress[1] == 0 ? name
                             : TextUtils.concat(name, " · ", getString(R.string.plus_step_left, progress[0], progress[1])),
                     progress[1] > 0 && progress[0] >= progress[1] ? HeroPreference.TONE_GOOD : HeroPreference.TONE_NORMAL)
-                    .button(getString(R.string.guide_hero_continue), openGoal);
+                    // "No guide" has nothing to continue
+                    .button(getString("none".equals(current) ? R.string.guide_hero_choose : R.string.guide_hero_continue),
+                            openGoal);
             if (progress[1] > 0) hero.progress(progress[0], progress[1]);
         }
 

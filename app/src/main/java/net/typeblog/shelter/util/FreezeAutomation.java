@@ -157,7 +157,18 @@ public class FreezeAutomation {
 
     // Does anything need the watcher that notices apps being left?
     public static boolean watchesClosing() {
-        return storage().getInt(PREF_CLOSE_MINUTES, -1) >= 0 || !packagesWithOwnDelay().isEmpty();
+        return closesAll() || anyAppRule();
+    }
+
+    // "Freeze after leaving an app" on the page Auto Freeze and rules
+    public static boolean closesAll() {
+        return storage().getInt(PREF_CLOSE_MINUTES, -1) >= 0;
+    }
+
+    // A single app has a time of its own after which it is frozen (its Manage page, "Wall the app
+    // off", the template for new apps)
+    public static boolean anyAppRule() {
+        return !packagesWithOwnDelay().isEmpty();
     }
 
     // Returns how many apps changed state

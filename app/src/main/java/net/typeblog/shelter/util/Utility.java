@@ -840,6 +840,7 @@ public class Utility {
                 .setTicker(ticker)
                 .setContentTitle(title)
                 .setContentText(desc)
+                .setStyle(new Notification.BigTextStyle().bigText(desc))
                 .setSmallIcon(icon)
                 .setPriority(important ? Notification.PRIORITY_MAX : Notification.PRIORITY_MIN)
                 .build();

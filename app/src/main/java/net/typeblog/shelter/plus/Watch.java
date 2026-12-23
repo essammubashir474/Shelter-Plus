@@ -37,7 +37,7 @@ public final class Watch {
         return !Plus.getSet(Quarantine.PREF_INCOGNITO).isEmpty()
                 || !Plus.getSet(Quarantine.PREF_FG_NET).isEmpty()
                 || !Focus.limits().isEmpty()
-                || !Plus.store().getString(Focus.PREF_CAL_MODE, "").isEmpty()
+                || Focus.calendarModeOn()
                 || Shake.enabled()
                 || Rules.anyInWork()
                 || watchesNewApps()
@@ -53,8 +53,9 @@ public final class Watch {
         if (!Plus.getSet(Quarantine.PREF_DENIED_GROUPS).isEmpty()) r.add(net.typeblog.shelter.R.string.quarantine_switches);
         if (!Plus.getSet(Quarantine.PREF_INCOGNITO).isEmpty()) r.add(net.typeblog.shelter.R.string.watch_reason_incognito);
         if (!Plus.getSet(Quarantine.PREF_FG_NET).isEmpty()) r.add(net.typeblog.shelter.R.string.quarantine_fg_net_short);
-        if (!Focus.limits().isEmpty()) r.add(net.typeblog.shelter.R.string.focus_limits);
-        if (!Plus.store().getString(Focus.PREF_CAL_MODE, "").isEmpty()) r.add(net.typeblog.shelter.R.string.focus_calendar);
+        // (Limits in opens per day: FeatLife names them)
+        if (!Focus.minuteLimits().isEmpty()) r.add(net.typeblog.shelter.R.string.focus_limits);
+        if (Focus.calendarModeOn()) r.add(net.typeblog.shelter.R.string.focus_calendar);
         if (Shake.enabled()) r.add(net.typeblog.shelter.R.string.look_shake);
         if (Rules.anyInWork()) r.add(net.typeblog.shelter.R.string.rules_title);
         Features.watcherReasons(r);
@@ -83,7 +84,7 @@ public final class Watch {
         return !Plus.getSet(Quarantine.PREF_INCOGNITO).isEmpty()
                 || !Plus.getSet(Quarantine.PREF_FG_NET).isEmpty()
                 || !Focus.limits().isEmpty()
-                || !Plus.store().getString(Focus.PREF_CAL_MODE, "").isEmpty()
+                || Focus.calendarModeOn()
                 || Features.wantsForeground();
     }
 

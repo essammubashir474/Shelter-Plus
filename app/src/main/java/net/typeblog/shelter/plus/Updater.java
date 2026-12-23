@@ -44,12 +44,15 @@ public final class Updater {
     static final String PREF_LAST_CHECK = "plus_update_last_check";
     // When the last check by itself started, whether it worked or not
     static final String PREF_LAST_TRY = "plus_update_last_try";
+    // When the updater last went online, for whatever reason (GuideSelf's history)
+    static final String PREF_ONLINE = "plus_update_online";
     // The newest release GitHub named, as JSON (see known())
     static final String PREF_LATEST = "plus_update_latest";
-    // Release tags: looked at on the Updates page, told in a notification, told in a window when
-    // Shelter was opened, and "Not now" on the Plus tab's card
+    // Release tags: looked at on the Updates page, told in a notification, told to automation
+    // apps, told in a window when Shelter was opened, and "Not now" on the Plus tab's card
     public static final String PREF_SEEN = "plus_update_seen";
-    static final String PREF_NOTIFIED = "plus_update_notified";
+    public static final String PREF_NOTIFIED = "plus_update_notified";
+    static final String PREF_EVENT = "plus_update_event";
     public static final String PREF_OFFERED = "plus_update_offered";
     public static final String PREF_CARD_HIDDEN = "plus_update_card_hidden";
     static final String ACTION_CHECK = "net.typeblog.shelter.plus.UPDATE_CHECK";
@@ -152,6 +155,7 @@ public final class Updater {
 
     // Network: call from a background thread
     public static Release fetchLatest() throws Exception {
+        Plus.store().setLong(PREF_ONLINE, System.currentTimeMillis());
         HttpURLConnection c = (HttpURLConnection) new URL(API).openConnection();
         c.setRequestProperty("Accept", "application/vnd.github+json");
         c.setRequestProperty("User-Agent", "Shelter-Plus-Updater");
@@ -169,8 +173,9 @@ public final class Updater {
             JSONObject o = new JSONObject(new String(b.toByteArray(), java.nio.charset.StandardCharsets.UTF_8));
             Release r = new Release();
             r.tag = o.optString("tag_name");
-            r.name = o.optString("name", r.tag);
-            r.notes = o.optString("body", "");
+            // A release without a name or text has null there, which optString turns into "null"
+            r.name = o.isNull("name") ? r.tag : o.optString("name", r.tag);
+            r.notes = o.isNull("body") ? "" : o.optString("body", "");
             JSONArray assets = o.optJSONArray("assets");
             if (assets != null) {
                 for (int i = 0; i < assets.length(); i++) {
@@ -199,6 +204,7 @@ public final class Updater {
         if (r.apkUrl == null || !r.apkUrl.startsWith("https://github.com/" + REPO + "/")) {
             throw new SecurityException("Unexpected download address");
         }
+        Plus.store().setLong(PREF_ONLINE, System.currentTimeMillis());
         File dir = new File(context.getCacheDir(), "update");
         //noinspection ResultOfMethodCallIgnored
         dir.mkdirs();
@@ -278,7 +284,7 @@ public final class Updater {
                 // Android 10 and later quietly ignore a screen opened from the background (no
                 // error to catch), so the notification to tap is always there; the screen is
                 // tried as well, for when Shelter is still in front
-                PlusNotify.post(context, PlusNotify.ID_UPDATE, context.getString(R.string.update_ready_title),
+                PlusNotify.post(context, PlusNotify.ID_UPDATE_INSTALL, context.getString(R.string.update_ready_title),
                         context.getString(R.string.update_tap_to_install), PendingIntent.getActivity(context, 1, confirm,
                                 PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE));
                 try {
@@ -289,9 +295,9 @@ public final class Updater {
             }
         } else if (status == PackageInstaller.STATUS_SUCCESS) {
             // Done: the "tap to install" notification has nothing left to do
-            PlusNotify.cancel(context, PlusNotify.ID_UPDATE);
+            PlusNotify.cancel(context, PlusNotify.ID_UPDATE_INSTALL);
         } else {
-            PlusNotify.post(context, PlusNotify.ID_UPDATE, context.getString(R.string.update_failed_title),
+            PlusNotify.post(context, PlusNotify.ID_UPDATE_INSTALL, context.getString(R.string.update_failed_title),
                     String.valueOf(intent.getStringExtra(PackageInstaller.EXTRA_STATUS_MESSAGE)), null);
         }
     }
@@ -336,8 +342,11 @@ public final class Updater {
     // After a restart or an update of Shelter (personal profile)
     static void onStart(Context context) {
         schedule(context);
-        // Just updated: the news about this version is old
-        if (known(context) == null) PlusNotify.cancel(context, PlusNotify.ID_UPDATE);
+        // Just updated: the news about this version is old, and so is "tap to install"
+        if (known(context) == null) {
+            PlusNotify.cancel(context, PlusNotify.ID_UPDATE);
+            PlusNotify.cancel(context, PlusNotify.ID_UPDATE_INSTALL);
+        }
     }
 
     // Shelter was opened
@@ -346,6 +355,10 @@ public final class Updater {
         long now = System.currentTimeMillis();
         if (dueOnOpen(now, Plus.store().getLong(PREF_LAST_CHECK, 0), Plus.store().getLong(PREF_LAST_TRY, 0))) {
             checkNow(context, null);
+        } else {
+            // A force stop takes the alarm away; its time follows from the last check, so setting
+            // it again does not push it back
+            schedule(context);
         }
     }
 
@@ -395,12 +408,20 @@ public final class Updater {
         }, "UpdateCheck").start();
     }
 
-    // A notification and the event update_available, once for each version
+    // The event update_available and a notification, each once for each version
     private static void tell(Context app, Release r) {
         // Switched off meanwhile, no newer version, or its file is not there yet
-        if (!auto() || known(app) == null) return;
-        if (r.tag.equals(Plus.store().getString(PREF_SEEN, ""))
-                || r.tag.equals(Plus.store().getString(PREF_NOTIFIED, ""))) return;
+        if (!auto() || known(app) == null || told(r, PREF_SEEN)) return;
+        if (!told(r, PREF_EVENT)) {
+            Plus.store().setString(PREF_EVENT, r.tag);
+            android.os.Bundle ev = new android.os.Bundle();
+            ev.putString("version", r.tag);
+            Api.emit(app, "update_available", ev);
+        }
+        // Not marked as told while Android would not show it: then a window says it when Shelter
+        // is opened (ui/UpdateNews), or a later check once notifications are allowed
+        if (told(r, PREF_NOTIFIED) || told(r, PREF_OFFERED) || told(r, PREF_CARD_HIDDEN)
+                || !PlusNotify.allowed(app)) return;
         Plus.store().setString(PREF_NOTIFIED, r.tag);
         // Shelter's own language, also while no screen is open
         Context context = net.typeblog.shelter.util.AppLocales.appContext(app);
@@ -411,18 +432,19 @@ public final class Updater {
         PlusNotify.post(context, PlusNotify.ID_UPDATE, context.getString(R.string.update_available_title, r.tag),
                 summary.isEmpty() ? tap : summary + "\n\n" + tap, PendingIntent.getActivity(app, 2, open,
                         PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE));
-        android.os.Bundle ev = new android.os.Bundle();
-        ev.putString("version", r.tag);
-        Api.emit(app, "update_available", ev);
     }
 
-    // The user is looking at this version: nothing more to tell about it
+    // Is this release the one noted there (one of the PREF_ keys for release tags)?
+    public static boolean told(Release r, String pref) {
+        return r.tag.equals(Plus.store().getString(pref, ""));
+    }
+
+    // The user is looking at this version: nothing more to tell about it. (Not one whose file is
+    // still missing: that one is told about once it can be installed.)
     public static void seen(Context context, Release r) {
-        if (r == null || r.tag == null) return;
+        if (r == null || r.tag == null || r.apkUrl == null) return;
         Plus.store().setString(PREF_SEEN, r.tag);
-        if (r.tag.equals(Plus.store().getString(PREF_NOTIFIED, ""))) {
-            PlusNotify.cancel(context, PlusNotify.ID_UPDATE);
-        }
+        PlusNotify.cancel(context, PlusNotify.ID_UPDATE);
     }
 
     static void backgroundCheck(Context context, android.content.BroadcastReceiver.PendingResult pending) {
@@ -430,6 +452,13 @@ public final class Updater {
             pending.finish();
             return;
         }
-        checkNow(context, pending::finish);
+        // A slow network must not hold the broadcast longer than Android allows; the check goes on
+        // without it, and the alarm for the next one is set already
+        final java.util.concurrent.atomic.AtomicBoolean finished = new java.util.concurrent.atomic.AtomicBoolean(false);
+        final Runnable finish = () -> {
+            if (finished.compareAndSet(false, true)) pending.finish();
+        };
+        new android.os.Handler(android.os.Looper.getMainLooper()).postDelayed(finish, PlusReceiver.ASYNC_LIMIT);
+        checkNow(context, finish);
     }
 }

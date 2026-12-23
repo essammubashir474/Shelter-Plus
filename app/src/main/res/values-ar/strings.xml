@@ -442,8 +442,8 @@
     <string name="automation_notification_desc">يراقب Shelter انطفاء الشاشة أو مغادرة تطبيق عمل، حسب ما ضُبط في «تجميد تلقائي وقواعد».</string>
     <string name="watch_notification_title">يعمل Shelter في الخلفية</string>
     <string name="watch_notification_desc">مطلوب من أجل: %1$s</string>
-    <string name="watch_notification_desc_other">أحد إعداداتك يحتاج إلى ذلك.</string>
     <string name="watch_reason_incognito">تطبيقات التصفح المتخفي</string>
+    <string name="watch_reason_app_rules">التجميد التلقائي لتطبيقات محدّدة</string>
     <string name="automation_category_api">تطبيقات أخرى</string>
     <string name="automation_api">السماح للتطبيقات الأخرى بالتحكم في Shelter</string>
     <string name="automation_api_desc">يمكن عندها لـ MacroDroid وTasker والتطبيقات المشابهة التجميد وإلغاء التجميد والتشغيل والقفل. متوقف افتراضيًا: ما دام مفعّلًا، يستطيع أي تطبيق على الهاتف إرسال هذه الطلبات.</string>
