@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://essammubashir474.github.io/Shelter-Plus/sitemap.xml
