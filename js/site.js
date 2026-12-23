@@ -27,7 +27,17 @@
   const run = () => { ticking = false; onScroll.forEach((f) => f()); };
   addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(run); } }, { passive: true });
   addEventListener('resize', () => { if (!ticking) { ticking = true; requestAnimationFrame(run); } });
-  if (document.body.classList.contains('home')) onScroll.push(() => bar.classList.toggle('on', scrollY > innerHeight * .5));
+  if (document.body.classList.contains('home')) {
+    onScroll.push(() => bar.classList.toggle('on', scrollY > innerHeight * .5));
+    // the bar takes the colour of what lies under it: sky, wall, ice or earth
+    const cellar = $('#cellar'); let was = null, y0 = scrollY, way = 0;
+    onScroll.push(() => {
+      const b = house.getBoundingClientRect(), w = innerWidth, small = w < 900, z = b.top > (small ? -14 : -.36 * Math.min(560, w * .36)) ? 'on-sky' : b.bottom < (small ? 60 : w * .1) ? 'on-deep' : cellar.getBoundingClientRect().top < 40 ? 'on-cold' : '';
+      if (z !== was) { doc.classList.remove('on-sky', 'on-cold', 'on-deep'); if (z) doc.classList.add(z); was = z; }
+      // the lift makes itself small while somebody reads downwards
+      const d = scrollY - y0; y0 = scrollY; way = d * way > 0 ? way + d : d; if (way > 60) doc.classList.add('down'); else if (way < -30) doc.classList.remove('down');
+    });
+  }
   if ('IntersectionObserver' in window) {
     const lights = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('lit'); lights.unobserve(e.target); } }), { threshold: .3 });
     $$('.pic').forEach((p) => p.classList.contains('lit') || lights.observe(p));
@@ -141,21 +151,39 @@
     btn.addEventListener('click', freeze); addEventListener('keydown', (e) => { if (e.key === 'Escape' && thaw) wake(); }); addEventListener('resize', () => { if (cv && thaw && Math.abs(innerWidth - W) > 60) wake(); });
   }
 
+  /* ---- contents of a guide page: close after a tap, say where you are ---- */
+  const toc = $('.toc');
+  if (toc && 'IntersectionObserver' in window) {
+    const now = $('.now', toc), slim = matchMedia('(max-width:999px)'); toc.addEventListener('click', (e) => { if (e.target.closest('a') && slim.matches) toc.open = false; });
+    const see = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) now.textContent = $('h2', e.target).textContent; }), { rootMargin: '-12% 0px -80% 0px' }); $$('.prose>section[id]').forEach((s) => see.observe(s));
+  }
+
   /* ---- search in the guide ---- */
   const form = $('[data-find]');
   if (form) {
     const q = $('input', form), hits = $('[data-hits]'), list = $('[data-list]'), status = $('.find [data-status]'); let asked = null;
     const load = () => asked || (asked = new Promise((ok, no) => { if (window.SHELTER_GUIDE) return ok(window.SHELTER_GUIDE); const s = document.createElement('script'); s.src = $('script[src*="js/site.js"]').src.replace(/site\.js.*/, 'search-index.js'); s.onload = () => ok(window.SHELTER_GUIDE); s.onerror = no; document.head.append(s); }));
     const flat = (s) => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[’‘]/g, "'"); const html = (s) => s.replace(/[&<>]/g, (m) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[m]));
-    const skip = new Set('a an the to of in on my i is it do how can with and or for me app apps'.split(' '));
+    const skip = new Set('a an the to of in on my i is it do how can with and or for me app apps what where when why does are be this that you your'.split(' '));
     const find = async () => {
-      const raw = q.value.trim(); if (raw.length < 2) { hits.innerHTML = ''; list.hidden = false; status.textContent = ''; return; } const G = await load(); let w = flat(raw).split(/[^a-z0-9']+/).filter(Boolean); const k = w.filter((x) => !skip.has(x)); if (k.length) w = k; const stem = w.map((x) => (x.length > 4 ? x.replace(/(ing|es|ed|s)$/, '') : x));
-      const res = G.s.map((s) => { const [t, l, a] = G.t[s.p], T = flat(t), A = flat(a), Hh = flat(s.h), B = flat(s.x); let v = 0, all = true; for (const x of stem) { let z = 0; if (T.includes(x)) z += 9; if (A.includes(x)) z += 6; if (Hh.includes(x)) z += 5; const n = B.split(x).length - 1; if (n) z += 2 + Math.min(4, n * .6); if (!z) all = false; v += z; } if (stem.length > 1 && B.includes(stem.join(' '))) v += 8; if (/What it is good for/.test(s.h)) v += 1.5; return { s, v: all ? v : v * .22, B, t }; }).filter((r) => r.v > 2.2).sort((a, b) => b.v - a.v);
-      const seen = {}; const top = res.filter((r) => (seen[r.s.p] = (seen[r.s.p] || 0) + 1) < 3).slice(0, 10);
-      hits.innerHTML = top.map(({ s, B, t }) => { let i = Math.min(...stem.map((x) => { const j = B.indexOf(x); return j < 0 ? 1e9 : j; })); if (i > 1e8) i = 0; const a = Math.max(0, s.x.lastIndexOf(' ', Math.max(0, i - 46))); let sn = html(s.x.slice(a, a + 170).trim()); for (const x of stem) sn = sn.replace(new RegExp('(' + x.replace(/[^a-z0-9]/g, '') + '[a-z]*)', 'gi'), '<mark>$1</mark>'); return `<li><a href="${s.p}/#${s.a}"><b>${html(t)}</b><small>${s.h ? html(s.h) + ': ' : ''}${a ? '… ' : ''}${sn} …</small></a></li>`; }).join('') || '<li><p>Nothing found. Try another word, or look through the floors below.</p></li>';
+      const raw = q.value.trim(); if (raw.length < 2) { hits.innerHTML = ''; list.hidden = false; status.textContent = ''; return; } const G = await load(); let w = flat(raw).split(/[^a-z0-9']+/).filter(Boolean); const k = w.filter((x) => x.length > 1 && !skip.has(x)); if (k.length) w = k; const stem = w.map((x) => (x.length > 4 ? x.replace(/(ing|es|ed|s)$/, '') : x));
+      // words count from their start on, whole words and phrases more; a title or a heading weighs more than the text
+      const re = stem.map((x) => { const q = '(^|[^a-z0-9])' + x.replace(/[^a-z0-9]/g, ''); return [new RegExp(q), new RegExp(q + '(s|es|ed|ing|e)?(?![a-z0-9])'), new RegExp(q, 'g')]; }), line = stem.join(' '), raws = w.join(' '), whole = flat(raw).replace(/[?!.]+$/, '');
+      const res = G.s.map((s) => {
+        const [t, l, a] = G.t[s.p], T = flat(t), A = flat(a), Hh = flat(s.h), B = flat(s.x); let v = 0, all = true, inT = true, inH = !!s.h;
+        for (const [some, full, each] of re) {
+          let z = 0; if (some.test(T)) z += full.test(T) ? 5 : 3; if (!full.test(T)) inT = false; if (some.test(A)) z += full.test(A) ? 3 : 1.5; if (some.test(Hh)) z += full.test(Hh) ? 7 : 3; if (!full.test(Hh)) inH = false;
+          const n = (B.match(each) || []).length; if (n) z += 1.5 + Math.min(2, n * .4) + (full.test(B) ? 1 : 0); if (!z) all = false; v += z;
+        }
+        if (inT) v += s.h ? 3 : 10; if (inH) v += 7; if (stem.length > 1) for (const p of new Set([line, raws])) { if (Hh.includes(p)) v += 14; if (B.includes(p)) v += 13; if (A.includes(p)) v += 5; } if (whole !== raws && Hh.includes(whole)) v += 12; if (/What it is good for/.test(s.h)) v += 1;
+        return { s, v: all ? v : v * .22, B, t };
+      }).filter((r) => r.v > 2.2).sort((a, b) => b.v - a.v);
+      const seen = {}, top = res.filter((r) => (seen[r.s.p] = (seen[r.s.p] || 0) + 1) < 3).slice(0, 10), any = new RegExp('(^|[^a-z0-9])((?:' + stem.map((x) => x.replace(/[^a-z0-9]/g, '')).filter(Boolean).join('|') + ')[a-z0-9]*)', 'gi');
+      const mark = (t) => { let o = '', p = 0; t.replace(any, (m, before, word, k) => { o += html(t.slice(p, k + before.length)) + '<mark>' + html(word) + '</mark>'; p = k + m.length; return m; }); return o + html(t.slice(p)); };
+      hits.innerHTML = top.map(({ s, B, t }) => { let i = B.indexOf(raws); if (i < 0) i = B.search(new RegExp(any.source, 'i')); if (i < 0) i = 0; const a = Math.max(0, s.x.lastIndexOf(' ', Math.max(0, i - 46))); return `<li><a href="${s.p}/${s.a ? '#' + s.a : ''}"><b>${html(t)}</b><small>${s.h ? `<em>${s.g ? html(s.g) + ' › ' : ''}${html(s.h)}</em> ` : ''}${a ? '… ' : ''}${mark(s.x.slice(a, a + 170).trim())} …</small></a></li>`; }).join('') || '<li><p>Nothing found. Try another word, or look through the floors below.</p></li>';
       list.hidden = top.length > 0; status.textContent = top.length ? top.length + ' places found' : 'Nothing found';
     };
-    let tm; q.addEventListener('focus', () => load().catch(() => {}), { once: true }); q.addEventListener('input', () => { clearTimeout(tm); tm = setTimeout(find, 90); }); form.addEventListener('submit', (e) => { e.preventDefault(); find().then(() => $('a', hits)?.click()); });
+    let tm; q.addEventListener('focus', () => load().catch(() => {}), { once: true }); q.addEventListener('input', () => { clearTimeout(tm); tm = setTimeout(find, 90); }); form.addEventListener('submit', (e) => { e.preventDefault(); find().then(() => { if (matchMedia('(pointer:coarse)').matches) q.blur(); else $('a', hits)?.focus(); }); });
     const h = new URLSearchParams(location.search).get('q'); if (h) { q.value = h; find(); }
   }
   run();
