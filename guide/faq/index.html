@@ -42,7 +42,7 @@
 <h3 id="the-set-up-fails-why">The set-up fails. Why?</h3>
 <p>First check if the phone has a work profile already. Android allows only one. It can come from an employer, another app or an earlier installation. <a href="../install/#if-set-up-does-not-work">The install page</a> lists the other reasons.</p>
 <h3 id="how-do-i-remove-shelter-plus">How do I remove Shelter Plus?</h3>
-<p>Delete the work profile first, then uninstall the app. Android does not let you do it the other way round.</p>
+<p>Delete the work profile first, then uninstall the app. Do not do it the other way round: where Android allows it, the work profile stays behind without its manager. Frozen apps then stay frozen, and a new Shelter cannot take it over. To rule out a mistake, switch on <b class="ui">Protect Shelter from being uninstalled</b> under <b class="ui">Settings</b><span class="to" aria-label="then"> › </span><b class="ui">Work profile</b><span class="to" aria-label="then"> › </span><b class="ui">Lock and security</b>.</p>
 <div class="warn" role="note"><p>Deleting the work profile deletes every app in it, with its data, photos and files. <a href="../install/#uninstall-shelter-plus">Uninstall Shelter Plus</a> shows how to save your files first.</p></div>
 </section>
 <section id="apps" aria-labelledby="apps-h"><h2 id="apps-h">Apps</h2>
@@ -72,7 +72,7 @@
 <ol class="steps"><li>Is the app frozen or paused? Then it gets nothing.</li><li>Are all work apps switched off with Android’s “Work apps” switch? Turn them on.</li><li>Does the phone save battery with this app? Open <b class="ui">Plus</b><span class="to" aria-label="then"> › </span><b class="ui">Notifications</b><span class="to" aria-label="then"> › </span><b class="ui">Battery settings for your phone</b> and follow the steps.</li></ol>
 <p>Some apps also need the app store or Play services in the work profile to get their messages.</p>
 <h3 id="why-does-shelter-show-a-notification-all-the-time">Why does Shelter show a notification all the time?</h3>
-<p>Some settings need a small part of Shelter to keep running, and Android demands a notification for that. <b class="ui">Shelter is running in the background</b> names the setting that needs it. For automatic freezing, the title is <b class="ui">Automatic freezing is on</b>. If no setting needs it, the notification is not there. You can silence it: open <b class="ui">Settings</b><span class="to" aria-label="then"> › </span><b class="ui">Work profile</b><span class="to" aria-label="then"> › </span><b class="ui">Overview, backup and help</b> and tap <b class="ui">Shelter’s own notifications in the work profile</b>.</p>
+<p>Some settings need a small part of Shelter to keep running, and Android demands a notification for that. <b class="ui">Shelter is running in the background</b> names the setting that needs it. For automatic freezing, the title is <b class="ui">Automatic freezing is on</b>. If no setting needs it, the notification is not there. You can silence it: open <b class="ui">Plus</b><span class="to" aria-label="then"> › </span><b class="ui">Work profile settings</b><span class="to" aria-label="then"> › </span><b class="ui">Overview, backup and help</b> and tap <b class="ui">Shelter’s own notifications in the work profile</b>.</p>
 <h3 id="can-my-watch-show-work-notifications">Can my watch show work notifications?</h3>
 <p>Often it does already, if the watch app is on your personal side and may read notifications. If not, use <b class="ui">Send to watch and car</b>. It needs Android 10 and two more things that <a href="../notifications/">Notifications</a> explains.</p>
 <h3 id="i-cant-allow-notification-access-for-the-shelter-in-the-work-profile">I can’t allow notification access for the Shelter in the work profile</h3>
@@ -102,9 +102,9 @@
 <h3 id="why-do-i-have-to-start-shizuku-after-every-restart">Why do I have to start Shizuku after every restart?</h3>
 <p>That is a rule of Android. Without root, Shizuku starts through “Wireless debugging”, and Android offers that only on Wi-Fi. Once it runs, it also works without Wi-Fi, until the next restart.</p>
 <h3 id="shizuku-is-running-but-shelter-does-not-see-it">Shizuku is running, but Shelter does not see it</h3>
-<p>Then you started it after Shelter. Tap <b class="ui">Restart Shelter</b> in the message.</p>
+<p>Then you started it after Shelter. The window that comes when you copy an app has a button for this: <b class="ui">Restart Shelter</b>. The window in <b class="ui">Settings</b> has only <b class="ui">OK</b>: tap it, then copy the app.</p>
 <h3 id="does-shizuku-make-my-phone-less-safe">Does Shizuku make my phone less safe?</h3>
-<p>It opens one door. While <b class="ui">Copy apps with Shizuku</b> is on, Shizuku and a computer connected with adb (Android’s tool for commands from a computer) can reach into the work profile. The switch is off at first, and switching it off closes the door again.</p>
+<p>It opens one door. While <b class="ui">Copy apps with Shizuku</b> is on, Shizuku and a computer connected with adb (Android’s tool for commands from a computer) can reach into the work profile. The switch is off at first, and switching it off closes the door again. The Shizuku rows for work apps in App care, and <b class="ui">Updates in Download</b>, open it for a moment while the switch is off, and close it when they are done.</p>
 </section>
 <section id="money-and-licence" aria-labelledby="money-and-licence-h"><h2 id="money-and-licence-h">Money and licence</h2>
 <h3 id="what-does-it-cost">What does it cost?</h3>
