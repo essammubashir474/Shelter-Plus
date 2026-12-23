@@ -877,6 +877,8 @@ public class Utility {
                 .setTicker(ticker)
                 .setContentTitle(title)
                 .setContentText(desc)
+                // Opened, it shows the whole text (one line was cut in the middle)
+                .setStyle(new Notification.BigTextStyle().bigText(desc))
                 .setSmallIcon(icon)
                 .build();
     }

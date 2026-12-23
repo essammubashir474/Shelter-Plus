@@ -40,6 +40,11 @@ public class AutomationService extends Service {
     // How far back the first look goes, to learn what is on screen right now
     private static final long FIRST_LOOK_BACK = 2 * 3600 * 1000L;
 
+    // Freezing by the screen or by leaving an app (Auto Freeze and rules)
+    public static boolean wantsFreezing() {
+        return wantsScreenRule() || FreezeAutomation.watchesClosing();
+    }
+
     private static boolean wantsScreenRule() {
         return LocalStorageManager.getInstance().getInt(FreezeAutomation.PREF_SCREEN_OFF_MINUTES, -1) >= 0;
     }
@@ -48,8 +53,7 @@ public class AutomationService extends Service {
     public static void sync(Context context) {
         try {
             if (!Utility.isProfileOwner(context)) return;
-            boolean wanted = wantsScreenRule() || FreezeAutomation.watchesClosing()
-                    || net.typeblog.shelter.plus.Watch.wanted();
+            boolean wanted = wantsFreezing() || net.typeblog.shelter.plus.Watch.wanted();
             Intent intent = new Intent(context, AutomationService.class);
             if (!wantsScreenRule()) FreezeAutomation.cancelScreenOff(context);
             if (!wanted) {
@@ -248,14 +252,53 @@ public class AutomationService extends Service {
         return net.typeblog.shelter.util.AppLocales.resources(this, super.getResources());
     }
 
+    // What the notification says now, so it is only replaced when that changes: Android 13 and
+    // later let the user swipe it away, and it must not come back for nothing
+    private String mSaid = null;
+
+    // The settings that need this service, by the names the user knows them by. Only automatic
+    // freezing: its own text. Anything else said "Automatic freezing is on" too, although
+    // nothing was set there (GitHub issue 1).
+    private String[] notificationTexts() {
+        java.util.List<Integer> reasons = net.typeblog.shelter.plus.Watch.reasons();
+        if (wantsFreezing()) {
+            if (reasons.isEmpty()) {
+                return new String[]{getString(R.string.automation_notification_title),
+                        getString(R.string.automation_notification_desc)};
+            }
+            reasons.add(0, R.string.hub_automation_short);
+        }
+        StringBuilder names = new StringBuilder();
+        for (int title : reasons) {
+            if (names.length() > 0) names.append(" · ");
+            names.append(getString(title));
+        }
+        // No name: the setting must not be named (FeatSafety.watcherReasons)
+        return new String[]{getString(R.string.watch_notification_title), names.length() == 0
+                ? getString(R.string.watch_notification_desc_other)
+                : getString(R.string.watch_notification_desc, names.toString())};
+    }
+
+    private android.app.Notification notification(String[] texts) {
+        mSaid = texts[0] + "\n" + texts[1];
+        return Utility.buildNotification(this, getString(R.string.app_name), texts[0], texts[1],
+                R.drawable.ic_notification_white_24dp);
+    }
+
+    private void renewNotification() {
+        try {
+            String[] texts = notificationTexts();
+            if ((texts[0] + "\n" + texts[1]).equals(mSaid)) return;
+            getSystemService(android.app.NotificationManager.class).notify(NOTIFICATION_ID, notification(texts));
+        } catch (RuntimeException e) {
+            DebugLog.e("Automation: could not renew the notification", e);
+        }
+    }
+
     @Override
     public void onCreate() {
         super.onCreate();
-        android.app.Notification notification = Utility.buildNotification(this,
-                getString(R.string.app_name),
-                getString(R.string.automation_notification_title),
-                getString(R.string.automation_notification_desc),
-                R.drawable.ic_notification_white_24dp);
+        android.app.Notification notification = notification(notificationTexts());
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE) {
             startForeground(NOTIFICATION_ID, notification, ServiceInfo.FOREGROUND_SERVICE_TYPE_SYSTEM_EXEMPTED);
         } else {
@@ -277,6 +320,7 @@ public class AutomationService extends Service {
     @Override
     public int onStartCommand(Intent intent, int flags, int startId) {
         // Settings may have changed
+        renewNotification();
         schedulePoll();
         scheduleSlowTick();
         mTriggers.sync();

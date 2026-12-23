@@ -45,7 +45,9 @@
     <string name="guide_goal_privacy">Приватність</string>
     <string name="guide_goal_privacy_desc">Менше трекерів, менше дозволів, приватна клавіатура</string>
     <string name="guide_goal_explore">Просто подивитися</string>
+    <string name="guide_goal_alone">Розберуся без гіда</string>
     <string name="guide_goal_explore_desc">Кілька перших кроків, щоб побачити, що вміє робочий профіль</string>
+    <string name="guide_goal_alone_desc">Жодних кроків і нагадувань. Усі функції — на вкладці Plus.</string>
 
     <!-- Список кроків мети -->
     <string name="guide_goal_lead">Для чого ви використовуватимете робочий профіль?</string>
@@ -54,6 +56,11 @@
     <string name="guide_goal_todo">Ще зробити</string>
     <string name="guide_goal_optional">Необов\'язково</string>
     <string name="guide_goal_done">Готово</string>
+    <string name="guide_step_tick">Позначити крок виконаним</string>
+    <string name="guide_step_tick_desc">Або пропустіть. Він перейде в «Готово», звідки його можна повернути</string>
+    <string name="guide_step_ticked">Позначено вами</string>
+    <string name="guide_step_ticked_text">Ви самі позначили цей крок виконаним. Shelter не змінював для цього жодних налаштувань.</string>
+    <string name="guide_step_untick">Повернути</string>
     <plurals name="guide_goal_n_steps">
         <item quantity="one">%d крок</item>
         <item quantity="few">%d кроки</item>
@@ -500,7 +507,7 @@
     <string name="guide_self_intro">Shelter — гість на вашому телефоні з великою владою над робочим профілем. Ось що він має і що робить з інтернетом.</string>
     <string name="guide_self_lead">Що Shelter може робити на телефоні і коли виходить в інтернет.</string>
     <string name="guide_self_status_ask">В інтернет лише на ваш запит</string>
-    <string name="guide_self_status_daily">Онлайн раз на день, для оновлень</string>
+    <string name="guide_self_status_daily">Сам виходить у мережу по оновлення</string>
     <string name="guide_self_status_filter">Онлайн для фільтра реклами й оновлень</string>
     <string name="guide_self_online">Вихід в інтернет</string>
     <string name="guide_self_update">Перевірка оновлень</string>
@@ -586,7 +593,7 @@
     <string name="guide_listeners_missing">На вашому телефоні немає такого екрана для робочих програм. Натомість доступ може попросити сторінка «Сповіщення» в Shelter.</string>
     <string name="guide_self_status_filter_only">В мережі лише для фільтра реклами</string>
     <string name="guide_self_last_check">Остання перевірка: %1$s</string>
-    <string name="guide_self_update_how_auto">Раз на день і коли ви торкаєтеся «Перевірити оновлення»</string>
+    <string name="guide_self_update_how_auto">Приблизно чотири рази на день, коли ви відкриваєте Shelter і коли торкаєтеся «Перевірити оновлення»</string>
     <string name="guide_self_update_how_manual">Лише коли ви торкаєтеся «Перевірити оновлення». Shelter питає GitHub про найновішу версію</string>
     <string name="guide_self_filter_counts">Перевірено: %1$d, заблоковано: %2$d</string>
     <string name="guide_self_filter_how">Увімкнено. Shelter перевіряє, до яких сайтів звертаються робочі програми, і блокує рекламу й трекери. Він використовує сервер вашої мережі або Quad9, якщо його немає</string>

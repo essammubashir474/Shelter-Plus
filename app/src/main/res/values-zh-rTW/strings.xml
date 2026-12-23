@@ -410,6 +410,10 @@
     <string name="automation_timing_hint">在某些手機上，當手機閒置時，Android 會將這些操作延後幾分鐘執行。「螢幕關閉後凍結」會在工作資料夾中顯示一則靜音的 Shelter 通知，正是靠它才能察覺螢幕狀態。</string>
     <string name="automation_notification_title">自動凍結已開啟</string>
     <string name="automation_notification_desc">Shelter 正依照「自動凍結與規則」中的設定，留意螢幕關閉或離開工作應用程式。</string>
+    <string name="watch_notification_title">Shelter 正在背景執行</string>
+    <string name="watch_notification_desc">用於：%1$s</string>
+    <string name="watch_notification_desc_other">你的某項設定需要它。</string>
+    <string name="watch_reason_incognito">無痕應用程式</string>
     <string name="automation_category_api">其他應用程式</string>
     <string name="automation_api">允許其他應用程式控制 Shelter</string>
     <string name="automation_api_desc">開啟後，MacroDroid、Tasker 等應用程式就能凍結、解凍、啟動和鎖定。預設關閉：開啟期間，手機上的任何應用程式都能傳送這些要求。</string>

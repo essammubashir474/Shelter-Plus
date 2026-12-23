@@ -396,6 +396,10 @@
     <string name="automation_timing_hint">کچھ فونز پر، جب فون استعمال میں نہ ہو، Android یہ کام چند منٹ دیر سے کرتا ہے۔ “اسکرین بند ہونے کے بعد منجمد” کے لیے دفتری پروفائل کے اندر Shelter کی ایک خاموش اطلاع دکھائی جاتی ہے، اسی کی مدد سے اسے اسکرین بند ہونے کا پتہ چلتا ہے۔</string>
     <string name="automation_notification_title">خودکار منجمد کرنا آن ہے</string>
     <string name="automation_notification_desc">“آٹو فریز اور اصول” کی ترتیب کے مطابق Shelter اسکرین بند ہونے یا کسی دفتری ایپ کو چھوڑے جانے پر نظر رکھ رہا ہے۔</string>
+    <string name="watch_notification_title">Shelter پس منظر میں چل رہا ہے</string>
+    <string name="watch_notification_desc">ان کے لیے ضروری: %1$s</string>
+    <string name="watch_notification_desc_other">آپ کی ایک ترتیب کو اس کی ضرورت ہے۔</string>
+    <string name="watch_reason_incognito">انکوگنیٹو ایپس</string>
     <string name="automation_category_api">دوسری ایپس</string>
     <string name="automation_api">دوسری ایپس کو Shelter کنٹرول کرنے دیں</string>
     <string name="automation_api_desc">پھر MacroDroid، Tasker اور اس جیسی ایپس منجمد، غیر منجمد، کھول اور لاک کر سکتی ہیں۔ بطور ڈیفالٹ بند: جب یہ آن ہو، فون کی کوئی بھی ایپ یہ درخواستیں بھیج سکتی ہے۔</string>

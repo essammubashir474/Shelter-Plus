@@ -422,6 +422,10 @@ Toque em OK, abra a aba <b>Trabalho</b> se a lista tiver uma, permita para o <b>
     <string name="automation_timing_hint">Em alguns celulares, o Android executa isso alguns minutos atrasado enquanto o celular está ocioso. \"Suspender após desligar a tela\" mostra uma notificação silenciosa do Shelter dentro do perfil de trabalho, e é ela que permite perceber a tela.</string>
     <string name="automation_notification_title">A suspensão automática está ativada</string>
     <string name="automation_notification_desc">O Shelter está atento à tela desligando ou a um app de trabalho sendo deixado, conforme definido em Suspensão e regras.</string>
+    <string name="watch_notification_title">O Shelter está rodando em segundo plano</string>
+    <string name="watch_notification_desc">Necessário para: %1$s</string>
+    <string name="watch_notification_desc_other">Uma das suas configurações precisa disso.</string>
+    <string name="watch_reason_incognito">Apps anônimos</string>
     <string name="automation_category_api">Outros apps</string>
     <string name="automation_api">Permitir que outros apps controlem o Shelter</string>
     <string name="automation_api_desc">Assim, o MacroDroid, o Tasker e apps parecidos podem suspender, reativar, abrir e bloquear. Desativado por padrão: enquanto estiver ativado, qualquer app do celular pode enviar esses pedidos.</string>

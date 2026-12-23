@@ -49,7 +49,7 @@ public class BootReceiver extends BroadcastReceiver {
                 }, 20_000);
             }
         } else {
-            // Shelter Plus in the main profile: the daily update check (if switched on)
+            // Shelter Plus in the main profile: the update check (if switched on)
             net.typeblog.shelter.plus.PlusReceiver.rescheduleAll(context);
             if (Intent.ACTION_BOOT_COMPLETED.equals(action)
                     && net.typeblog.shelter.plus.CodeRelayService.wanted(context)) {

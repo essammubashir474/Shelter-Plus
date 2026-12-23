@@ -22,4 +22,5 @@
     <string name="guide_goal_work_short">Kerja</string>
     <string name="guide_goal_privacy_short">Privasi</string>
     <string name="guide_goal_explore_short">Lihat-lihat</string>
+    <string name="guide_goal_alone_short">Tanpa panduan</string>
 </resources>

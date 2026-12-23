@@ -416,6 +416,10 @@ Toca Aceptar, abre la pestaña <b>Trabajo</b> si la lista tiene una, permítelo 
     <string name="automation_timing_hint">En algunos teléfonos, Android ejecuta esto unos minutos tarde mientras el teléfono está inactivo. \"Suspender al apagar la pantalla\" muestra una notificación silenciosa de Shelter dentro del perfil de trabajo, que es lo que le permite notar la pantalla.</string>
     <string name="automation_notification_title">La suspensión automática está activada</string>
     <string name="automation_notification_desc">Shelter está pendiente de que se apague la pantalla o de que salgas de una app de trabajo, según lo configurado en Autosuspender y reglas.</string>
+    <string name="watch_notification_title">Shelter funciona en segundo plano</string>
+    <string name="watch_notification_desc">Necesario para: %1$s</string>
+    <string name="watch_notification_desc_other">Uno de tus ajustes lo necesita.</string>
+    <string name="watch_reason_incognito">Apps de incógnito</string>
     <string name="automation_category_api">Otras apps</string>
     <string name="automation_api">Permitir que otras apps controlen Shelter</string>
     <string name="automation_api_desc">MacroDroid, Tasker y apps parecidas podrán suspender, reanudar, abrir y bloquear. Desactivado por defecto: mientras esté activado, cualquier app del teléfono puede enviar estas peticiones.</string>

@@ -36,7 +36,7 @@ public class UpdatesPage extends PlusPage {
         return R.drawable.ic_p_update;
     }
 
-    // This phone's version and the daily check; other ways to update are a tap away
+    // This phone's version and checking by itself; other ways to update are a tap away
     @Override
     protected int[] openSections() {
         return new int[]{R.string.update_this, R.string.update_auto_title};
@@ -54,6 +54,10 @@ public class UpdatesPage extends PlusPage {
 
     @Override
     protected void build(PreferenceScreen screen) {
+        // What the last check found, without asking again (opened from the notification or the
+        // Plus tab's card: the new version and its Install button are there at once)
+        if (mRelease == null && !mChecking && mError == null) mRelease = Updater.known(requireContext());
+        Updater.seen(requireContext(), mRelease);
         // The version reads left to right in every language ("2.1.0-preview1", not "preview1-2.1.0")
         String installed = getString(R.string.update_installed, BidiFormatter.getInstance().unicodeWrap(
                 Updater.currentVersion(requireContext()), TextDirectionHeuristicsCompat.LTR));
@@ -104,7 +108,10 @@ public class UpdatesPage extends PlusPage {
                 LocalStorageManager.getInstance().getBoolean(Updater.PREF_AUTO, false), value -> {
                     LocalStorageManager.getInstance().setBoolean(Updater.PREF_AUTO, value);
                     Updater.schedule(requireContext());
-                    if (value) ensureNotifications(null);
+                    if (value) {
+                        ensureNotifications(null);
+                        Updater.onOpen(requireContext());
+                    }
                     return true;
                 });
 
@@ -159,7 +166,6 @@ public class UpdatesPage extends PlusPage {
                 mChecking = false;
                 mRelease = fr;
                 mError = fe;
-                if (fr != null) LocalStorageManager.getInstance().setString(Updater.PREF_SEEN, fr.tag);
                 refresh();
             });
         }, "UpdateCheck").start();

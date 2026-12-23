@@ -44,7 +44,9 @@
     <string name="guide_goal_privacy">গোপনীয়তা</string>
     <string name="guide_goal_privacy_desc">কম ট্র্যাকার, কম অনুমতি, গোপনীয়তা রাখে এমন কীবোর্ড</string>
     <string name="guide_goal_explore">শুধু ঘুরে দেখছি</string>
+    <string name="guide_goal_alone">নিজের মতো, গাইড ছাড়া</string>
     <string name="guide_goal_explore_desc">অফিস প্রোফাইল কী করতে পারে, দেখার জন্য প্রথম কয়েকটি ধাপ</string>
+    <string name="guide_goal_alone_desc">কোনো ধাপ নেই, কোনো মনে করানো নেই। সব ফিচার Plus ট্যাবে আছে।</string>
 
     <!-- একটি লক্ষ্যের চেকলিস্ট -->
     <string name="guide_goal_lead">অফিস প্রোফাইলটি কী কাজে ব্যবহার করবেন?</string>
@@ -53,6 +55,11 @@
     <string name="guide_goal_todo">এখনও বাকি</string>
     <string name="guide_goal_optional">ঐচ্ছিক</string>
     <string name="guide_goal_done">হয়ে গেছে</string>
+    <string name="guide_step_tick">এই ধাপটি হয়ে গেছে বলে চিহ্নিত করুন</string>
+    <string name="guide_step_tick_desc">অথবা বাদ দিন। এটি “হয়ে গেছে”-তে চলে যাবে, সেখান থেকে ফিরিয়ে আনতে পারবেন</string>
+    <string name="guide_step_ticked">আপনি হয়ে গেছে বলে চিহ্নিত করেছেন</string>
+    <string name="guide_step_ticked_text">আপনি নিজেই এই ধাপটি হয়ে গেছে বলে চিহ্নিত করেছেন। এর জন্য Shelter কোনো সেটিংস বদলায়নি।</string>
+    <string name="guide_step_untick">ফিরিয়ে আনুন</string>
     <plurals name="guide_goal_n_steps">
         <item quantity="one">%dটি ধাপ</item>
         <item quantity="other">%dটি ধাপ</item>
@@ -468,13 +475,13 @@
     <string name="guide_self_intro">Shelter আপনার ফোনে একজন অতিথি, অফিস প্রোফাইলের ওপর যার অনেক ক্ষমতা। এখানে দেখুন এর হাতে কী আছে, আর ইন্টারনেটে এটি কী করে।</string>
     <string name="guide_self_lead">আপনার ফোনে Shelter কী করতে পারে, আর কখন অনলাইনে যায়।</string>
     <string name="guide_self_status_ask">শুধু আপনি চাইলে অনলাইনে যায়</string>
-    <string name="guide_self_status_daily">আপডেটের জন্য দিনে একবার অনলাইনে যায়</string>
+    <string name="guide_self_status_daily">আপডেটের জন্য নিজে থেকে অনলাইনে যায়</string>
     <string name="guide_self_status_filter">বিজ্ঞাপন ফিল্টার ও আপডেটের জন্য অনলাইন</string>
     <string name="guide_self_status_filter_only">শুধু বিজ্ঞাপন ফিল্টারের জন্য অনলাইন</string>
     <string name="guide_self_online">অনলাইনে যাওয়া</string>
     <string name="guide_self_update">আপডেট পরীক্ষা</string>
     <string name="guide_self_last_check">শেষ পরীক্ষা: %1$s</string>
-    <string name="guide_self_update_how_auto">দিনে একবার, আর যখন আপনি “আপডেট আছে কি না দেখুন”-এ ট্যাপ করেন</string>
+    <string name="guide_self_update_how_auto">দিনে প্রায় চারবার, Shelter খুললে, আর যখন আপনি “আপডেট আছে কি না দেখুন”-এ ট্যাপ করেন</string>
     <string name="guide_self_update_how_manual">শুধু যখন আপনি “আপডেট আছে কি না দেখুন”-এ ট্যাপ করেন। Shelter GitHub-এর কাছে সবচেয়ে নতুন সংস্করণ জানতে চায়</string>
     <string name="guide_self_filter">বিজ্ঞাপন ও ট্র্যাকার ফিল্টার (অফিস প্রোফাইল)</string>
     <string name="guide_self_filter_short">বিজ্ঞাপন ও ট্র্যাকার ফিল্টার</string>

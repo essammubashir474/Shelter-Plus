@@ -36,13 +36,25 @@ final class GuideChecks {
     // ---- set-up by goal ----
 
     static final String PREF_GOAL = "plus_guide_goal";
-    // "explore": just looking around; it switches nothing on
+    // "explore": just looking around; it switches nothing on. "none": on my own, no steps at all.
     static final Set<String> GOALS = new HashSet<>(Arrays.asList("second", "untrusted", "kids", "work", "privacy",
-            "explore"));
+            "explore", "none"));
+    // Steps the user marked as done by hand (or skips). They count for every goal that has them.
+    static final String PREF_TICKED = "plus_guide_ticked";
+    static final Set<String> STEPS = new java.util.TreeSet<>(Arrays.asList("dual", "codes", "keyboard", "passwords", "notify",
+            "battery", "apps", "quarantine", "strict", "usage", "kids", "limits", "lock", "modes", "filter",
+            "permissions", "freeze"));
+
+    static Bundle setStep(Context context, String step, boolean done) {
+        if (!STEPS.contains(step)) return PlusCommands.error("step must be one of " + String.join(", ", STEPS));
+        Set<String> ticked = new HashSet<>(Plus.getSet(PREF_TICKED));
+        if (done ? ticked.add(step) : ticked.remove(step)) Plus.putSet(PREF_TICKED, ticked);
+        return goalStatus(context);
+    }
 
     static Bundle setGoal(Context context, String goal) {
         if (goal == null || !GOALS.contains(goal)) {
-            return PlusCommands.error("goal must be one of second, untrusted, kids, work, privacy, explore");
+            return PlusCommands.error("goal must be one of second, untrusted, kids, work, privacy, explore, none");
         }
         Plus.store().setString(PREF_GOAL, goal);
         ArrayList<String> applied = new ArrayList<>();
@@ -64,6 +76,7 @@ final class GuideChecks {
     static Bundle goalStatus(Context context) {
         Bundle r = PlusCommands.ok();
         r.putString("goal", Plus.store().getString(PREF_GOAL, ""));
+        r.putStringArrayList("ticked", new ArrayList<>(Plus.getSet(PREF_TICKED)));
         // Only the apps the user put there count as "apps in the work profile"
         List<ApplicationInfo> apps = Plus.addedApps(context);
         r.putInt("apps", apps.size());

@@ -91,6 +91,10 @@ public class HubFragment extends Fragment {
         // What the feature is doing right now, from the work profile's summary; null: nothing
         // to say (the description is shown)
         CharSequence status(Context c, Bundle s) {
+            if (name().equals("UpdatesPage")) {
+                net.typeblog.shelter.plus.Updater.Release r = net.typeblog.shelter.plus.Updater.known(c);
+                return r == null ? null : c.getString(R.string.update_new, r.tag);
+            }
             if (s == null || !s.getBoolean("ok")) return null;
             switch (name()) {
                 case "ModesPage": {
@@ -204,13 +208,13 @@ public class HubFragment extends Fragment {
                 return new String[]{"WorkSettingsFragments$NetworkFragment", "QuarantinePage", "ExposurePage", "LockPlusPage",
                         "SafetyPage", "AppsPage"};
             default:
-                // No goal yet, or "explore"
+                // No goal yet, "explore" or "none"
                 return new String[]{"DualPage", "FocusPage", "NotificationsPage", "ModesPage", "AutomationFragment", "AppsPage"};
         }
     }
 
     private static boolean personal(String goal) {
-        return goal != null && !goal.isEmpty() && !"explore".equals(goal);
+        return goal != null && !goal.isEmpty() && !"explore".equals(goal) && !"none".equals(goal);
     }
 
     // ---- rows ----
@@ -241,7 +245,8 @@ public class HubFragment extends Fragment {
     }
 
     // The card under the header
-    private static final int NOTICE_NONE = 0, NOTICE_PROGRESS = 1, NOTICE_DONE = 2, NOTICE_START = 3, NOTICE_NEW_LOOK = 4;
+    private static final int NOTICE_NONE = 0, NOTICE_PROGRESS = 1, NOTICE_DONE = 2, NOTICE_START = 3, NOTICE_NEW_LOOK = 4,
+            NOTICE_UPDATE = 5;
 
     private static final class Notice {
         final int kind;
@@ -294,8 +299,16 @@ public class HubFragment extends Fragment {
         return GuideGoalPage.progress(c, goal, guide);
     }
 
+    // A new version the user did not wave away yet; null: none known
+    private static net.typeblog.shelter.plus.Updater.Release news(Context c) {
+        net.typeblog.shelter.plus.Updater.Release r = net.typeblog.shelter.plus.Updater.known(c);
+        return r == null || r.tag.equals(store().getString(net.typeblog.shelter.plus.Updater.PREF_CARD_HIDDEN, ""))
+                ? null : r;
+    }
+
     // Which card goes under the header (spec 3.8)
     private int noticeKind(Context c) {
+        if (news(c) != null) return NOTICE_UPDATE;
         boolean hidden = store().getBoolean(FirstRun.PREF_START_HIDDEN, false);
         String goal = goal();
         if (!goal.isEmpty() && !hidden) {
@@ -430,6 +443,18 @@ public class HubFragment extends Fragment {
     public void onResume() {
         super.onResume();
         refreshSummary();
+        net.typeblog.shelter.plus.Updater.setListener(mUpdateChecked);
+    }
+
+    // A check for a new version is over: its card may have to show
+    private final Runnable mUpdateChecked = () -> {
+        if (isAdded()) update();
+    };
+
+    @Override
+    public void onPause() {
+        super.onPause();
+        net.typeblog.shelter.plus.Updater.clearListener(mUpdateChecked);
     }
 
     private IShelterService work() {
@@ -477,6 +502,11 @@ public class HubFragment extends Fragment {
     private void open(Card card) {
         MainActivity main = main();
         if (main != null) main.openPage(card.page, null);
+    }
+
+    private void openUpdates() {
+        MainActivity main = main();
+        if (main != null) main.openPage(P + "UpdatesPage", null);
     }
 
     private void openGoalPage() {
@@ -616,7 +646,8 @@ public class HubFragment extends Fragment {
 
     private void bindNotice(View view, Notice notice) {
         Context c = view.getContext();
-        int color = ContextCompat.getColor(c, R.color.cat_guide);
+        int category = notice.kind == NOTICE_UPDATE ? R.color.cat_update : R.color.cat_guide;
+        int color = ContextCompat.getColor(c, category);
         view.setBackgroundTintList(ColorStateList.valueOf(tint(c, color, 0.16f)));
         TextView title = view.findViewById(R.id.hub_notice_title);
         TextView text = view.findViewById(R.id.hub_notice_text);
@@ -624,11 +655,27 @@ public class HubFragment extends Fragment {
         TextView primary = view.findViewById(R.id.hub_notice_primary);
         TextView secondary = view.findViewById(R.id.hub_notice_secondary);
         primary.setBackgroundTintList(ColorStateList.valueOf(tint(c, color, 0.30f)));
-        secondary.setTextColor(PlusDialogs.accentText(c, R.color.cat_guide));
+        secondary.setTextColor(PlusDialogs.accentText(c, category));
         int[] p = progress(c);
         CharSequence primaryLabel = null, secondaryLabel = null;
         Runnable primaryAction = null, secondaryAction = null, tap = null;
         switch (notice.kind) {
+            case NOTICE_UPDATE: {
+                net.typeblog.shelter.plus.Updater.Release r = news(c);
+                if (r == null) break;
+                String summary = r.summary();
+                title.setText(c.getString(R.string.update_available_title, r.tag));
+                text.setText(summary.isEmpty() ? c.getText(R.string.update_available_desc) : summary);
+                primaryLabel = ShortText.pick(c, R.string.update_hero_install, R.string.update_install);
+                primaryAction = this::openUpdates;
+                secondaryLabel = c.getText(R.string.plus_not_now);
+                secondaryAction = () -> {
+                    store().setString(net.typeblog.shelter.plus.Updater.PREF_CARD_HIDDEN, r.tag);
+                    update();
+                };
+                tap = this::openUpdates;
+                break;
+            }
             case NOTICE_PROGRESS: {
                 // The goal's short name, as on its tile
                 title.setText(GuideGoalPage.goalTile(c, goal()));

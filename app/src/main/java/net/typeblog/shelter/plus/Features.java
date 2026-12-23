@@ -137,6 +137,17 @@ public final class Features {
         return false;
     }
 
+    // The titles of the settings behind wantsWatcher() and wantsForeground()
+    static void watcherReasons(java.util.Set<Integer> titles) {
+        for (FeatureGroup g : GROUPS) {
+            try {
+                g.watcherReasons(titles);
+            } catch (RuntimeException e) {
+                DebugLog.e("Plus: " + name(g) + " watcherReasons failed", e);
+            }
+        }
+    }
+
     static boolean wantsForeground() {
         for (FeatureGroup g : GROUPS) {
             try {

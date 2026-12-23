@@ -4,7 +4,7 @@
     <!-- Halaman -->
     <string name="netx_title">Kontrol jaringan lainnya</string>
     <string name="netx_entry_desc">Aplikasi khusus Wi-Fi, daftar filter, DNS terenkripsi, SafeSearch, pengecualian VPN, log jaringan Android, dan apa yang dilihat aplikasi kerja</string>
-    <string name="netx_intro">Kontrol lebih atas cara aplikasi kerja menjangkau internet. Semua yang ada di sini tetap di ponsel ini: Shelter hanya online saat Anda mengetuk tombol yang menyebutkannya.</string>
+    <string name="netx_intro">Kontrol lebih atas cara aplikasi kerja menjangkau internet. Semua yang ada di sini tetap di ponsel ini: tidak ada yang online dari halaman ini sampai Anda mengetuk sesuatu yang menyebutkannya.</string>
     <string name="netx_needs_android">Perlu Android %1$d atau yang lebih baru.</string>
     <string name="netx_needs_filter">Daftar filter, DNS terenkripsi, dan SafeSearch bekerja melalui filter iklan dan pelacak, yang sedang nonaktif. Shelter menawarkan untuk mengaktifkannya saat Anda memilih salah satu setelan ini.</string>
     <string name="netx_filter_off">Filter iklan dan pelacak nonaktif</string>

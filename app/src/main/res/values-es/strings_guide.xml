@@ -44,7 +44,9 @@
     <string name="guide_goal_privacy">Privacidad</string>
     <string name="guide_goal_privacy_desc">Menos rastreadores, menos permisos, un teclado privado</string>
     <string name="guide_goal_explore">Solo echar un vistazo</string>
+    <string name="guide_goal_alone">Por mi cuenta, sin guía</string>
     <string name="guide_goal_explore_desc">Unos primeros pasos para ver qué puede hacer el perfil de trabajo</string>
+    <string name="guide_goal_alone_desc">Sin pasos ni recordatorios. Todas las funciones están en la pestaña Plus.</string>
 
     <!-- Lista de pasos de un objetivo -->
     <string name="guide_goal_lead">¿Para qué vas a usar el perfil de trabajo?</string>
@@ -53,6 +55,11 @@
     <string name="guide_goal_todo">Por hacer</string>
     <string name="guide_goal_optional">Opcional</string>
     <string name="guide_goal_done">Hecho</string>
+    <string name="guide_step_tick">Marcar este paso como hecho</string>
+    <string name="guide_step_tick_desc">O sáltalo. Pasa a \"Hecho\" y desde ahí puedes recuperarlo</string>
+    <string name="guide_step_ticked">Lo marcaste como hecho</string>
+    <string name="guide_step_ticked_text">Marcaste este paso como hecho por tu cuenta. Shelter no cambió ningún ajuste.</string>
+    <string name="guide_step_untick">Volver a ponerlo</string>
     <plurals name="guide_goal_n_steps">
         <item quantity="one">%d paso</item>
         <item quantity="many">%d pasos</item>
@@ -486,13 +493,13 @@
     <string name="guide_self_intro">Shelter es un invitado en tu teléfono con mucho poder sobre el perfil de trabajo. Esto es lo que tiene y lo que hace con internet.</string>
     <string name="guide_self_lead">Qué puede hacer Shelter en tu teléfono y cuándo se conecta a internet.</string>
     <string name="guide_self_status_ask">Solo se conecta cuando lo pides</string>
-    <string name="guide_self_status_daily">Se conecta a diario para actualizar</string>
+    <string name="guide_self_status_daily">Se conecta solo para actualizaciones</string>
     <string name="guide_self_status_filter">En línea: filtro y actualizaciones</string>
     <string name="guide_self_status_filter_only">Internet solo para el filtro de anuncios</string>
     <string name="guide_self_online">Conexiones a internet</string>
     <string name="guide_self_update">Comprobación de actualizaciones</string>
     <string name="guide_self_last_check">Última comprobación: %1$s</string>
-    <string name="guide_self_update_how_auto">Una vez al día y cuando tocas Buscar actualizaciones</string>
+    <string name="guide_self_update_how_auto">Unas cuatro veces al día, al abrir Shelter y cuando tocas Buscar actualizaciones</string>
     <string name="guide_self_update_how_manual">Solo cuando tocas Buscar actualizaciones. Shelter pregunta a GitHub por la versión más reciente</string>
     <string name="guide_self_filter">Filtro de anuncios y rastreadores (perfil de trabajo)</string>
     <string name="guide_self_filter_short">Filtro de anuncios</string>

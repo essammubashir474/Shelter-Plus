@@ -208,6 +208,12 @@ public final class FeatSafety extends FeatureGroup {
         }
     }
 
+    @Override
+    public void watcherReasons(java.util.Set<Integer> titles) {
+        // Nothing, on purpose: anyone who holds the unlocked phone can read the notification, and
+        // it must not say that a theft trigger or border mode is set
+    }
+
     // Both profiles, once per process. A restarted process has lost its receivers.
     @Override
     public void onProcessStart(Context context) {

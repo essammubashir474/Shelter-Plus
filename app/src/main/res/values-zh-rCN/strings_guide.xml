@@ -43,7 +43,9 @@
     <string name="guide_goal_privacy">隐私</string>
     <string name="guide_goal_privacy_desc">更少的跟踪器、更少的权限、私密的键盘</string>
     <string name="guide_goal_explore">随便看看</string>
+    <string name="guide_goal_alone">自己来，不要指南</string>
     <string name="guide_goal_explore_desc">几个入门步骤，看看工作资料能做什么</string>
+    <string name="guide_goal_alone_desc">没有步骤，也没有提醒。所有功能都在 Plus 标签页。</string>
 
     <!-- 目标的步骤清单 -->
     <string name="guide_goal_lead">你打算用工作资料做什么？</string>
@@ -52,6 +54,11 @@
     <string name="guide_goal_todo">待完成</string>
     <string name="guide_goal_optional">可选</string>
     <string name="guide_goal_done">已完成</string>
+    <string name="guide_step_tick">将此步骤标为已完成</string>
+    <string name="guide_step_tick_desc">或者跳过。它会移到「已完成」，你可以在那里放回来</string>
+    <string name="guide_step_ticked">由你标为已完成</string>
+    <string name="guide_step_ticked_text">这个步骤是你自己标为已完成的。Shelter 没有为此更改任何设置。</string>
+    <string name="guide_step_untick">放回来</string>
     <plurals name="guide_goal_n_steps">
         <item quantity="other">%d 步</item>
     </plurals>
@@ -449,13 +456,13 @@
     <string name="guide_self_intro">Shelter 是你手机上的客人，却对工作资料拥有很大的权力。下面是它拥有的权限，以及它会用网络做什么。</string>
     <string name="guide_self_lead">Shelter 能在你的手机上做什么，以及它何时联网。</string>
     <string name="guide_self_status_ask">只在你要求时联网</string>
-    <string name="guide_self_status_daily">每天联网一次，检查更新</string>
+    <string name="guide_self_status_daily">会自动联网检查更新</string>
     <string name="guide_self_status_filter">为广告过滤和更新而联网</string>
     <string name="guide_self_status_filter_only">仅为广告过滤联网</string>
     <string name="guide_self_online">联网</string>
     <string name="guide_self_update">检查更新</string>
     <string name="guide_self_last_check">上次检查：%1$s</string>
-    <string name="guide_self_update_how_auto">每天一次，以及你点按「检查更新」时</string>
+    <string name="guide_self_update_how_auto">每天约四次、打开 Shelter 时，以及你点按「检查更新」时</string>
     <string name="guide_self_update_how_manual">只在你点按「检查更新」时。Shelter 会向 GitHub 查询最新版本</string>
     <string name="guide_self_filter">广告和跟踪器过滤（工作资料）</string>
     <string name="guide_self_filter_short">广告和跟踪器过滤</string>

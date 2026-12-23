@@ -46,7 +46,9 @@
     <string name="guide_goal_privacy">Конфиденциальность</string>
     <string name="guide_goal_privacy_desc">Меньше трекеров и разрешений, приватная клавиатура</string>
     <string name="guide_goal_explore">Просто осмотреться</string>
+    <string name="guide_goal_alone">Разберусь без помощника</string>
     <string name="guide_goal_explore_desc">Несколько первых шагов, чтобы увидеть, что умеет рабочий профиль</string>
+    <string name="guide_goal_alone_desc">Никаких шагов и напоминаний. Все функции — на вкладке «Plus».</string>
 
     <!-- Список шагов цели -->
     <string name="guide_goal_lead">Для чего вам рабочий профиль?</string>
@@ -55,6 +57,11 @@
     <string name="guide_goal_todo">Осталось сделать</string>
     <string name="guide_goal_optional">Необязательно</string>
     <string name="guide_goal_done">Готово</string>
+    <string name="guide_step_tick">Отметить шаг как выполненный</string>
+    <string name="guide_step_tick_desc">Или пропустить. Он перейдёт в «Готово», откуда его можно вернуть</string>
+    <string name="guide_step_ticked">Отмечено вами</string>
+    <string name="guide_step_ticked_text">Вы сами отметили этот шаг как выполненный. Shelter не менял для этого никаких настроек.</string>
+    <string name="guide_step_untick">Вернуть</string>
     <plurals name="guide_goal_n_steps">
         <item quantity="one">%d шаг</item>
         <item quantity="few">%d шага</item>
@@ -500,7 +507,7 @@
     <string name="guide_self_intro">Shelter — гость на вашем телефоне, но с большой властью над рабочим профилем. Вот что у него есть и что он делает в интернете.</string>
     <string name="guide_self_lead">Что Shelter может на вашем телефоне и когда выходит в интернет.</string>
     <string name="guide_self_status_ask">В сеть — только по вашему запросу</string>
-    <string name="guide_self_status_daily">В сеть раз в день, за обновлениями</string>
+    <string name="guide_self_status_daily">Сам выходит в сеть за обновлениями</string>
     <string name="guide_self_status_filter">В сети: фильтр рекламы и обновления</string>
     <string name="guide_self_online">Выход в интернет</string>
     <string name="guide_self_update">Проверка обновлений</string>
@@ -586,7 +593,7 @@
     <string name="guide_listeners_missing">На вашем телефоне нет такого экрана для рабочих приложений. Вместо этого доступ может запросить страница «Уведомления» в Shelter.</string>
     <string name="guide_self_status_filter_only">В сети только ради фильтра рекламы</string>
     <string name="guide_self_last_check">Последняя проверка: %1$s</string>
-    <string name="guide_self_update_how_auto">Раз в день и когда вы нажимаете «Проверить обновления»</string>
+    <string name="guide_self_update_how_auto">Примерно четыре раза в день, при открытии Shelter и когда вы нажимаете «Проверить обновления»</string>
     <string name="guide_self_update_how_manual">Только когда вы нажимаете «Проверить обновления». Shelter спрашивает у GitHub, какая версия самая новая</string>
     <string name="guide_self_filter_counts">Проверено: %1$d, заблокировано: %2$d</string>
     <string name="guide_self_filter_how">Включено. Shelter проверяет, к каким сайтам обращаются рабочие приложения, и блокирует рекламу и трекеры. Он использует сервер вашей сети или Quad9, если его нет</string>

@@ -440,6 +440,10 @@
     <string name="automation_timing_hint">في بعض الهواتف، يشغّل Android هذه بتأخير بضع دقائق حين يكون الهاتف خاملًا. خيار «التجميد بعد إطفاء الشاشة» يعرض إشعارًا صامتًا من Shelter داخل الملف الشخصي للعمل، وهذا ما يتيح له ملاحظة الشاشة.</string>
     <string name="automation_notification_title">التجميد التلقائي مفعّل</string>
     <string name="automation_notification_desc">يراقب Shelter انطفاء الشاشة أو مغادرة تطبيق عمل، حسب ما ضُبط في «تجميد تلقائي وقواعد».</string>
+    <string name="watch_notification_title">يعمل Shelter في الخلفية</string>
+    <string name="watch_notification_desc">مطلوب من أجل: %1$s</string>
+    <string name="watch_notification_desc_other">أحد إعداداتك يحتاج إلى ذلك.</string>
+    <string name="watch_reason_incognito">تطبيقات التصفح المتخفي</string>
     <string name="automation_category_api">تطبيقات أخرى</string>
     <string name="automation_api">السماح للتطبيقات الأخرى بالتحكم في Shelter</string>
     <string name="automation_api_desc">يمكن عندها لـ MacroDroid وTasker والتطبيقات المشابهة التجميد وإلغاء التجميد والتشغيل والقفل. متوقف افتراضيًا: ما دام مفعّلًا، يستطيع أي تطبيق على الهاتف إرسال هذه الطلبات.</string>

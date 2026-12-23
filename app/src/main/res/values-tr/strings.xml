@@ -382,6 +382,10 @@ Tamam\'a dokunun, listede varsa <b>İş</b> sekmesini açın, <b>Shelter</b> iç
     <string name="automation_timing_hint">Bazı telefonlarda Android, telefon boştayken bunları birkaç dakika geç çalıştırır. \"Ekran kapandıktan sonra dondur\" seçeneği iş profilinde sessiz bir Shelter bildirimi gösterir; ekranı fark etmesini sağlayan budur.</string>
     <string name="automation_notification_title">Otomatik dondurma açık</string>
     <string name="automation_notification_desc">Shelter, \"Dondurma ve kurallar\" altında ayarlandığı gibi ekranın kapanmasını veya bir iş uygulamasından çıkılmasını izliyor.</string>
+    <string name="watch_notification_title">Shelter arka planda çalışıyor</string>
+    <string name="watch_notification_desc">Şunun için gerekli: %1$s</string>
+    <string name="watch_notification_desc_other">Ayarlarınızdan biri için gerekli.</string>
+    <string name="watch_reason_incognito">Gizli mod uygulamaları</string>
     <string name="automation_category_api">Diğer uygulamalar</string>
     <string name="automation_api">Diğer uygulamalar Shelter\'ı kontrol edebilsin</string>
     <string name="automation_api_desc">MacroDroid, Tasker ve benzeri uygulamalar böylece dondurabilir, aktifleştirebilir, açabilir ve kilitleyebilir. Varsayılan olarak kapalıdır: açıkken telefondaki her uygulama bu istekleri gönderebilir.</string>

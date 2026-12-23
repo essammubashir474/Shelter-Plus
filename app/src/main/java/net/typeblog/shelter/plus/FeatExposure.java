@@ -323,6 +323,11 @@ public final class FeatExposure extends FeatureGroup {
         return Build.VERSION.SDK_INT >= ANDROID_17 && Plus.store().getBoolean(PREF_LOCALNET, false);
     }
 
+    @Override
+    public void watcherReasons(java.util.Set<Integer> titles) {
+        if (wantsWatcher()) titles.add(R.string.exposure_ln_switch);
+    }
+
     // Work profile: a new or updated app. An update can add the local network permission, so
     // both count. Safe to run twice.
     @Override

@@ -4,7 +4,7 @@
     <!-- The page -->
     <string name="netx_title">More network controls</string>
     <string name="netx_entry_desc">Wi-Fi-only apps, filter lists, encrypted DNS, SafeSearch, VPN exceptions, Android\'s network log, and what work apps can see</string>
-    <string name="netx_intro">More control over how work apps reach the internet. Everything here stays on this phone: Shelter only goes online when you tap a button that says so.</string>
+    <string name="netx_intro">More control over how work apps reach the internet. Everything here stays on this phone: nothing on this page goes online until you tap something that says so.</string>
     <string name="netx_needs_android">Needs Android %1$d or later.</string>
     <string name="netx_needs_filter">Filter lists, encrypted DNS and SafeSearch work through the ad and tracker filter, which is off. Shelter offers to switch it on when you choose one of these settings.</string>
     <string name="netx_filter_off">The ad and tracker filter is off</string>

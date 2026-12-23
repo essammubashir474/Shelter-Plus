@@ -176,8 +176,8 @@ public class PlusReceiver extends BroadcastReceiver {
     public static void rescheduleAll(Context context) {
         try {
             if (!Utility.isProfileOwner(context)) {
-                // The personal profile only has the daily update check, which has no time of day
-                Updater.schedule(context);
+                // The personal profile only has the update check, which has no time of day
+                Updater.onStart(context);
                 Features.onReschedule(context);
                 return;
             }

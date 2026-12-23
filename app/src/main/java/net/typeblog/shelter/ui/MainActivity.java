@@ -706,8 +706,11 @@ public class MainActivity extends AppCompatActivity {
             // Shelter Plus: just set up: the welcome, and nothing else asks for attention now
             pager.postDelayed(() -> FirstRun.maybeWelcome(this), 600);
         } else {
-            // Shelter Plus: offer new personal apps for the work profile
-            pager.postDelayed(this::askAboutNewApps, 1500);
+            // Shelter Plus: news about versions of Shelter first, else offer new personal apps
+            // for the work profile
+            pager.postDelayed(() -> {
+                if (!UpdateNews.maybeShow(this)) askAboutNewApps();
+            }, 1500);
         }
         // Shelter Plus: opened from a notification that points at a page (e.g. an update)
         pager.post(() -> openRequestedPage(getIntent()));
@@ -998,6 +1001,8 @@ public class MainActivity extends AppCompatActivity {
         }
         // Not past the lock yet: nothing to do until it is (the question: onWindowFocusChanged())
         if (!mUnlocked) return;
+        // Shelter Plus: opened: look for a new version, if that is on and the last look is old
+        net.typeblog.shelter.plus.Updater.onOpen(this);
         if (mServiceMain != null && mServiceWork != null && !servicesAlive()) {
             DebugLog.d("MainActivity: services are gone on resume, restarting");
             // The process in the work profile may have died together with the operation

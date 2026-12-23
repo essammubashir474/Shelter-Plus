@@ -49,8 +49,10 @@
     <string name="guide_goal_privacy_desc">Fewer trackers, fewer permissions, a private keyboard</string>
     <!-- max 32: the goal of someone who only wants to look around -->
     <string name="guide_goal_explore">Just looking around</string>
+    <string name="guide_goal_alone">On my own, without a guide</string>
     <!-- max 70 -->
     <string name="guide_goal_explore_desc">A few first steps to see what the work profile can do</string>
+    <string name="guide_goal_alone_desc">No steps and no reminders. Every feature is on the Plus tab.</string>
 
     <!-- The checklist of a goal (GuideGoalPage) -->
     <!-- max 90: hero of the goal page while no goal is chosen -->
@@ -65,6 +67,11 @@
     <string name="guide_goal_optional">Optional</string>
     <!-- max 28: section of the checklist: steps done -->
     <string name="guide_goal_done">Done</string>
+    <string name="guide_step_tick">Mark this step as done</string>
+    <string name="guide_step_tick_desc">Or skip it. It moves to \"Done\", where you can put it back</string>
+    <string name="guide_step_ticked">You marked it as done</string>
+    <string name="guide_step_ticked_text">You marked this step as done yourself. Shelter changed no setting for it.</string>
+    <string name="guide_step_untick">Put it back</string>
     <!-- max 20: state of the folded "Done" section -->
     <plurals name="guide_goal_n_steps">
         <item quantity="one">%d step</item>
@@ -519,19 +526,19 @@
     <string name="guide_self_intro">Shelter is a guest on your phone with a lot of power over the work profile. Here is what it holds, and what it does with the internet.</string>
     <!-- max 90: hero of the page "What Shelter Plus itself does" -->
     <string name="guide_self_lead">What Shelter can do on your phone, and when it goes online.</string>
-    <!-- max 40: hero status: no daily update check, filter off -->
+    <!-- max 40: hero status: no update check by itself, filter off -->
     <string name="guide_self_status_ask">Goes online only when you ask</string>
-    <!-- max 40: hero status: the daily update check is on, the filter is off -->
-    <string name="guide_self_status_daily">Goes online once a day, for updates</string>
+    <!-- max 40: hero status: the update check by itself is on, the filter is off -->
+    <string name="guide_self_status_daily">Goes online by itself, for updates</string>
     <!-- max 40: hero status: the ad and tracker filter is on -->
     <string name="guide_self_status_filter">Online for the ad filter and updates</string>
-    <!-- max 40: hero status: the ad and tracker filter is on, no daily update check -->
+    <!-- max 40: hero status: the ad and tracker filter is on, no update check by itself -->
     <string name="guide_self_status_filter_only">Online only for the ad filter</string>
     <string name="guide_self_online">Going online</string>
     <string name="guide_self_update">Update check</string>
     <!-- max 40: first line of the update check row. %1$s: a date and time, or "never" -->
     <string name="guide_self_last_check">Last check: %1$s</string>
-    <string name="guide_self_update_how_auto">Once a day, and when you tap Check for an update</string>
+    <string name="guide_self_update_how_auto">About four times a day, when you open Shelter, and when you tap Check for an update</string>
     <string name="guide_self_update_how_manual">Only when you tap Check for an update. Shelter asks GitHub for the newest version</string>
     <string name="guide_self_filter">Ad and tracker filter (work profile)</string>
     <!-- max 32 -->

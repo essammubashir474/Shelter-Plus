@@ -44,7 +44,9 @@
     <string name="guide_goal_privacy">Gizlilik</string>
     <string name="guide_goal_privacy_desc">Daha az izleyici, daha az izin, gizliliği koruyan bir klavye</string>
     <string name="guide_goal_explore">Sadece etrafa bakıyorum</string>
+    <string name="guide_goal_alone">Kendi başıma, rehbersiz</string>
     <string name="guide_goal_explore_desc">İş profilinin neler yapabildiğini görmek için birkaç ilk adım</string>
+    <string name="guide_goal_alone_desc">Adım yok, hatırlatma yok. Tüm özellikler Plus sekmesinde.</string>
 
     <!-- Bir hedefin kontrol listesi -->
     <string name="guide_goal_lead">İş profilini ne için kullanacaksınız?</string>
@@ -53,6 +55,11 @@
     <string name="guide_goal_todo">Yapılacaklar</string>
     <string name="guide_goal_optional">İsteğe bağlı</string>
     <string name="guide_goal_done">Tamamlandı</string>
+    <string name="guide_step_tick">Bu adımı tamamlandı say</string>
+    <string name="guide_step_tick_desc">Ya da atlayın. \"Tamamlandı\" bölümüne geçer, oradan geri alabilirsiniz</string>
+    <string name="guide_step_ticked">Tamamlandı olarak siz işaretlediniz</string>
+    <string name="guide_step_ticked_text">Bu adımı tamamlandı olarak siz işaretlediniz. Shelter bunun için hiçbir ayarı değiştirmedi.</string>
+    <string name="guide_step_untick">Geri al</string>
     <plurals name="guide_goal_n_steps">
         <item quantity="one">%d adım</item>
         <item quantity="other">%d adım</item>
@@ -462,7 +469,7 @@
     <string name="guide_self_intro">Shelter, telefonunuzda iş profili üzerinde çok yetkisi olan bir misafirdir. Burada neye sahip olduğunu ve internetle ne yaptığını görebilirsiniz.</string>
     <string name="guide_self_lead">Shelter telefonunuzda neler yapabilir ve ne zaman internete bağlanır.</string>
     <string name="guide_self_status_ask">Yalnızca siz isteyince bağlanır</string>
-    <string name="guide_self_status_daily">Güncelleme için günde bir kez bağlanır</string>
+    <string name="guide_self_status_daily">Güncellemeler için kendisi bağlanır</string>
     <string name="guide_self_status_filter">Reklam filtresi ve güncelleme için bağlı</string>
     <string name="guide_self_online">İnternete bağlanma</string>
     <string name="guide_self_update">Güncelleme denetimi</string>
@@ -548,7 +555,7 @@
     <string name="guide_listeners_missing">Telefonunuzda iş uygulamaları için böyle bir ekran yok. Bunun yerine Shelter\'ın Bildirimler sayfası bu erişimi isteyebilir.</string>
     <string name="guide_self_status_filter_only">Yalnızca reklam filtresi için çevrimiçi</string>
     <string name="guide_self_last_check">Son kontrol: %1$s</string>
-    <string name="guide_self_update_how_auto">Günde bir kez ve \"Güncellemeleri denetle\" düğmesine dokunduğunuzda</string>
+    <string name="guide_self_update_how_auto">Günde yaklaşık dört kez, Shelter\'ı açtığınızda ve \"Güncellemeleri denetle\" düğmesine dokunduğunuzda</string>
     <string name="guide_self_update_how_manual">Yalnızca \"Güncellemeleri denetle\" düğmesine dokunduğunuzda. Shelter en yeni sürümü GitHub\'a sorar</string>
     <string name="guide_self_filter_counts">Kontrol edilen: %1$d, engellenen: %2$d</string>
     <string name="guide_self_filter_how">Açık. Shelter iş uygulamalarının hangi sitelere ulaşmaya çalıştığını kontrol eder ve reklamları ve izleyicileri engeller. Ağınızın kendi sunucusunu, yoksa Quad9\'u kullanır</string>

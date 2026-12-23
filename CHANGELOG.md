@@ -1,3 +1,22 @@
+2.1.2: news about new versions, and two fixes for a user's report
+===
+
+New versions
+- Shelter tells you when a new version is out: a notification with the first lines of what is new, once for each version, and a card on the Plus tab with an Install button. "Not now" puts the card away until the next version. If Shelter may not show notifications, a window says it when you open Shelter.
+- For this it asks GitHub about four times a day (after a failed try again an hour later) and when you open Shelter. It does not wake a sleeping phone for it. GitHub cannot send a message to the phone, so a new version can be some hours old when you hear of it.
+- Shelter goes online for this, so it asks first: the first time you open 2.1.2 a window says what it does, with a button to leave it off. If you had switched the daily check on or off before, your choice stays and the window does not come. The switch is on the Updates page, now called "Tell me about new versions".
+- The Updates page shows a version Shelter has already heard of at once, without "Check now".
+- The question before an update says that Shelter closes and has to be opened again. It said that Shelter comes back by itself, which it did not.
+
+Fixed
+- The notification "Automatic freezing is on" came whenever a setting needed Shelter to keep running in the work profile, also when no app freezes by itself (issue 1). It now names the settings it is needed for, for example "Strict start for new apps". Two goals of the set-up guide, "An app I don't trust" and "More privacy", switch strict start on; the guide now shows that at once instead of in a folded section. For the settings of the Emergencies page it does not say which one, because anyone who holds the unlocked phone can read it.
+- Set-up guide: a step only counted as done when Shelter could see its setting, so a step you did not want held up the guide (issue 1). "Mark this step as done" ticks or skips it; under "Done" you can put it back. New goal "On my own, without a guide": no steps and no reminders.
+
+For automation apps
+- `update_available` comes once for each new version, not on every check until you looked at it.
+- `main.updateCheck` also answers `news`, the first lines of the release text.
+- New command `plus.guide.goalStep`; `plus.guide.goalSet` knows the goal `none`, and `plus.guide.goal` answers `ticked`.
+
 2.1.1: fixes from testing on Android 7 to 16
 ===
 

@@ -4,7 +4,7 @@
     <!-- A página -->
     <string name="netx_title">Mais controles de rede</string>
     <string name="netx_entry_desc">Apps só no Wi-Fi, listas de filtro, DNS criptografado, SafeSearch, exceções da VPN, o registro de rede do Android e o que os apps de trabalho veem</string>
-    <string name="netx_intro">Mais controle sobre como os apps de trabalho acessam a internet. Tudo aqui fica neste celular: o Shelter só fica on-line quando você toca em um botão que diz isso.</string>
+    <string name="netx_intro">Mais controle sobre como os apps de trabalho acessam a internet. Tudo aqui fica neste celular: nada nesta página fica on-line até você tocar em algo que diga isso.</string>
     <string name="netx_needs_android">Precisa do Android %1$d ou mais recente.</string>
     <string name="netx_needs_filter">Listas de filtro, DNS criptografado e SafeSearch funcionam pelo filtro de anúncios e rastreadores, que está desativado. O Shelter oferece ativá-lo quando você escolher uma dessas configurações.</string>
     <string name="netx_filter_off">O filtro de anúncios e rastreadores está desativado</string>

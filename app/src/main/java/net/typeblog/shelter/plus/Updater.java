@@ -28,7 +28,10 @@ import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
 // Updates from the project's GitHub releases. The update check goes online only to
-// api.github.com and github.com, and only when the user asks (or switched on the daily check).
+// api.github.com and github.com: when the user asks, and by itself once the user has been told
+// about it and did not switch it off (ui/UpdateNews asks once; until then PREF_AUTO is not set
+// and counts as off). GitHub cannot send a message to the phone, so "right away" means looking
+// often: every six hours, and when Shelter is opened.
 // A download is installed only if it is signed with the same key as the running app.
 public final class Updater {
     private Updater() {
@@ -39,13 +42,65 @@ public final class Updater {
     static final String API = "https://api.github.com/repos/" + REPO + "/releases/latest";
     public static final String PREF_AUTO = "plus_update_auto";
     static final String PREF_LAST_CHECK = "plus_update_last_check";
+    // When the last check by itself started, whether it worked or not
+    static final String PREF_LAST_TRY = "plus_update_last_try";
+    // The newest release GitHub named, as JSON (see known())
+    static final String PREF_LATEST = "plus_update_latest";
+    // Release tags: looked at on the Updates page, told in a notification, told in a window when
+    // Shelter was opened, and "Not now" on the Plus tab's card
     public static final String PREF_SEEN = "plus_update_seen";
+    static final String PREF_NOTIFIED = "plus_update_notified";
+    public static final String PREF_OFFERED = "plus_update_offered";
+    public static final String PREF_CARD_HIDDEN = "plus_update_card_hidden";
     static final String ACTION_CHECK = "net.typeblog.shelter.plus.UPDATE_CHECK";
     static final String ACTION_INSTALLED = "net.typeblog.shelter.plus.UPDATE_INSTALLED";
 
     public static final class Release {
         public String tag, name, notes, apkUrl;
         public long apkSize;
+
+        // The first lines of its text, without Markdown marks
+        public String summary() {
+            return ReleaseText.summary(notes, 400);
+        }
+
+        private JSONObject toJson() throws org.json.JSONException {
+            String text = notes == null ? "" : notes;
+            return new JSONObject().put("tag", tag).put("name", name)
+                    .put("notes", text.length() > 20_000 ? text.substring(0, 20_000) : text)
+                    .put("apkUrl", apkUrl == null ? "" : apkUrl).put("apkSize", apkSize);
+        }
+
+        private static Release fromJson(String json) throws org.json.JSONException {
+            JSONObject o = new JSONObject(json);
+            Release r = new Release();
+            r.tag = o.optString("tag");
+            r.name = o.optString("name", r.tag);
+            r.notes = o.optString("notes");
+            r.apkUrl = o.optString("apkUrl");
+            if (r.apkUrl.isEmpty()) r.apkUrl = null;
+            r.apkSize = o.optLong("apkSize");
+            return r;
+        }
+    }
+
+    private static String sKnownJson = null;
+    private static Release sKnown = null;
+
+    // The newest release Shelter has heard of, if it is newer than this app and can be installed;
+    // else null. Does not go online.
+    public static synchronized Release known(Context context) {
+        String json = Plus.store().getString(PREF_LATEST, "");
+        if (json == null || json.isEmpty()) return null;
+        if (!json.equals(sKnownJson)) {
+            sKnownJson = json;
+            try {
+                sKnown = Release.fromJson(json);
+            } catch (org.json.JSONException e) {
+                sKnown = null;
+            }
+        }
+        return sKnown != null && sKnown.apkUrl != null && isNewer(context, sKnown) ? sKnown : null;
     }
 
     // Compares release names by their numbers, in order: "1.9.1-honor7" is 1, 9, 1, 7 and
@@ -127,6 +182,7 @@ public final class Updater {
                     }
                 }
             }
+            Plus.store().setString(PREF_LATEST, r.toJson().toString());
             Plus.store().setLong(PREF_LAST_CHECK, System.currentTimeMillis());
             return r;
         } finally {
@@ -240,38 +296,140 @@ public final class Updater {
         }
     }
 
-    // ---- the daily check (off unless switched on) ----
+    // ---- checking by itself ----
 
+    private static final long EVERY = 6 * 3600_000L, AFTER_FAILURE = 3600_000L;
+    private static final long OPEN_EVERY = 3600_000L, OPEN_AFTER_FAILURE = 10 * 60_000L;
+
+    // Switched on? Not set (the user was not told yet) counts as off.
+    public static boolean auto() {
+        return Plus.store().getBoolean(PREF_AUTO, false);
+    }
+
+    // When to check next: six hours after the last answer, an hour after a try that failed.
+    // Times in the future (the clock was set back) do not count.
+    static long nextCheck(long now, long answered, long tried) {
+        if (answered > now) answered = 0;
+        if (tried > now) tried = 0;
+        return Math.max(Math.max(answered + EVERY, tried + AFTER_FAILURE), now + 60_000L);
+    }
+
+    // Is opening Shelter a reason to check? Not again within the hour.
+    static boolean dueOnOpen(long now, long answered, long tried) {
+        if (answered > now) answered = 0;
+        if (tried > now) tried = 0;
+        return now - answered > OPEN_EVERY && now - tried > OPEN_AFTER_FAILURE;
+    }
+
+    // One alarm for the next check; every check sets the one after it. It does not wake a
+    // sleeping phone: it then comes when the phone is next used.
     public static void schedule(Context context) {
         PendingIntent pi = Plus.alarmIntent(context, ACTION_CHECK, null, 0);
         android.app.AlarmManager am = context.getSystemService(android.app.AlarmManager.class);
         if (am == null) return;
         am.cancel(pi);
-        if (!Plus.store().getBoolean(PREF_AUTO, false)) return;
-        am.setInexactRepeating(android.app.AlarmManager.RTC, System.currentTimeMillis() + 60 * 60_000L,
-                android.app.AlarmManager.INTERVAL_DAY, pi);
+        if (!auto()) return;
+        am.set(android.app.AlarmManager.RTC, nextCheck(System.currentTimeMillis(),
+                Plus.store().getLong(PREF_LAST_CHECK, 0), Plus.store().getLong(PREF_LAST_TRY, 0)), pi);
+    }
+
+    // After a restart or an update of Shelter (personal profile)
+    static void onStart(Context context) {
+        schedule(context);
+        // Just updated: the news about this version is old
+        if (known(context) == null) PlusNotify.cancel(context, PlusNotify.ID_UPDATE);
+    }
+
+    // Shelter was opened
+    public static void onOpen(Context context) {
+        if (!auto()) return;
+        long now = System.currentTimeMillis();
+        if (dueOnOpen(now, Plus.store().getLong(PREF_LAST_CHECK, 0), Plus.store().getLong(PREF_LAST_TRY, 0))) {
+            checkNow(context, null);
+        }
+    }
+
+    // Who wants to know (on the main thread) that a check by itself is over: the Plus tab while
+    // it shows
+    private static Runnable sListener = null;
+
+    public static void setListener(Runnable listener) {
+        sListener = listener;
+    }
+
+    public static void clearListener(Runnable listener) {
+        if (sListener == listener) sListener = null;
+    }
+
+    private static final java.util.concurrent.atomic.AtomicBoolean sChecking =
+            new java.util.concurrent.atomic.AtomicBoolean(false);
+
+    // Checks on a thread of its own and tells the user about a new version; done (may be null)
+    // runs when it is over, on that thread
+    public static void checkNow(Context context, Runnable done) {
+        if (!sChecking.compareAndSet(false, true)) {
+            if (done != null) done.run();
+            return;
+        }
+        final Context app = context.getApplicationContext();
+        Plus.store().setLong(PREF_LAST_TRY, System.currentTimeMillis());
+        // Set now, for the case that Android ends the process before the answer is there
+        schedule(app);
+        new Thread(() -> {
+            try {
+                tell(app, fetchLatest());
+            } catch (Exception e) {
+                DebugLog.d("Update: check failed: " + e);
+            } finally {
+                sChecking.set(false);
+                try {
+                    schedule(app);
+                } catch (RuntimeException e) {
+                    DebugLog.e("Update: could not plan the next check", e);
+                }
+                new android.os.Handler(android.os.Looper.getMainLooper()).post(() -> {
+                    if (sListener != null) sListener.run();
+                });
+                if (done != null) done.run();
+            }
+        }, "UpdateCheck").start();
+    }
+
+    // A notification and the event update_available, once for each version
+    private static void tell(Context app, Release r) {
+        // Switched off meanwhile, no newer version, or its file is not there yet
+        if (!auto() || known(app) == null) return;
+        if (r.tag.equals(Plus.store().getString(PREF_SEEN, ""))
+                || r.tag.equals(Plus.store().getString(PREF_NOTIFIED, ""))) return;
+        Plus.store().setString(PREF_NOTIFIED, r.tag);
+        // Shelter's own language, also while no screen is open
+        Context context = net.typeblog.shelter.util.AppLocales.appContext(app);
+        Intent open = new Intent().setClassName(app, "net.typeblog.shelter.ui.MainScreenActivity")
+                .putExtra("plusPage", "net.typeblog.shelter.ui.UpdatesPage")
+                .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+        String summary = r.summary(), tap = context.getString(R.string.update_available_desc);
+        PlusNotify.post(context, PlusNotify.ID_UPDATE, context.getString(R.string.update_available_title, r.tag),
+                summary.isEmpty() ? tap : summary + "\n\n" + tap, PendingIntent.getActivity(app, 2, open,
+                        PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE));
+        android.os.Bundle ev = new android.os.Bundle();
+        ev.putString("version", r.tag);
+        Api.emit(app, "update_available", ev);
+    }
+
+    // The user is looking at this version: nothing more to tell about it
+    public static void seen(Context context, Release r) {
+        if (r == null || r.tag == null) return;
+        Plus.store().setString(PREF_SEEN, r.tag);
+        if (r.tag.equals(Plus.store().getString(PREF_NOTIFIED, ""))) {
+            PlusNotify.cancel(context, PlusNotify.ID_UPDATE);
+        }
     }
 
     static void backgroundCheck(Context context, android.content.BroadcastReceiver.PendingResult pending) {
-        new Thread(() -> {
-            try {
-                Release r = fetchLatest();
-                if (isNewer(context, r) && !r.tag.equals(Plus.store().getString(PREF_SEEN, ""))) {
-                    Intent open = new Intent().setClassName(context, "net.typeblog.shelter.ui.MainScreenActivity")
-                            .putExtra("plusPage", "net.typeblog.shelter.ui.UpdatesPage")
-                            .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
-                    PlusNotify.post(context, PlusNotify.ID_UPDATE, context.getString(R.string.update_available_title, r.tag),
-                            context.getString(R.string.update_available_desc), PendingIntent.getActivity(context, 2, open,
-                                    PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE));
-                    android.os.Bundle ev = new android.os.Bundle();
-                    ev.putString("version", r.tag);
-                    Api.emit(context, "update_available", ev);
-                }
-            } catch (Exception e) {
-                DebugLog.d("Update: daily check failed: " + e);
-            } finally {
-                pending.finish();
-            }
-        }, "UpdateCheck").start();
+        if (!auto()) {
+            pending.finish();
+            return;
+        }
+        checkNow(context, pending::finish);
     }
 }

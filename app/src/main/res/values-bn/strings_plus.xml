@@ -615,7 +615,7 @@
     <string name="update_whats_new">নতুন কী আছে</string>
     <string name="update_error">দেখা যায়নি: %1$s</string>
     <string name="update_no_apk">এই রিলিজে এখনও কোনো অ্যাপ ফাইল নেই। পরে আবার চেষ্টা করুন।</string>
-    <string name="update_confirm">GitHub থেকে %1$s ডাউনলোড করে ইনস্টল করবেন? Android তার ইনস্টল স্ক্রিন দেখাবে; সেখানে নিশ্চিত করুন। Shelter কিছুক্ষণের জন্য বন্ধ হয়ে আবার ফিরে আসবে।</string>
+    <string name="update_confirm">GitHub থেকে %1$s ডাউনলোড করে ইনস্টল করবেন? Android তার ইনস্টল স্ক্রিন দেখাবে; সেখানে নিশ্চিত করুন। এর জন্য Shelter বন্ধ হবে; পরে আবার খুলুন।</string>
     <string name="update_install">ডাউনলোড ও ইনস্টল করুন</string>
     <string name="update_downloading">ডাউনলোড হচ্ছে…</string>
     <string name="update_installing">Android-এর ইনস্টলারের হাতে দেওয়া হচ্ছে…</string>
@@ -628,8 +628,8 @@
     <string name="update_available_title">Shelter Plus %1$s এসেছে</string>
     <string name="update_available_desc">নতুন কী আছে দেখতে ও ইনস্টল করতে ট্যাপ করুন।</string>
     <string name="update_auto_title">স্বয়ংক্রিয়ভাবে</string>
-    <string name="update_auto">দিনে একবার দেখুন</string>
-    <string name="update_auto_desc">নতুন সংস্করণ এলে একটি বিজ্ঞপ্তি জানাবে। বন্ধ থাকলে Shelter শুধু তখনই দেখে, যখন আপনি “আপডেট আছে কি না দেখুন”-এ ট্যাপ করেন।</string>
+    <string name="update_auto">নতুন সংস্করণের খবর জানান</string>
+    <string name="update_auto_desc">নতুন সংস্করণ এলে এবং তাতে কী নতুন আছে, তা একটি বিজ্ঞপ্তি জানাবে। এর জন্য Shelter দিনে প্রায় চারবার এবং আপনি এটি খুললে GitHub-এ খোঁজ নেয়। বন্ধ থাকলে Shelter শুধু তখনই দেখে, যখন আপনি “আপডেট আছে কি না দেখুন”-এ ট্যাপ করেন।</string>
     <string name="update_other">অন্য উপায়</string>
     <string name="update_other_status">Obtainium বা রিলিজ পেজ</string>
     <string name="update_obtainium">Obtainium দিয়ে আপডেট পান</string>
@@ -638,7 +638,10 @@
     <string name="update_obtainium_get">খুলুন</string>
     <string name="update_releases">সব রিলিজ</string>
     <string name="update_releases_desc">আপনার ব্রাউজারে রিলিজ পেজ খুলুন</string>
-    <string name="update_privacy">আপডেট পরীক্ষা অনলাইনে যায় শুধু github.com-এ, এবং শুধু যখন আপনি “আপডেট আছে কি না দেখুন”-এ ট্যাপ করেন বা দৈনিক চেক চালু রেখেছেন। ডাউনলোড করা ফাইল তখনই ইনস্টল হয়, যখন সেটি আপনার কাছে থাকা অ্যাপের ডেভেলপারেরই সাইন করা।</string>
+    <string name="update_privacy">আপডেট পরীক্ষা অনলাইনে যায় শুধু github.com-এ: যখন আপনি “আপডেট আছে কি না দেখুন”-এ ট্যাপ করেন, আর “নতুন সংস্করণের খবর জানান” চালু থাকলে দিনে প্রায় চারবার এবং Shelter খুললে। যেকোনো ওয়েবসাইটের মতো GitHub আপনার ইন্টারনেট ঠিকানা দেখতে পায়। ডাউনলোড করা ফাইল তখনই ইনস্টল হয়, যখন সেটি আপনার কাছে থাকা অ্যাপের ডেভেলপারেরই সাইন করা।</string>
+    <string name="update_offer_title">নতুন সংস্করণের খবর</string>
+    <string name="update_offer_text">এখন থেকে নতুন সংস্করণ এলে এবং তাতে কী নতুন আছে, তা Shelter আপনাকে জানাবে।\n\nএর জন্য এটি দিনে প্রায় চারবার এবং আপনি Shelter খুললে GitHub-এ খোঁজ নেয়। যেকোনো ওয়েবসাইটের মতো GitHub আপনার ইন্টারনেট ঠিকানা দেখতে পায়। আপনার বা আপনার অ্যাপের কোনো তথ্য পাঠানো হয় না।\n\nযেকোনো সময় বদলাতে পারবেন: Plus ট্যাব, আপডেট।</string>
+    <string name="update_offer_off">বন্ধই থাক</string>
 
     <!-- Crash report -->
     <string name="crash_title">গতবার Shelter Plus বন্ধ হয়ে গিয়েছিল</string>

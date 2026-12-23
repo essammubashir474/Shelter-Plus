@@ -40,4 +40,6 @@
     <string name="guide_goal_privacy_short">Privacy</string>
     <!-- max 14: tile. No goal in mind yet: the user only wants to look around -->
     <string name="guide_goal_explore_short">Just looking</string>
+    <!-- max 14 -->
+    <string name="guide_goal_alone_short">No guide</string>
 </resources>

@@ -21,4 +21,5 @@
     <string name="guide_goal_work_short">কাজ</string>
     <string name="guide_goal_privacy_short">গোপনীয়তা</string>
     <string name="guide_goal_explore_short">শুধু দেখছি</string>
+    <string name="guide_goal_alone_short">গাইড ছাড়া</string>
 </resources>

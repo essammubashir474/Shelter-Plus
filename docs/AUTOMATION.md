@@ -332,7 +332,7 @@ Every event has:
 | `apps_unfrozen` | Work apps were unfrozen by Shelter. | `packages`, `count` | yes |
 | `limit_reached` | A work app used up its daily limit (minutes or opens) and was paused for the rest of the day. | `package` (text), `label` (text: the app's name), `kind` (text: `minutes` or `opens`) | yes |
 | `app_installed` | An app was newly installed in the work profile (not an update, not an unfreeze). | `package` (text) | yes |
-| `update_available` | The daily update check found a newer Shelter Plus. | `version` (text: the release tag) | no |
+| `update_available` | Shelter found a newer version of itself. | `version` (text: the release tag) | no |
 
 The feature pages send these events too. Each is described on its page (linked in the first column).
 
@@ -375,7 +375,7 @@ More conditions:
 - `app_installed` is only noticed while Shelter's watcher runs in the work profile. It runs while any of these is in use: freeze after leaving an app, freeze when the screen is off, per-app freeze delays, untrusted apps, "internet only while open" or incognito apps, daily limits, the calendar mode, shake to freeze, a rule with a trigger other than "time", strict start, a profile-wide permission switch, or a feature of the newer pages that watches the work profile (for example lock when I leave, opens per day, the template for new apps).
 - `apps_frozen` / `apps_unfrozen` are not sent by a few older paths: "Auto Freeze when the screen locks" after an app was opened with "Unfreeze and open" or its home screen shortcut, extra apps unfrozen together with a shortcut's app, and turning system apps on or off on the Work tab.
 - `limit_reached` needs daily limits and usage access for Shelter inside the work profile.
-- `update_available` needs **Check once a day** on the Updates page (or `main.setBool` with `plus_update_auto`). It is sent on each daily check while there is a newer version you have not yet looked at on the Updates page.
+- `update_available` needs **Tell me about new versions** on the Updates page (or `main.setBool` with `plus_update_auto`). Shelter then looks about four times a day and when it is opened. The event is sent once for each new version, and not at all if you saw the version on the Updates page first. (Up to 2.1.1: on each daily check until you looked at it.)
 
 ### Listening
 
@@ -2334,7 +2334,7 @@ Switches kept in the personal profile.
 | `plus_egg` | Hatching egg |
 | `plus_simple_view` | Simple view: app lists show names only, the groups of the Plus tab start folded |
 | `plus_seasonal` | Festival greetings |
-| `plus_update_auto` | Updates page: check once a day (needed for `update_available`) |
+| `plus_update_auto` | Updates page: tell me about new versions (needed for `update_available`). Setting it, to either value, also answers the question Shelter asks about this once. |
 | `plus_strip_location` | Untrusted apps page: remove the location from photos (sets the work profile's copy too) |
 | `api_events` | Automation: "Tell automation apps what happens" |
 
@@ -2361,7 +2361,7 @@ adb shell am start -a net.typeblog.shelter.api.COMMAND -n net.typeblog.shelter/.
 Ask the project's GitHub releases for the newest version (needs internet). It only checks; downloading and installing are done on the Updates page.
 
 **Arguments:** none.
-**Returns:** `latest` (text: newest release tag), `installed` (text: your version), `newer` (boolean). On a network problem `ok=false` with the reason.
+**Returns:** `latest` (text: newest release tag), `installed` (text: your version), `newer` (boolean), `news` (text: the first lines of the release text, without Markdown marks; from 2.1.2). On a network problem `ok=false` with the reason.
 **Access:** normal.
 
 ```sh
@@ -2646,7 +2646,7 @@ Macro A. Trigger: **Day/Time**, Sunday 10:00.
 Macro B. Trigger: **Intent Received**, action `net.typeblog.shelter.api.RESULT`, extra `request_id` = `upd`, extra `newer` → text variable `shelter_newer`, extra `latest` → `shelter_latest`.
 Action: **If** `shelter_newer` equals `true` → **Notification** `Shelter Plus {v=shelter_latest} is out`.
 
-Or let Shelter check daily (`main.setBool`, `key` = `plus_update_auto`, `value` = `true`) and listen for the event `update_available`.
+Or let Shelter check by itself (`main.setBool`, `key` = `plus_update_auto`, `value` = `true`) and listen for the event `update_available`.
 
 ---
 

@@ -424,6 +424,10 @@
     <string name="automation_timing_hint">На некоторых телефонах Android выполняет это с опозданием на несколько минут, пока телефон бездействует. Для настройки «Заморозка, когда экран выключен» Shelter показывает беззвучное уведомление в рабочем профиле — именно благодаря ему он замечает выключение экрана.</string>
     <string name="automation_notification_title">Автоматическая заморозка включена</string>
     <string name="automation_notification_desc">Shelter следит за выключением экрана или уходом из рабочего приложения, как задано в разделе «Автозаморозка, правила».</string>
+    <string name="watch_notification_title">Shelter работает в фоне</string>
+    <string name="watch_notification_desc">Нужно для: %1$s</string>
+    <string name="watch_notification_desc_other">Это нужно для одной из ваших настроек.</string>
+    <string name="watch_reason_incognito">Приложения инкогнито</string>
     <string name="automation_category_api">Другие приложения</string>
     <string name="automation_api">Разрешить другим приложениям управлять Shelter</string>
     <string name="automation_api_desc">Тогда MacroDroid, Tasker и подобные приложения смогут замораживать, размораживать, запускать и блокировать. По умолчанию выключено: пока это включено, любое приложение на телефоне может отправлять такие запросы.</string>

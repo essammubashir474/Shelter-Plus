@@ -189,6 +189,11 @@ public final class FeatAuto extends FeatureGroup {
     }
 
     @Override
+    public void watcherReasons(java.util.Set<Integer> titles) {
+        if (Rules.usesPhone() || Rules.anyStateRule() || Rules.usesApps()) titles.add(R.string.rules_title);
+    }
+
+    @Override
     public void onScreenChanged(Context context, Set<String> onScreen) {
         if (Rules.usesApps()) Rules.onScreen(context, onScreen);
         // No rule looks at the screen: what was last seen would only get old

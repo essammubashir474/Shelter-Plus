@@ -333,6 +333,11 @@ public final class FeatAppCare extends FeatureGroup {
     }
 
     @Override
+    public void watcherReasons(java.util.Set<Integer> titles) {
+        if (AppCareTemplate.on()) titles.add(net.typeblog.shelter.R.string.appcare_template);
+    }
+
+    @Override
     public void onTick(Context context, long now) {
         // In case listening failed when the process started; and the link may be open now
         AppCareTemplate.ensureListening(context);

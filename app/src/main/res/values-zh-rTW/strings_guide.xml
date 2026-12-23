@@ -43,7 +43,9 @@
     <string name="guide_goal_privacy">隱私</string>
     <string name="guide_goal_privacy_desc">更少追蹤器、更少權限，還有私密的鍵盤</string>
     <string name="guide_goal_explore">隨便看看</string>
+    <string name="guide_goal_alone">自己來，不要指南</string>
     <string name="guide_goal_explore_desc">先走幾步，看看工作資料夾能做什麼</string>
+    <string name="guide_goal_alone_desc">沒有步驟，也沒有提醒。所有功能都在「Plus」分頁。</string>
 
     <!-- 目標的檢查清單 -->
     <string name="guide_goal_lead">你要用工作資料夾做什麼？</string>
@@ -52,6 +54,11 @@
     <string name="guide_goal_todo">尚未完成</string>
     <string name="guide_goal_optional">選用</string>
     <string name="guide_goal_done">已完成</string>
+    <string name="guide_step_tick">將這個步驟標為已完成</string>
+    <string name="guide_step_tick_desc">或者略過。它會移到「已完成」，你可以在那裡放回來</string>
+    <string name="guide_step_ticked">由你標為已完成</string>
+    <string name="guide_step_ticked_text">這個步驟是你自己標為已完成的。Shelter 沒有為此變更任何設定。</string>
+    <string name="guide_step_untick">放回來</string>
     <plurals name="guide_goal_n_steps">
         <item quantity="other">%d 步</item>
     </plurals>
@@ -449,13 +456,13 @@
     <string name="guide_self_intro">Shelter 是你手機上的訪客，對工作資料夾擁有很大的權力。以下是它擁有的權限，以及它如何使用網路。</string>
     <string name="guide_self_lead">Shelter 能在你的手機上做什麼，以及何時連網。</string>
     <string name="guide_self_status_ask">只在你要求時連網</string>
-    <string name="guide_self_status_daily">每天連網一次，檢查更新</string>
+    <string name="guide_self_status_daily">會自動連網檢查更新</string>
     <string name="guide_self_status_filter">為廣告過濾器和更新連網</string>
     <string name="guide_self_status_filter_only">只為廣告過濾器連網</string>
     <string name="guide_self_online">連網</string>
     <string name="guide_self_update">檢查更新</string>
     <string name="guide_self_last_check">上次檢查：%1$s</string>
-    <string name="guide_self_update_how_auto">每天一次，以及你輕觸「檢查更新」時</string>
+    <string name="guide_self_update_how_auto">每天約四次、開啟 Shelter 時，以及你輕觸「檢查更新」時</string>
     <string name="guide_self_update_how_manual">只在你輕觸「檢查更新」時。Shelter 會向 GitHub 查詢最新版本</string>
     <string name="guide_self_filter">廣告與追蹤器過濾器（工作資料夾）</string>
     <string name="guide_self_filter_short">廣告與追蹤器過濾器</string>

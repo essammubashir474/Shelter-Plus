@@ -267,6 +267,11 @@ public final class FeatLock extends FeatureGroup {
     }
 
     @Override
+    public void watcherReasons(java.util.Set<Integer> titles) {
+        if (leaveMinutes() >= 0) titles.add(R.string.lockplus_leave);
+    }
+
+    @Override
     public void onPoliciesEnforced(Context context) {
         // Shelter has just rebuilt its cross-profile filters, which removes the way from the
         // personal side to Shelter's lock screens: put it back (adding one that exists does

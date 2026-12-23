@@ -45,6 +45,22 @@ public final class Watch {
                 || Features.wantsForeground();
     }
 
+    // The titles of the settings behind wanted(), for the watcher's notification: keep the two
+    // in step
+    public static java.util.List<Integer> reasons() {
+        java.util.Set<Integer> r = new java.util.LinkedHashSet<>();
+        if (Plus.store().getBoolean(Quarantine.PREF_STRICT, false)) r.add(net.typeblog.shelter.R.string.quarantine_strict);
+        if (!Plus.getSet(Quarantine.PREF_DENIED_GROUPS).isEmpty()) r.add(net.typeblog.shelter.R.string.quarantine_switches);
+        if (!Plus.getSet(Quarantine.PREF_INCOGNITO).isEmpty()) r.add(net.typeblog.shelter.R.string.watch_reason_incognito);
+        if (!Plus.getSet(Quarantine.PREF_FG_NET).isEmpty()) r.add(net.typeblog.shelter.R.string.quarantine_fg_net_short);
+        if (!Focus.limits().isEmpty()) r.add(net.typeblog.shelter.R.string.focus_limits);
+        if (!Plus.store().getString(Focus.PREF_CAL_MODE, "").isEmpty()) r.add(net.typeblog.shelter.R.string.focus_calendar);
+        if (Shake.enabled()) r.add(net.typeblog.shelter.R.string.look_shake);
+        if (Rules.anyInWork()) r.add(net.typeblog.shelter.R.string.rules_title);
+        Features.watcherReasons(r);
+        return new java.util.ArrayList<>(r);
+    }
+
     // "Strict start" or a profile-wide permission switch: new apps must be handled the moment
     // they are installed, before they are first opened
     public static boolean watchesNewApps() {

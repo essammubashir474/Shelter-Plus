@@ -257,6 +257,7 @@ final class SettingsIndex {
             new Entry("FocusPage", R.string.life_p_release, R.string.life_p_release_desc, R.string.hub_focus, R.string.life_p),
             new Entry("GuideGoalPage", R.string.guide_goal_yours, 0, R.string.guide_goal, 0),
             new Entry("GuideGoalPage", R.string.guide_goal_next, 0, R.string.guide_goal, 0),
+            new Entry("GuideGoalPage", R.string.guide_step_tick, R.string.guide_step_tick_desc, R.string.guide_goal, R.string.guide_goal_next),
             new Entry("GuideGoalPage", R.string.guide_goal_steps, 0, R.string.guide_goal, 0),
             new Entry("GuideGoalPage", R.string.guide_goal_optional, 0, R.string.guide_goal, 0),
             new Entry("GuideGoalPage", R.string.guide_goal_done, 0, R.string.guide_goal, 0),

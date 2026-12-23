@@ -23,4 +23,5 @@
     <string name="guide_goal_work_short">العمل</string>
     <string name="guide_goal_privacy_short">الخصوصية</string>
     <string name="guide_goal_explore_short">مجرد استكشاف</string>
+    <string name="guide_goal_alone_short">بدون دليل</string>
 </resources>

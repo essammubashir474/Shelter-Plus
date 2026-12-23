@@ -378,6 +378,11 @@ public final class FeatLife extends FeatureGroup {
     }
 
     @Override
+    public void watcherReasons(java.util.Set<Integer> titles) {
+        if (wantsForeground()) titles.add(R.string.life_opens);
+    }
+
+    @Override
     public void onScreenChanged(Context context, Set<String> onScreen) {
         Focus.onScreenChanged(context, onScreen);
     }

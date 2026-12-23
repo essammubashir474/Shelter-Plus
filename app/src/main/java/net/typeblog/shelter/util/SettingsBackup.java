@@ -20,7 +20,8 @@ public class SettingsBackup {
     // or only describe the moment (caches, running sessions, what the other profile reported)
     private static final String[] PLUS_PRIVATE = {
             "plus_notification_history", "plus_calc_code", "plus_state_", "plus_tracker_cache",
-            "plus_update_last_check", "plus_update_seen", "plus_mode_cache", "plus_known_personal_apps",
+            "plus_update_last_check", "plus_update_seen", "plus_update_last_try", "plus_update_latest",
+            "plus_update_notified", "plus_update_offered", "plus_update_card_hidden", "plus_mode_cache", "plus_known_personal_apps",
             "plus_focus_until", "plus_focus_start", "plus_focus_frozen", "plus_limited_today",
             "plus_calendar_active", "plus_calendar_previous", "plus_seen_apps", "plus_touched_",
             "plus_banner_", "plus_disposable", "plus_mode_current", "plus_working_calculator",

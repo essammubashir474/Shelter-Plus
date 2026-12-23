@@ -2,7 +2,7 @@
 <resources>
     <string name="netx_title">مزید نیٹ ورک کنٹرولز</string>
     <string name="netx_entry_desc">صرف Wi-Fi والی ایپس، فلٹر فہرستیں، خفیہ شدہ DNS، SafeSearch، VPN کے استثنا، Android کا نیٹ ورک لاگ، اور یہ کہ دفتری ایپس کیا دیکھ سکتی ہیں</string>
-    <string name="netx_intro">دفتری ایپس انٹرنیٹ تک کیسے پہنچتی ہیں، اس پر مزید کنٹرول۔ یہاں کا سب کچھ اسی فون پر رہتا ہے: Shelter صرف تب آن لائن جاتا ہے جب آپ ایسا بٹن ٹیپ کریں جس پر یہ لکھا ہو۔</string>
+    <string name="netx_intro">دفتری ایپس انٹرنیٹ تک کیسے پہنچتی ہیں، اس پر مزید کنٹرول۔ یہاں کا سب کچھ اسی فون پر رہتا ہے: جب تک آپ ایسی چیز پر ٹیپ نہ کریں جس پر یہ لکھا ہو، اس صفحے کا کچھ بھی آن لائن نہیں جاتا۔</string>
     <string name="netx_needs_android">Android %1$d یا اس سے نیا درکار ہے۔</string>
     <string name="netx_needs_filter">فلٹر فہرستیں، خفیہ شدہ DNS اور SafeSearch اشتہار اور ٹریکر فلٹر کے ذریعے کام کرتے ہیں، جو بند ہے۔ جب آپ ان میں سے کوئی ترتیب چنیں گے تو Shelter اسے آن کرنے کی پیشکش کرے گا۔</string>
     <string name="netx_filter_off">اشتہار اور ٹریکر فلٹر بند ہے</string>

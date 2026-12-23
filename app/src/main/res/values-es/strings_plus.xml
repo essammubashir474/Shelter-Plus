@@ -621,7 +621,7 @@
     <string name="update_whats_new">Novedades</string>
     <string name="update_error">No se pudo comprobar: %1$s</string>
     <string name="update_no_apk">Esta versión aún no tiene el archivo de la app. Inténtalo más tarde.</string>
-    <string name="update_confirm">¿Descargar %1$s de GitHub e instalarla? Android mostrará su pantalla de instalación; confirma allí. Shelter se cerrará un momento y volverá.</string>
+    <string name="update_confirm">¿Descargar %1$s de GitHub e instalarla? Android mostrará su pantalla de instalación; confirma allí. Shelter se cerrará para ello; vuelve a abrirlo después.</string>
     <string name="update_install">Descargar e instalar</string>
     <string name="update_downloading">Descargando…</string>
     <string name="update_installing">Pasándola al instalador de Android…</string>
@@ -634,8 +634,8 @@
     <string name="update_available_title">Ya está disponible Shelter Plus %1$s</string>
     <string name="update_available_desc">Toca para ver las novedades e instalarla.</string>
     <string name="update_auto_title">Automáticamente</string>
-    <string name="update_auto">Comprobar una vez al día</string>
-    <string name="update_auto_desc">Una notificación te avisa cuando hay una versión nueva. Desactivado: Shelter solo comprueba cuando tocas \"Buscar actualizaciones\".</string>
+    <string name="update_auto">Avisarme de las versiones nuevas</string>
+    <string name="update_auto_desc">Una notificación te avisa cuando hay una versión nueva y te dice qué trae. Para ello, Shelter consulta GitHub unas cuatro veces al día y cuando lo abres. Desactivado: Shelter solo comprueba cuando tocas \"Buscar actualizaciones\".</string>
     <string name="update_other">Otras formas</string>
     <string name="update_other_status">Obtainium o la página de versiones</string>
     <string name="update_obtainium">Recibir actualizaciones con Obtainium</string>
@@ -644,7 +644,10 @@
     <string name="update_obtainium_get">Abrir</string>
     <string name="update_releases">Todas las versiones</string>
     <string name="update_releases_desc">Abre la página de versiones en tu navegador</string>
-    <string name="update_privacy">La comprobación de actualizaciones solo se conecta a github.com, y solo cuando tocas \"Buscar actualizaciones\" o si activaste la comprobación diaria. Una descarga solo se instala si está firmada por el mismo desarrollador que la app que tienes.</string>
+    <string name="update_privacy">La comprobación de actualizaciones solo se conecta a github.com: cuando tocas \"Buscar actualizaciones\" y, si \"Avisarme de las versiones nuevas\" está activado, unas cuatro veces al día y al abrir Shelter. GitHub ve tu dirección de internet, como cualquier sitio web. Una descarga solo se instala si está firmada por el mismo desarrollador que la app que tienes.</string>
+    <string name="update_offer_title">Avisos de versiones nuevas</string>
+    <string name="update_offer_text">A partir de ahora, Shelter te avisa cuando hay una versión nueva y te dice qué trae.\n\nPara ello consulta GitHub unas cuatro veces al día y cuando abres Shelter. GitHub ve tu dirección de internet, como cualquier sitio web. No se envía nada sobre ti ni sobre tus apps.\n\nPuedes cambiarlo cuando quieras: pestaña Plus, Actualizaciones.</string>
+    <string name="update_offer_off">Dejarlo desactivado</string>
 
     <!-- Crash report -->
     <string name="crash_title">Shelter Plus se detuvo la última vez</string>

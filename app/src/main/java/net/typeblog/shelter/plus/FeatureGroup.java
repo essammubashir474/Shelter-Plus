@@ -162,6 +162,12 @@ public abstract class FeatureGroup {
         return false;
     }
 
+    // Work profile: whenever wantsWatcher() or wantsForeground() is true, add the title
+    // (R.string) of each setting that is the reason, as its page shows it. The watcher's
+    // notification names them, so the user knows what to switch off to be rid of it.
+    public void watcherReasons(java.util.Set<Integer> titles) {
+    }
+
     // Work profile: keep the slow tick (about once a minute) going while the screen is off.
     // Costs battery: only return true while a feature really needs it.
     public boolean wantsTicksWhileScreenOff() {

@@ -7,7 +7,7 @@ On MagicOS the original app could not show the apps in the work profile, could n
 
 **Shelter Plus by Essam.** Original app by Peter Cai (PeterCxy) and the Shelter contributors. See [Credits](#credits).
 
-Tested on: Honor Win2 (BRM-AN00), MagicOS 11.0 / Android 17, not rooted, and on emulators with Android 7.0, 8.0, 10, 11, 12, 13, 14, 15 and 16 (2.1.1). It has not been tested on other real devices.
+Tested on: Honor Win2 (BRM-AN00), MagicOS 11.0 / Android 17, not rooted, and on emulators with Android 7.0, 8.0, 10, 11, 12, 13, 14, 15 and 16 (2.1.1). A user reports that 2.1.0 runs well on One UI 9 ([issue 1](https://github.com/essammubashir474/Shelter-Plus/issues/1)). It has not been tested on other real devices.
 
 Up to 1.9.1-honor4 this fork was called "Shelter — Honor / MagicOS fix", and this repository was `Shelter-Honor-Fix` (old links redirect here). The app is still the package `net.typeblog.shelter`, so Shelter Plus installs over those builds and keeps your work profile.
 
@@ -36,6 +36,7 @@ The full list, with what each setting does, is in [CHANGELOG.md](CHANGELOG.md) (
   - **Help**: a health check, help pages and recipes, search across every setting, in-app updates from GitHub.
   - **Automation for everything**: every command of Shelter and Shelter Plus can be sent by MacroDroid, Tasker, Automate or adb, with the answer and events (mode changed, apps frozen, limit reached...) sent back. See [docs/AUTOMATION.md](docs/AUTOMATION.md) and the ready-made MacroDroid macros in [docs/macros](docs/macros).
   - Translated into Arabic, Bengali, Chinese (simplified and traditional), Hindi, Indonesian, Portuguese (Brazil), Russian, Spanish, Turkish, Ukrainian and Urdu (the Plus features; machine-assisted, corrections welcome).
+- **New in 2.1.2** (see the top of [CHANGELOG.md](CHANGELOG.md)): Shelter tells you when a new version is out and what is new in it; the notification of the work profile names the setting that keeps Shelter running; steps of the set-up guide can be marked as done or skipped, and there is a goal without a guide.
 - **Fixed in 2.1.1** (from testing on emulators with Android 7.0 to 16; see the top of [CHANGELOG.md](CHANGELOG.md)): Shelter's lock asks again after Shelter was away for a minute or the screen went off; emergency events go only to the apps you choose; a locked work profile after a restart offers Unlock; set-up without the Play Store on Android 13+; built-in apps copied into the work profile count as work apps; fixes for Android 7, 8, 10, 11 and 12.
 - **New in 2.1.0** (tested on Android 16 emulators, not yet on a phone; see the top of [CHANGELOG.md](CHANGELOG.md)). A simpler Plus tab and simpler pages, new cards on the Plus tab, and new parts of the pages it already had:
   - **Lock and pause**: lock the work profile now, after a time without use, or when you leave the work apps; a stronger work lock (no fingerprint, a stronger PIN, the PIN again every few hours); deep lock; pausing the whole work profile with Shizuku, also every day at set times; a recovery code to set a new work PIN if you forget it.
@@ -59,10 +60,10 @@ The Plus tab (2.0.0) and everything new in 2.1.0 have been tested on Android 16 
 Internet access
 ===
 
-Up to 1.9.1-honor7 Shelter Plus had no internet permission. From 2.0.0 it has one, for two features that are both off until you use them:
+Up to 1.9.1-honor7 Shelter Plus had no internet permission. From 2.0.0 it has one. It started with two features:
 
-- **Updates**: when you tap "Check now" on the Updates page (or switch on the daily check), Shelter Plus asks GitHub's API for the latest release of this repository and, if you tap Install, downloads the APK from this repository. It installs only an APK with the same package name, signed with the same key, and a higher version.
-- **The ad and tracker filter**: work apps' name lookups pass through Shelter Plus, which asks the network's own DNS server (or, on Android 10 and later, the system resolver, which respects Private DNS) for the names that are not blocked. If the network names no DNS server, Quad9 (9.9.9.9) is asked instead.
+- **Updates**: Shelter Plus asks GitHub's API for the latest release of this repository when you tap "Check now" on the Updates page. From 2.1.2 it also asks by itself, about four times a day and when you open it, so it can tell you about a new version. It says so in a window the first time you open 2.1.2, with a button to leave this off, and does not ask by itself before you have answered. You can change it at any time: Plus tab, Updates, "Tell me about new versions". GitHub sees your internet address, as every website does; nothing about you, your phone or your apps is sent. If you tap Install, it downloads the APK from this repository. It installs only an APK with the same package name, signed with the same key, and a higher version.
+- **The ad and tracker filter**, off until you switch it on: work apps' name lookups pass through Shelter Plus, which asks the network's own DNS server (or, on Android 10 and later, the system resolver, which respects Private DNS) for the names that are not blocked. If the network names no DNS server, Quad9 (9.9.9.9) is asked instead.
 
 2.1.0 adds four features that go online, each only when you use it:
 

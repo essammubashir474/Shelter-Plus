@@ -4,7 +4,7 @@
     <!-- Sayfa -->
     <string name="netx_title">Daha fazla ağ kontrolü</string>
     <string name="netx_entry_desc">Yalnızca Wi-Fi kullanan uygulamalar, filtre listeleri, şifreli DNS, Güvenli Arama, VPN istisnaları, Android\'in ağ günlüğü ve iş uygulamalarının gördükleri</string>
-    <string name="netx_intro">İş uygulamalarının internete nasıl çıktığı üzerinde daha fazla kontrol. Buradaki her şey bu telefonda kalır: Shelter yalnızca bunu söyleyen bir düğmeye dokunduğunuzda internete çıkar.</string>
+    <string name="netx_intro">İş uygulamalarının internete nasıl çıktığı üzerinde daha fazla kontrol. Buradaki her şey bu telefonda kalır: bunu söyleyen bir şeye dokunana kadar bu sayfadaki hiçbir şey internete çıkmaz.</string>
     <string name="netx_needs_android">Android %1$d veya üstü gerekli.</string>
     <string name="netx_needs_filter">Filtre listeleri, şifreli DNS ve Güvenli Arama, reklam ve izleyici filtresi üzerinden çalışır; filtre şu anda kapalı. Bu ayarlardan birini seçtiğinizde Shelter onu açmayı önerir.</string>
     <string name="netx_filter_off">Reklam ve izleyici filtresi kapalı</string>

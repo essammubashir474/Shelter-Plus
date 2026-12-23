@@ -621,7 +621,7 @@
     <string name="update_whats_new">What is new</string>
     <string name="update_error">Could not check: %1$s</string>
     <string name="update_no_apk">This release has no app file yet. Try again later.</string>
-    <string name="update_confirm">Download %1$s from GitHub and install it? Android shows its install screen; confirm there. Shelter closes for a moment and comes back.</string>
+    <string name="update_confirm">Download %1$s from GitHub and install it? Android shows its install screen; confirm there. Shelter closes for this; open it again afterwards.</string>
     <string name="update_install">Download and install</string>
     <string name="update_downloading">Downloading…</string>
     <string name="update_installing">Handing it to Android\'s installer…</string>
@@ -634,8 +634,8 @@
     <string name="update_available_title">Shelter Plus %1$s is out</string>
     <string name="update_available_desc">Tap to see what is new and install it.</string>
     <string name="update_auto_title">Automatically</string>
-    <string name="update_auto">Check once a day</string>
-    <string name="update_auto_desc">A notification tells you when there is a new version. Off: Shelter only checks when you tap \"Check\".</string>
+    <string name="update_auto">Tell me about new versions</string>
+    <string name="update_auto_desc">A notification tells you when there is a new version, and what is new in it. For this Shelter asks GitHub about four times a day and when you open it. Off: Shelter only checks when you tap \"Check\".</string>
     <string name="update_other">Other ways</string>
     <!-- max 50: state of the "Other ways" section -->
     <string name="update_other_status">Obtainium or the releases page</string>
@@ -645,7 +645,11 @@
     <string name="update_obtainium_get">Open</string>
     <string name="update_releases">All releases</string>
     <string name="update_releases_desc">Open the releases page in your browser</string>
-    <string name="update_privacy">The update check goes online only to github.com, and only when you tap \"Check\" or switched on the daily check. A download is installed only if it is signed by the same developer as the app you have.</string>
+    <string name="update_privacy">The update check goes online only to github.com: when you tap \"Check\" and, if \"Tell me about new versions\" is on, about four times a day and when you open Shelter. GitHub sees your internet address, as every website does. A download is installed only if it is signed by the same developer as the app you have.</string>
+    <!-- Shown once when Shelter is opened: it now looks for new versions by itself -->
+    <string name="update_offer_title">News about new versions</string>
+    <string name="update_offer_text">From now on Shelter tells you when there is a new version, and what is new in it.\n\nFor this it asks GitHub about four times a day and when you open Shelter. GitHub sees your internet address, as every website does. Nothing about you or your apps is sent.\n\nYou can change this at any time: Plus tab, Updates.</string>
+    <string name="update_offer_off">Leave it off</string>
 
     <!-- Crash report -->
     <string name="crash_title">Shelter Plus stopped last time</string>

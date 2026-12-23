@@ -48,7 +48,9 @@
     <string name="guide_goal_privacy">الخصوصية</string>
     <string name="guide_goal_privacy_desc">متتبِّعات أقل، وأذونات أقل، ولوحة مفاتيح خاصة</string>
     <string name="guide_goal_explore">مجرد استكشاف</string>
+    <string name="guide_goal_alone">بمفردي، بدون دليل</string>
     <string name="guide_goal_explore_desc">بعض الخطوات الأولى لترى ما يمكن للملف الشخصي للعمل فعله</string>
+    <string name="guide_goal_alone_desc">بلا خطوات ولا تذكيرات. كل الميزات موجودة في تبويب Plus.</string>
 
     <!-- قائمة خطوات الهدف -->
     <string name="guide_goal_lead">فيمَ ستستخدم الملف الشخصي للعمل؟</string>
@@ -57,6 +59,11 @@
     <string name="guide_goal_todo">ما تبقى</string>
     <string name="guide_goal_optional">اختياري</string>
     <string name="guide_goal_done">تم</string>
+    <string name="guide_step_tick">ضع علامة على هذه الخطوة كمنجزة</string>
+    <string name="guide_step_tick_desc">أو تخطَّها. ستنتقل إلى «تم»، ومن هناك يمكنك إعادتها</string>
+    <string name="guide_step_ticked">وضعتَ عليها علامة «تم»</string>
+    <string name="guide_step_ticked_text">أنت من وضع علامة «تم» على هذه الخطوة. لم يغيّر Shelter أي إعداد من أجلها.</string>
+    <string name="guide_step_untick">إعادتها</string>
     <plurals name="guide_goal_n_steps">
         <item quantity="zero">%d خطوة</item>
         <item quantity="one">خطوة واحدة</item>
@@ -541,7 +548,7 @@
     <string name="guide_self_intro">يعمل Shelter كضيف على هاتفك، وله صلاحيات كبيرة على الملف الشخصي للعمل. إليك ما يملكه، وما يفعله بالإنترنت.</string>
     <string name="guide_self_lead">ما يستطيع Shelter فعله على هاتفك، ومتى يتصل بالإنترنت.</string>
     <string name="guide_self_status_ask">يتصل بالإنترنت فقط عندما تطلب</string>
-    <string name="guide_self_status_daily">يتصل مرة يوميًا، للتحديثات</string>
+    <string name="guide_self_status_daily">يتصل بالإنترنت تلقائيًا، للتحديثات</string>
     <string name="guide_self_status_filter">متصل لفلتر الإعلانات والتحديثات</string>
     <string name="guide_self_online">الاتصال بالإنترنت</string>
     <string name="guide_self_update">البحث عن تحديثات</string>
@@ -623,7 +630,7 @@
     <string name="guide_listeners_missing">لا توجد في هاتفك شاشة كهذه لتطبيقات العمل. يمكن لصفحة «الإشعارات» في Shelter طلب هذا الوصول بدلًا منها.</string>
     <string name="guide_self_status_filter_only">متصل فقط لأجل فلتر الإعلانات</string>
     <string name="guide_self_last_check">آخر فحص: %1$s</string>
-    <string name="guide_self_update_how_auto">مرة يوميًا، وعندما تنقر «البحث عن تحديث»</string>
+    <string name="guide_self_update_how_auto">نحو أربع مرات يوميًا، وعند فتح Shelter، وعندما تنقر «البحث عن تحديث»</string>
     <string name="guide_self_update_how_manual">فقط عندما تنقر «البحث عن تحديث». يسأل Shelter موقع GitHub عن أحدث إصدار</string>
     <string name="guide_self_filter_counts">المفحوصة: %1$d، المحظورة: %2$d</string>
     <string name="guide_self_filter_how">مفعّل. يفحص Shelter المواقع التي تحاول تطبيقات العمل الوصول إليها ويحظر الإعلانات والمتتبِّعات. يستخدم خادم شبكتك نفسها، أو Quad9 إن لم يوجد</string>

@@ -21,7 +21,7 @@ import java.util.List;
 // one section it needs. Choosing a goal also switches on what needs no choice of the user's
 // ("strict start" for untrusted apps and privacy).
 public class GuideGoalPage extends PlusPage {
-    static final String[] GOALS = {"second", "untrusted", "kids", "work", "privacy", "explore"};
+    static final String[] GOALS = {"second", "untrusted", "kids", "work", "privacy", "explore", "none"};
 
     // Argument (String, a goal): set this goal on arrival (from the first-run goal tiles)
     static final String ARG_SET_GOAL = "setGoal";
@@ -53,6 +53,11 @@ public class GuideGoalPage extends PlusPage {
     protected int[] openSections() {
         if (mGoal.isEmpty()) return new int[]{R.string.guide_goal_yours};
         // The glossary row's own section (hub_help) stays in view too
+        // Choosing the goal switched something on: the row that says so ("Done") shows at once
+        if (mStrictApplied) {
+            return new int[]{R.string.guide_goal_next, R.string.guide_goal_steps, R.string.guide_goal_optional,
+                    R.string.guide_goal_done, R.string.hub_help};
+        }
         return new int[]{R.string.guide_goal_next, R.string.guide_goal_steps, R.string.guide_goal_optional,
                 R.string.hub_help};
     }
@@ -78,6 +83,8 @@ public class GuideGoalPage extends PlusPage {
                 return R.string.guide_goal_work;
             case "explore":
                 return R.string.guide_goal_explore;
+            case "none":
+                return R.string.guide_goal_alone;
             default:
                 return R.string.guide_goal_privacy;
         }
@@ -95,6 +102,8 @@ public class GuideGoalPage extends PlusPage {
                 return R.string.guide_goal_work_desc;
             case "explore":
                 return R.string.guide_goal_explore_desc;
+            case "none":
+                return R.string.guide_goal_alone_desc;
             default:
                 return R.string.guide_goal_privacy_desc;
         }
@@ -119,6 +128,9 @@ public class GuideGoalPage extends PlusPage {
             case "explore":
                 tile = R.string.guide_goal_explore_short;
                 break;
+            case "none":
+                tile = R.string.guide_goal_alone_short;
+                break;
             default:
                 tile = R.string.guide_goal_privacy_short;
                 break;
@@ -138,6 +150,8 @@ public class GuideGoalPage extends PlusPage {
                 return R.drawable.ic_p_work;
             case "explore":
                 return R.drawable.ic_p_sparkle;
+            case "none":
+                return R.drawable.ic_p_check;
             default:
                 return R.drawable.ic_p_privacy;
         }
@@ -162,8 +176,20 @@ public class GuideGoalPage extends PlusPage {
         }
     }
 
+    // Marked as done by hand (or skipped)?
+    private static boolean ticked(String step, Bundle s) {
+        ArrayList<String> ticked = s.getStringArrayList("ticked");
+        return ticked != null && ticked.contains(step);
+    }
+
     // 1 done, 0 to do, -1 nothing to tick (worth a look whenever)
     static int done(Context context, String step, Bundle s) {
+        int found = found(context, step, s);
+        return found == 0 && ticked(step, s) ? 1 : found;
+    }
+
+    // The same, by what Shelter sees on the phone alone
+    private static int found(Context context, String step, Bundle s) {
         switch (step) {
             case "dual":
             case "apps":
@@ -497,6 +523,23 @@ public class GuideGoalPage extends PlusPage {
         refresh();
     }
 
+    private void tick(String step, boolean done) {
+        Bundle a = args("step", step);
+        a.putBoolean("done", done);
+        Bundle r = work(FeatGuide.GOAL_STEP, a);
+        if (r != null && r.getBoolean("ok")) refresh();
+    }
+
+    // A step ticked by hand: open what it is about, or put it back on the list
+    private void askTicked(String step) {
+        PlusDialogs.card(requireContext(), stepIcon(step), pageColor(), getString(stepTitle(step)),
+                        getString(R.string.guide_step_ticked_text))
+                .setPositiveButton(R.string.launch, (d, w) -> run(step))
+                .setNegativeButton(R.string.guide_step_untick, (d, w) -> tick(step, false))
+                .setNeutralButton(android.R.string.cancel, null)
+                .show();
+    }
+
     private void noteApplied(Bundle r) {
         ArrayList<String> applied = r.getStringArrayList("applied");
         if (applied == null || !applied.contains("strictStart")) return;
@@ -591,6 +634,10 @@ public class GuideGoalPage extends PlusPage {
             String first = todo.get(0);
             Preference row = stepRow(next, first);
             row.setIcon(SettingsStyle.tile(c, stepIcon(first), pageColor()));
+            // Shelter ticks a step when it sees its setting. A step the user does not want, or
+            // did in a way Shelter cannot see, must not hold up the others (GitHub issue 1)
+            item(next, R.string.guide_step_tick, R.string.guide_step_tick_desc, R.drawable.ic_p_check,
+                    () -> tick(first, true));
         }
         // The other steps still to do (the section "Steps" of old, so links to it still work)
         if (todo.size() > 1) {
@@ -609,8 +656,10 @@ public class GuideGoalPage extends PlusPage {
         if (!finished.isEmpty()) {
             PreferenceCategory doneSection = section(screen, R.string.guide_goal_done);
             for (String step : finished) {
-                Preference row = item(doneSection, getString(stepTitle(step)), doneSummary(step, s),
-                        stepIcon(step), () -> run(step));
+                boolean byHand = found(c, step, s) == 0;
+                Preference row = item(doneSection, getString(stepTitle(step)),
+                        byHand ? getText(R.string.guide_step_ticked) : doneSummary(step, s),
+                        stepIcon(step), byHand ? () -> askTicked(step) : () -> run(step));
                 if ("strict".equals(step) && mStrictApplied) details(row, R.string.guide_goal_strict_on);
                 mark(row, MARK_OK);
             }

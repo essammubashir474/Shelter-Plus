@@ -4,7 +4,7 @@
     <!-- 页面 -->
     <string name="netx_title">更多网络控制</string>
     <string name="netx_entry_desc">仅限 Wi-Fi 的应用、过滤列表、加密 DNS、安全搜索、VPN 例外、Android 网络日志，以及工作应用能看到什么</string>
-    <string name="netx_intro">更好地控制工作应用如何上网。这里的一切都只留在这部手机上：只有当你点按写明要联网的按钮时，Shelter 才会联网。</string>
+    <string name="netx_intro">更好地控制工作应用如何上网。这里的一切都只留在这部手机上：在你点按写明要联网的项目之前，本页的任何功能都不会联网。</string>
     <string name="netx_needs_android">需要 Android %1$d 或更高版本。</string>
     <string name="netx_needs_filter">过滤列表、加密 DNS 和安全搜索都依靠广告和跟踪器过滤工作，而它目前是关闭的。当你选择其中某项设置时，Shelter 会提议开启它。</string>
     <string name="netx_filter_off">广告和跟踪器过滤已关闭</string>

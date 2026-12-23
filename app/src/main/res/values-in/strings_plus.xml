@@ -601,7 +601,7 @@
     <string name="update_whats_new">Yang baru</string>
     <string name="update_error">Tidak dapat memeriksa: %1$s</string>
     <string name="update_no_apk">Rilis ini belum punya file aplikasi. Coba lagi nanti.</string>
-    <string name="update_confirm">Unduh %1$s dari GitHub dan pasang? Android akan menampilkan layar pemasangannya; konfirmasikan di sana. Shelter akan tertutup sebentar lalu kembali.</string>
+    <string name="update_confirm">Unduh %1$s dari GitHub dan pasang? Android akan menampilkan layar pemasangannya; konfirmasikan di sana. Shelter akan tertutup untuk ini; buka lagi setelahnya.</string>
     <string name="update_install">Unduh dan pasang</string>
     <string name="update_downloading">Mengunduh…</string>
     <string name="update_installing">Menyerahkannya ke penginstal Android…</string>
@@ -614,8 +614,8 @@
     <string name="update_available_title">Shelter Plus %1$s sudah tersedia</string>
     <string name="update_available_desc">Ketuk untuk melihat yang baru dan memasangnya.</string>
     <string name="update_auto_title">Otomatis</string>
-    <string name="update_auto">Periksa sekali sehari</string>
-    <string name="update_auto_desc">Notifikasi memberi tahu Anda saat ada versi baru. Jika nonaktif, Shelter hanya memeriksa saat Anda mengetuk \"Periksa\".</string>
+    <string name="update_auto">Beri tahu saya tentang versi baru</string>
+    <string name="update_auto_desc">Notifikasi memberi tahu Anda saat ada versi baru dan apa yang baru di dalamnya. Untuk itu Shelter bertanya ke GitHub sekitar empat kali sehari dan saat Anda membukanya. Jika nonaktif, Shelter hanya memeriksa saat Anda mengetuk \"Periksa\".</string>
     <string name="update_other">Cara lain</string>
     <string name="update_other_status">Obtainium atau halaman rilis</string>
     <string name="update_obtainium">Dapatkan pembaruan dengan Obtainium</string>
@@ -624,7 +624,10 @@
     <string name="update_obtainium_get">Buka</string>
     <string name="update_releases">Semua rilis</string>
     <string name="update_releases_desc">Buka halaman rilis di browser Anda</string>
-    <string name="update_privacy">Pemeriksaan pembaruan hanya online ke github.com, dan hanya saat Anda mengetuk \"Periksa\" atau mengaktifkan pemeriksaan harian. Unduhan hanya dipasang jika ditandatangani oleh pengembang yang sama dengan aplikasi yang Anda punya.</string>
+    <string name="update_privacy">Pemeriksaan pembaruan hanya online ke github.com: saat Anda mengetuk \"Periksa\" dan, jika \"Beri tahu saya tentang versi baru\" aktif, sekitar empat kali sehari dan saat Anda membuka Shelter. GitHub melihat alamat internet Anda, seperti setiap situs web. Unduhan hanya dipasang jika ditandatangani oleh pengembang yang sama dengan aplikasi yang Anda punya.</string>
+    <string name="update_offer_title">Kabar tentang versi baru</string>
+    <string name="update_offer_text">Mulai sekarang Shelter memberi tahu Anda saat ada versi baru dan apa yang baru di dalamnya.\n\nUntuk itu Shelter bertanya ke GitHub sekitar empat kali sehari dan saat Anda membuka Shelter. GitHub melihat alamat internet Anda, seperti setiap situs web. Tidak ada apa pun tentang Anda atau aplikasi Anda yang dikirim.\n\nAnda bisa mengubahnya kapan saja: tab Plus, Pembaruan.</string>
+    <string name="update_offer_off">Biarkan nonaktif</string>
 
     <!-- Crash report -->
     <string name="crash_title">Shelter Plus berhenti terakhir kali</string>

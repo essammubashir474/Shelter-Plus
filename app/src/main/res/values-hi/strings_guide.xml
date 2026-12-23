@@ -43,7 +43,9 @@
     <string name="guide_goal_privacy">निजता</string>
     <string name="guide_goal_privacy_desc">कम ट्रैकर, कम अनुमतियां, निजी कीबोर्ड</string>
     <string name="guide_goal_explore">बस इधर-उधर देख रहे हैं</string>
+    <string name="guide_goal_alone">अपने हिसाब से, बिना गाइड के</string>
     <string name="guide_goal_explore_desc">कुछ पहले कदम, ताकि दिखे कि वर्क प्रोफ़ाइल क्या कर सकती है</string>
+    <string name="guide_goal_alone_desc">कोई कदम नहीं, कोई रिमाइंडर नहीं। हर सुविधा Plus टैब पर है।</string>
 
     <!-- लक्ष्य की चेकलिस्ट -->
     <string name="guide_goal_lead">आप वर्क प्रोफ़ाइल किस काम में लेंगे?</string>
@@ -52,6 +54,11 @@
     <string name="guide_goal_todo">अभी बाकी</string>
     <string name="guide_goal_optional">वैकल्पिक</string>
     <string name="guide_goal_done">हो गया</string>
+    <string name="guide_step_tick">इस कदम को पूरा हुआ मानें</string>
+    <string name="guide_step_tick_desc">या इसे छोड़ दें। यह “हो गया” में चला जाता है, जहां से आप इसे वापस ला सकते हैं</string>
+    <string name="guide_step_ticked">आपने इसे पूरा हुआ माना</string>
+    <string name="guide_step_ticked_text">आपने खुद इस कदम को पूरा हुआ माना है। Shelter ने इसके लिए कोई सेटिंग नहीं बदली।</string>
+    <string name="guide_step_untick">वापस लाएं</string>
     <plurals name="guide_goal_n_steps">
         <item quantity="one">%d कदम</item>
         <item quantity="other">%d कदम</item>
@@ -464,7 +471,7 @@
     <string name="guide_self_intro">Shelter आपके फ़ोन पर एक मेहमान है, जिसके पास वर्क प्रोफ़ाइल पर बहुत ताकत है। यहां देखें कि इसके पास क्या-क्या है, और यह इंटरनेट से क्या करता है।</string>
     <string name="guide_self_lead">Shelter आपके फ़ोन पर क्या कर सकता है, और कब ऑनलाइन जाता है।</string>
     <string name="guide_self_status_ask">सिर्फ़ आपके कहने पर ऑनलाइन जाता है</string>
-    <string name="guide_self_status_daily">अपडेट के लिए दिन में एक बार ऑनलाइन</string>
+    <string name="guide_self_status_daily">अपडेट के लिए अपने-आप ऑनलाइन जाता है</string>
     <string name="guide_self_status_filter">विज्ञापन फ़िल्टर और अपडेट के लिए ऑनलाइन</string>
     <string name="guide_self_online">ऑनलाइन जाना</string>
     <string name="guide_self_update">अपडेट जांच</string>
@@ -546,7 +553,7 @@
     <string name="guide_listeners_missing">आपके फ़ोन में वर्क ऐप के लिए ऐसी कोई स्क्रीन नहीं है। इसके बजाय Shelter का सूचनाएं पेज यह ऐक्सेस मांग सकता है।</string>
     <string name="guide_self_status_filter_only">सिर्फ़ विज्ञापन फ़िल्टर के लिए ऑनलाइन</string>
     <string name="guide_self_last_check">पिछली जांच: %1$s</string>
-    <string name="guide_self_update_how_auto">दिन में एक बार, और जब आप “अपडेट देखें” पर टैप करें</string>
+    <string name="guide_self_update_how_auto">दिन में करीब चार बार, Shelter खोलने पर, और जब आप “अपडेट देखें” पर टैप करें</string>
     <string name="guide_self_update_how_manual">सिर्फ़ जब आप “अपडेट देखें” पर टैप करें। Shelter GitHub से सबसे नया वर्शन पूछता है</string>
     <string name="guide_self_filter_counts">जांची गईं: %1$d, ब्लॉक: %2$d</string>
     <string name="guide_self_filter_how">चालू। Shelter देखता है कि वर्क ऐप किन वेबसाइटों तक पहुंचना चाहते हैं, और विज्ञापन व ट्रैकर ब्लॉक करता है। यह आपके नेटवर्क का अपना सर्वर इस्तेमाल करता है, या अगर वह न हो तो Quad9</string>

@@ -35,6 +35,7 @@ public final class FeatGuide extends FeatureGroup {
     public static final String TRIP_AUTO = "plus.guide.tripAuto";           // pack?, on, country?, home?
     public static final String GOAL_SET = "plus.guide.goalSet";             // goal
     public static final String GOAL = "plus.guide.goal";
+    public static final String GOAL_STEP = "plus.guide.goalStep";           // step, done?
     public static final String ANDROID_17 = "plus.guide.android17";
     public static final String OPEN_SETTINGS = "plus.guide.openSettings";   // screen, package?
     public static final String OPEN_STORE = "plus.guide.openStore";         // package
@@ -68,7 +69,7 @@ public final class FeatGuide extends FeatureGroup {
 
     // Arguments that are names or codes, never numbers or switches (Api.argsFrom). "country",
     // "home", "note" and "package" are text for every command already.
-    private static final Set<String> TEXT_ARGS = new HashSet<>(Arrays.asList("pack", "goal", "screen", "result"));
+    private static final Set<String> TEXT_ARGS = new HashSet<>(Arrays.asList("pack", "goal", "step", "screen", "result"));
 
     // Alarms that may take a while: the keeper's check reads and sets sharing, the trip check may
     // look up every app's name and freeze or wake apps. Both send events over the link.
@@ -180,6 +181,12 @@ public final class FeatGuide extends FeatureGroup {
             }
             case GOAL:
                 return GuideChecks.goalStatus(context);
+            case GOAL_STEP: {
+                String step = str(args, "step");
+                if (step == null) return missing("step");
+                Boolean done = args.containsKey("done") ? bool(args, "done") : Boolean.TRUE;
+                return done == null ? notSwitch("done") : GuideChecks.setStep(context, step, done);
+            }
             case ANDROID_17:
                 return GuideChecks.android17(context);
             case OPEN_SETTINGS: {

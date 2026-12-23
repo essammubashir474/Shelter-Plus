@@ -33,6 +33,7 @@ Some commands need more access only with some arguments: `plus.guide.tripAuto` a
 | `plus.guide.tripAuto` | Switch a trip by the network's country | normal; app lock unless `on=false` |
 | `plus.guide.goalSet` | Choose what the profile is for | normal |
 | `plus.guide.goal` | The goal and the state of its steps | normal |
+| `plus.guide.goalStep` | Mark a step as done, or put it back | normal |
 | `plus.guide.android17` | What Android 17 changed, for this profile | normal |
 | `plus.guide.openSettings` | Open one of the work profile's settings screens | normal, screen |
 | `plus.guide.openStore` | Open an app's page in the work profile's app store | normal, screen |
@@ -218,7 +219,7 @@ Say what the profile is for. For `untrusted` and `privacy` this also switches on
 
 | Argument | Type | Required | Meaning |
 |---|---|---|---|
-| `goal` | text | yes | `second`, `untrusted`, `kids`, `work` or `privacy`. |
+| `goal` | text | yes | `second`, `untrusted`, `kids`, `work`, `privacy`, `explore` (just looking around) or `none` (no steps and no reminders; from 2.1.2). |
 
 **Returns:** everything `plus.guide.goal` returns, and `applied` (text list; `strictStart` if it was switched on).
 **Access:** normal.
@@ -233,11 +234,27 @@ The goal and what its steps depend on.
 
 No arguments.
 
-**Returns:** `goal` (text, empty if none), `apps` (work apps), `keyboard` (package of the work profile's keyboard, or empty), `keyboardLabel`, `passwords` (package of the work profile's password manager, or empty), `strictStart`, `quarantined`, `deniedGroups`, `usageAccess`, `relay`, `muted`, `listener`, `filter`, `modes`, `kidsMode`, `limits`, `autoFreeze`, `separateLock` (1 a work lock of its own, 0 the screen lock, -1 unknown).
+**Returns:** `goal` (text, empty if none was chosen), `ticked` (text list: steps marked as done by hand; from 2.1.2), `apps` (work apps), `keyboard` (package of the work profile's keyboard, or empty), `keyboardLabel`, `passwords` (package of the work profile's password manager, or empty), `strictStart`, `quarantined`, `deniedGroups`, `usageAccess`, `relay`, `muted`, `listener`, `filter`, `modes`, `kidsMode`, `limits`, `autoFreeze`, `separateLock` (1 a work lock of its own, 0 the screen lock, -1 unknown).
 **Access:** normal.
 
 ```sh
 adb shell am start -a net.typeblog.shelter.api.COMMAND -n net.typeblog.shelter/.ui.CommandActivity --es command plus.guide.goal
+```
+
+#### `plus.guide.goalStep`
+
+Mark a step of the set-up guide as done (or skip it), or put it back on the list. Nothing else changes. It counts for every goal that has this step. A step whose setting is really on stays done. From 2.1.2.
+
+| Argument | Type | Required | Meaning |
+|---|---|---|---|
+| `step` | text | yes | `dual`, `codes`, `keyboard`, `passwords`, `notify`, `battery`, `apps`, `quarantine`, `strict`, `usage`, `kids`, `limits`, `lock`, `modes`, `filter`, `permissions` or `freeze`. |
+| `done` | switch | no | `true` (the default) marks it as done, `false` puts it back. |
+
+**Returns:** everything `plus.guide.goal` returns.
+**Access:** normal.
+
+```sh
+adb shell am start -a net.typeblog.shelter.api.COMMAND -n net.typeblog.shelter/.ui.CommandActivity --es command plus.guide.goalStep --es step keyboard
 ```
 
 ## Checks and screens

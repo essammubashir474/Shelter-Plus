@@ -1365,6 +1365,7 @@ public class CommandActivity extends Activity {
                     r.putString("latest", release.tag);
                     r.putString("installed", Updater.currentVersion(app));
                     r.putBoolean("newer", Updater.isNewer(app, release));
+                    r.putString("news", release.summary());
                     return r;
                 });
                 return;

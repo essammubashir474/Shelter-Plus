@@ -592,7 +592,7 @@
     <string name="update_whats_new">Що нового</string>
     <string name="update_error">Не вдалося перевірити: %1$s</string>
     <string name="update_no_apk">У цьому випуску ще немає файлу програми. Спробуйте пізніше.</string>
-    <string name="update_confirm">Завантажити %1$s з GitHub і встановити? Android покаже екран встановлення, підтвердьте там. Shelter ненадовго закриється й повернеться.</string>
+    <string name="update_confirm">Завантажити %1$s з GitHub і встановити? Android покаже екран встановлення, підтвердьте там. Shelter при цьому закриється, потім відкрийте його знову.</string>
     <string name="update_install">Завантажити й встановити</string>
     <string name="update_downloading">Завантаження…</string>
     <string name="update_installing">Передаємо інсталятору Android…</string>
@@ -605,8 +605,8 @@
     <string name="update_available_title">Вийшов Shelter Plus %1$s</string>
     <string name="update_available_desc">Торкніться, щоб побачити, що нового, і встановити.</string>
     <string name="update_auto_title">Автоматично</string>
-    <string name="update_auto">Перевіряти раз на день</string>
-    <string name="update_auto_desc">Сповіщення повідомить, коли вийде нова версія. Якщо вимкнено, Shelter перевіряє, лише коли ви натискаєте «Перевірити оновлення».</string>
+    <string name="update_auto">Повідомляти про нові версії</string>
+    <string name="update_auto_desc">Сповіщення повідомить, коли вийде нова версія і що в ній нового. Для цього Shelter звертається до GitHub приблизно чотири рази на день і коли ви його відкриваєте. Якщо вимкнено, Shelter перевіряє, лише коли ви натискаєте «Перевірити оновлення».</string>
     <string name="update_other">Інші способи</string>
     <string name="update_obtainium">Оновлення через Obtainium</string>
     <string name="update_obtainium_desc">Obtainium — безкоштовна програма, яка оновлює програми з GitHub</string>
@@ -614,7 +614,10 @@
     <string name="update_obtainium_get">Відкрити</string>
     <string name="update_releases">Усі випуски</string>
     <string name="update_releases_desc">Відкрити сторінку випусків у браузері</string>
-    <string name="update_privacy">Перевірка оновлень виходить в інтернет лише на github.com і лише коли ви натискаєте «Перевірити оновлення» або якщо ввімкнули щоденну перевірку. Завантажений файл встановлюється, тільки якщо його підписав той самий розробник, що й вашу програму.</string>
+    <string name="update_privacy">Перевірка оновлень виходить в інтернет лише на github.com: коли ви натискаєте «Перевірити оновлення», а якщо ввімкнено «Повідомляти про нові версії» — ще приблизно чотири рази на день і коли ви відкриваєте Shelter. GitHub бачить вашу інтернет-адресу, як і будь-який сайт. Завантажений файл встановлюється, тільки якщо його підписав той самий розробник, що й вашу програму.</string>
+    <string name="update_offer_title">Новини про нові версії</string>
+    <string name="update_offer_text">Відтепер Shelter повідомить вам, коли вийде нова версія і що в ній нового.\n\nДля цього він звертається до GitHub приблизно чотири рази на день і коли ви відкриваєте Shelter. GitHub бачить вашу інтернет-адресу, як і будь-який сайт. Про вас і ваші програми нічого не надсилається.\n\nЦе можна змінити будь-коли: вкладка Plus, «Оновлення».</string>
+    <string name="update_offer_off">Не вмикати</string>
 
     <!-- Crash report -->
     <string name="crash_title">Минулого разу Shelter Plus аварійно зупинився</string>

@@ -2,7 +2,7 @@
 <resources>
     <string name="netx_title">更多網路控制</string>
     <string name="netx_entry_desc">僅限 Wi-Fi 的應用程式、過濾清單、加密 DNS、安全搜尋、VPN 例外、Android 的網路記錄，以及工作應用程式看得到什麼</string>
-    <string name="netx_intro">更進一步控制工作應用程式如何連上網路。這裡的一切都只留在這支手機上：只有在你輕觸註明會連網的按鈕時，Shelter 才會連網。</string>
+    <string name="netx_intro">更進一步控制工作應用程式如何連上網路。這裡的一切都只留在這支手機上：在你輕觸註明會連網的項目之前，本頁的任何功能都不會連網。</string>
     <string name="netx_needs_android">需要 Android %1$d 以上版本。</string>
     <string name="netx_needs_filter">過濾清單、加密 DNS 和安全搜尋都要透過廣告與追蹤器過濾器運作，但它目前是關閉的。當你選擇其中一項設定時，Shelter 會詢問是否開啟它。</string>
     <string name="netx_filter_off">廣告與追蹤器過濾器已關閉</string>
