@@ -26,6 +26,11 @@ public final class Link {
         try {
             sink.event(kind, data);
             return true;
+        } catch (android.os.DeadObjectException e) {
+            // Android ended the personal half a moment ago, which is no fault: not an error, which
+            // the health check would count and ask the user to fix
+            DebugLog.d("Link: the personal side has closed, " + kind + " not sent");
+            return false;
         } catch (Exception e) {
             DebugLog.e("Link: could not send " + kind, e);
             return false;

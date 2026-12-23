@@ -14,6 +14,7 @@ Fixed
 - "During meetings": switching it off, or deleting its mode, while a meeting runs no longer switches modes the next time you choose one there.
 - What Shelter watches for in the work profile (apps left, new apps, limits) goes on without a gap when Shelter is closed. Before, Android had to start it again each time.
 - Set-up guide: a step only counted as done when Shelter could see its setting, so a step you did not want held up the guide (issue 1). "Mark this step as done" ticks or skips it; under "Done" you can put it back. New: "No guide" (on my own, without steps and reminders) next to the goals.
+- Health check: it no longer counts it as an error when Android closes one half of Shelter while the other is telling it something.
 
 Plus tab
 - Three small round buttons in the corner of the top card: "Shelter Plus by Essam" (the version and where the code is), "Support Shelter Plus", and "Report a problem" (GitHub's form with the phone's model filled in, or the health check first). A long press says what a button is.
