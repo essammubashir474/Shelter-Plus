@@ -1,3 +1,10 @@
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="images/hero-dark.webp">
+    <img src="images/hero-light.webp" width="640" alt="Shelter Plus by Essam: a teal egg-shaped house on a snowy hill">
+  </picture>
+</p>
+
 Shelter Plus in detail
 ===
 

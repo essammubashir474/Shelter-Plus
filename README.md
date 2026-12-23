@@ -2,23 +2,16 @@
 
 <a href="https://essammubashir474.github.io/Shelter-Plus/">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="docs/images/hero-dark.webp">
-    <img src="docs/images/hero-light.webp" width="100%" alt="Shelter Plus by Essam. Your second space, under your control.">
+    <source media="(prefers-color-scheme: dark)" srcset="https://essammubashir474.github.io/Shelter-Plus/github/hero-dark.svg">
+    <img src="https://essammubashir474.github.io/Shelter-Plus/github/hero-light.svg" width="100%" alt="Shelter Plus by Essam. Your second space, under your control. A teal egg-shaped house on a snowy hill.">
   </picture>
 </a>
 
 <br>
 
-<a href="https://github.com/essammubashir474/Shelter-Plus/releases/latest"><img src="docs/images/download-button.svg" height="52" alt="Download the newest version"></a>&nbsp;
-<a href="https://essammubashir474.github.io/Shelter-Plus/"><img src="docs/images/website-button.svg" height="52" alt="Visit the website"></a>&nbsp;
-<a href="https://essammubashir474.github.io/Shelter-Plus/guide/"><img src="docs/images/guide-button.svg" height="52" alt="Read the guide"></a>
+<a href="https://github.com/essammubashir474/Shelter-Plus/releases/latest"><img src="docs/images/download-button.svg" height="52" alt="Download the newest version"></a>&nbsp; <a href="https://essammubashir474.github.io/Shelter-Plus/"><img src="docs/images/website-button.svg" height="52" alt="Visit the website"></a>&nbsp; <a href="https://essammubashir474.github.io/Shelter-Plus/guide/"><img src="docs/images/guide-button.svg" height="52" alt="Read the guide"></a>
 
-<br>
-
-![Newest version](https://img.shields.io/github/v/release/essammubashir474/Shelter-Plus?label=version&color=00796B&style=flat-square)
-![Android 7.0 or later](https://img.shields.io/badge/Android-7.0%20or%20later-00796B?style=flat-square)
-![No ads, no tracking](https://img.shields.io/badge/no%20ads-no%20tracking-00796B?style=flat-square)
-![Licence GPL-3.0](https://img.shields.io/badge/licence-GPL--3.0-00796B?style=flat-square)
+![Newest version](https://img.shields.io/github/v/release/essammubashir474/Shelter-Plus?label=version&color=00796B&style=flat-square) ![Android 7.0 or later](https://img.shields.io/badge/Android-7.0%20or%20later-00796B?style=flat-square) ![No ads, no tracking](https://img.shields.io/badge/no%20ads-no%20tracking-00796B?style=flat-square) ![Licence GPL-3.0](https://img.shields.io/badge/licence-GPL--3.0-00796B?style=flat-square)
 
 </div>
 
@@ -26,40 +19,16 @@
 
 <table>
   <tr>
-    <td width="50%" valign="top">
-      <img src="docs/images/panel-spaces.webp" width="100%" alt="Two rooms side by side: the personal side and the work side of the phone">
-      <h3>Two spaces, one phone</h3>
-      A second home for apps, with its own accounts and files. Android calls it the work profile; Shelter Plus sets it up and looks after it.
-    </td>
-    <td width="50%" valign="top">
-      <img src="docs/images/panel-freeze.webp" width="100%" alt="Apps on ice in the freezer">
-      <h3>Freeze what you don't need</h3>
-      A frozen app is switched off completely: it cannot run or notify, and nothing is deleted. By hand, or by itself at night, after you leave it, or when the screen is off.
-    </td>
+    <td width="50%" valign="top"><img src="docs/images/panel-spaces.webp" width="100%" alt="Two spaces, one phone: the same app twice, with two accounts"><br>The second space is Android's work profile, with its own accounts, files and notifications. Shelter Plus sets it up and looks after it.</td>
+    <td width="50%" valign="top"><img src="docs/images/panel-freeze.webp" width="100%" alt="Freeze what you don't need: switched off until you wake it"><br>A frozen app cannot run or notify, and nothing is deleted. Freeze by hand, or let it happen at night, after you leave an app, or when the screen is off.</td>
   </tr>
   <tr>
-    <td valign="top">
-      <img src="docs/images/panel-privacy.webp" width="100%" alt="An untrusted app under a glass dome">
-      <h3>A glass dome for nosy apps</h3>
-      Keep an app you must have away from your contacts, photos and location. Block ads and trackers, or cut work apps off the internet.
-    </td>
-    <td valign="top">
-      <img src="docs/images/panel-safety.webp" width="100%" alt="A vault door">
-      <h3>Ready for emergencies</h3>
-      A lock of its own, a panic button, border and repair-shop mode, alerts for wrong unlocks. For when someone else holds your phone.
-    </td>
+    <td width="50%" valign="top"><img src="docs/images/panel-privacy.webp" width="100%" alt="Keep nosy apps away: you decide what they may see"><br>Keep an app you must have away from your contacts, photos and location. Block ads and trackers, or cut work apps off the internet.</td>
+    <td width="50%" valign="top"><img src="docs/images/panel-safety.webp" width="100%" alt="Locked when it matters: a work PIN, and one button to hide work apps"><br>Border and repair-shop mode, a panic button, alerts for wrong unlocks: for when someone else holds your phone.</td>
   </tr>
   <tr>
-    <td valign="top">
-      <img src="docs/images/panel-everyday.webp" width="100%" alt="Rooms for every day: two accounts, focus, modes, notifications">
-      <h3>Made for every day</h3>
-      A second account of the same app, daily limits and focus sessions, modes like Work and Weekend, work notifications on your watch.
-    </td>
-    <td valign="top">
-      <img src="docs/images/panel-automation.webp" width="100%" alt="The workshop, where rules do the work">
-      <h3>It works by itself</h3>
-      Rules inside the app, and commands for MacroDroid, Tasker, Automate and adb.
-    </td>
+    <td width="50%" valign="top"><img src="docs/images/panel-everyday.webp" width="100%" alt="Made for every day: modes, daily limits, quiet evenings"><br>Sets of apps for work and weekend, focus sessions, bedtime, and work notifications on your watch.</td>
+    <td width="50%" valign="top"><img src="docs/images/panel-automation.webp" width="100%" alt="It runs by itself: timers, rules, MacroDroid, Tasker"><br>Rules inside the app, and commands for MacroDroid, Tasker, Automate and adb.</td>
   </tr>
 </table>
 
@@ -94,13 +63,11 @@ New versions: Shelter Plus tells you when one is out (it asks you first), or use
 
 ## Everything else
 
-| | |
-|---|---|
-| [**The guide**](https://essammubashir474.github.io/Shelter-Plus/guide/) | 30 illustrated pages: every feature, step by step |
-| [**In detail**](docs/DETAILS.md) | the complete feature list, internet access, known limits, building from source |
-| [**What's new**](CHANGELOG.md) | every change in every version |
-| [**Automation**](docs/AUTOMATION.md) | every command, with [ready-made macros](docs/macros) |
-| [**Report a problem**](https://github.com/essammubashir474/Shelter-Plus/issues) | or an idea; both are welcome |
+- **[The guide](https://essammubashir474.github.io/Shelter-Plus/guide/)**: 30 illustrated pages, every feature step by step
+- **[In detail](docs/DETAILS.md)**: the complete feature list, internet access, known limits, building from source
+- **[What's new](CHANGELOG.md)**: every change in every version
+- **[Automation](docs/AUTOMATION.md)**: every command, with [ready-made macros](docs/macros)
+- **[Report a problem](https://github.com/essammubashir474/Shelter-Plus/issues)** or share an idea; both are welcome
 
 ## Support
 
