@@ -93,7 +93,11 @@ public final class AppLeftovers {
     // The last app of a setting is gone: the work profile's watcher may have nothing left to do,
     // or something less to name in its notification
     private static void watcherFollows(Context context, List<String> changed) {
-        if (!changed.isEmpty() && Utility.isProfileOwner(context)) Watch.sync(context);
+        if (changed.isEmpty() || !Utility.isProfileOwner(context)) return;
+        Watch.sync(context);
+        // "Internet only while open": the block goes with its last app. The watcher did that in
+        // its next look around, but with nothing left to watch it has just stopped.
+        if (changed.contains(Quarantine.PREF_FG_NET)) net.typeblog.shelter.services.BlockVpnService.apply(context);
     }
 
     // ---- once: what was left before Shelter knew how to forget ----
@@ -147,7 +151,9 @@ public final class AppLeftovers {
                         if (gone.isEmpty()) return;
                         List<String> changed = forget(names, gone);
                         DebugLog.d("Leftovers: forgot " + gone.size() + " uninstalled app(s) in " + changed);
-                        watcherFollows(app, changed);
+                        // Later: this runs while the process starts, where a service may just have
+                        // been asked for. Stopping it before it came up crashes the process.
+                        main.postDelayed(() -> watcherFollows(app, changed), 10_000);
                     } catch (RuntimeException e) {
                         DebugLog.e("Leftovers: could not forget uninstalled apps", e);
                     } finally {

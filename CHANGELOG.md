@@ -11,6 +11,7 @@ New versions
 Fixed
 - The notification "Automatic freezing is on" came whenever a setting needed Shelter to keep running in the work profile, also when no app freezes by itself (issue 1). It now names the settings it is needed for, for example "Strict start for new apps". Two goals of the set-up guide, "An app I do not trust" and "Privacy", switch strict start on; the guide now shows that at once instead of in a folded section. For the settings of the Emergencies page the old text stays, so nobody who picks up the phone can tell that one of them is set.
 - That notification goes away when the last app a setting was for is uninstalled, and when the mode used "During meetings" is deleted. On Android 13 and later, once swiped away, it no longer comes back each time Shelter is closed.
+- "During meetings": switching it off, or deleting its mode, while a meeting runs no longer switches modes the next time you choose one there.
 - What Shelter watches for in the work profile (apps left, new apps, limits) goes on without a gap when Shelter is closed. Before, Android had to start it again each time.
 - Set-up guide: a step only counted as done when Shelter could see its setting, so a step you did not want held up the guide (issue 1). "Mark this step as done" ticks or skips it; under "Done" you can put it back. New: "No guide" (on my own, without steps and reminders) next to the goals.
 

@@ -680,7 +680,12 @@ public final class Focus {
 
     static Bundle setCalendarMode(Context context, String modeId) {
         Plus.store().setString(PREF_CAL_MODE, modeId == null ? "" : modeId);
-        if (modeId != null && !modeId.isEmpty()) {
+        if (modeId == null || modeId.isEmpty()) {
+            // A meeting that runs now is forgotten too: else it would seem to end the next time a
+            // mode is chosen here, and that would switch modes for nothing
+            Plus.store().setBoolean(PREF_CAL_ACTIVE, false);
+            Plus.store().setBoolean(PREF_CAL_SWITCHED, false);
+        } else {
             // Shelter reads the calendar of its own profile; as the profile owner it may allow itself
             try {
                 Plus.dpm(context).setPermissionGrantState(Plus.admin(context), context.getPackageName(),

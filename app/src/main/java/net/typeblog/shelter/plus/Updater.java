@@ -410,6 +410,8 @@ public final class Updater {
 
     // The event update_available and a notification, each once for each version
     private static void tell(Context app, Release r) {
+        // A release told about earlier was withdrawn
+        if (!isNewer(app, r)) PlusNotify.cancel(app, PlusNotify.ID_UPDATE);
         // Switched off meanwhile, no newer version, or its file is not there yet
         if (!auto() || known(app) == null || told(r, PREF_SEEN)) return;
         if (!told(r, PREF_EVENT)) {
