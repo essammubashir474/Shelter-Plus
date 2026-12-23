@@ -1312,7 +1312,7 @@ adb shell am start -a net.typeblog.shelter.api.COMMAND -n net.typeblog.shelter/.
 
 #### `main.keyboardClipSync`
 
-The state of the switch **Samsung Keyboard: sync clipboard between profiles** (Sharing between profiles, Clipboard). The [Samsung Keyboard port](https://github.com/essammubashir474/samsung-keyboard-android17) (package `com.samsung.android.honeyboard`) keeps one clipboard list in each profile. Its builds that make the two lists follow each other (a clip deleted in one profile is deleted in the other) need Android's permission `android.permission.INTERACT_ACROSS_USERS`, which only a shell can give. Shelter's whole part is that grant, in both profiles, through Shizuku. It does not touch the keyboard or its clips.
+The state of the switch **Samsung Keyboard: sync clipboard between profiles** (Sharing between profiles, Clipboard). The [Samsung Keyboard port](https://github.com/essammubashir474/keyboardport-android17) (package `com.samsung.android.honeyboard`) keeps one clipboard list in each profile. Its builds that make the two lists follow each other (a clip deleted in one profile is deleted in the other) need Android's permission `android.permission.INTERACT_ACROSS_USERS`, which only a shell can give. Shelter's whole part is that grant, in both profiles, through Shizuku. It does not touch the keyboard or its clips.
 
 This is a strong permission: with it the keyboard can reach apps and data in the other profile, not only its clips. Android keeps permissions per app identity, so the apps that share the keyboard's (the Keys Cafe and Theme Park ports) get it too. What is done with it is up to the keyboard build.
 

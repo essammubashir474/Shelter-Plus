@@ -13,7 +13,7 @@
          the user has agreed to "Tell me about new versions", about four times a day and when
          Shelter is opened), the optional ad and tracker filter's DNS lookups and,
          each only when the user turns it on or taps it: filter list downloads, encrypted DNS,
-         the spy app list and the public-address lookup (README, "Internet access") -->
+         the spy app list and the public-address lookup (docs/DETAILS.md, "Internet access") -->
     <uses-permission android:name="android.permission.INTERNET" />
     <!-- Shelter Plus: the calendar rule reads the work profile's own calendar; the Bluetooth
          rule needs to hear about connected devices. Both are asked for only when used. -->

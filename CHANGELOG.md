@@ -1,6 +1,8 @@
 2.1.2: news about new versions, and two fixes for a user's report
 ===
 
+Tested on emulators with Android 7.0, 8.0, 13 and 16, with the first set-up of a new phone, and with the complete update inside the app. Not tested on a real phone yet.
+
 New versions
 - Shelter tells you when a new version is out: a notification with the first lines of what is new, once for each version, and a card on the Plus tab with an Install button. "Not now" puts the card away until the next version. If Shelter may not show notifications, a window says it when you open Shelter.
 - For this it asks GitHub about four times a day (after a failed try again an hour later) and when you open Shelter. It does not wake a sleeping phone for it. GitHub cannot send a message to the phone, so a new version can be some hours old when you hear of it.
