@@ -1071,6 +1071,11 @@ public class AppListFragment extends BaseFragment {
     // Freeze / unfreeze an app of the personal profile. Only the shell may do that, so this
     // needs Shizuku; "frozen" here means disabled, the closest thing the shell can do.
     private void setPersonalAppEnabled(final ApplicationInfoWrapper app, final boolean enabled) {
+        // One swipe is enough to get here: never Settings, Shizuku, the phone app...
+        if (!enabled && net.typeblog.shelter.plus.LifePersonal.neverOff(requireContext()).contains(app.getPackageName())) {
+            Toast.makeText(getContext(), R.string.life_p_protected, Toast.LENGTH_LONG).show();
+            return;
+        }
         if (!ShizukuHelper.isAvailable()) {
             Toast.makeText(getContext(), R.string.shizuku_not_running, Toast.LENGTH_LONG).show();
             return;

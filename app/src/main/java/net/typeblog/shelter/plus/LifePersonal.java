@@ -290,6 +290,15 @@ public final class LifePersonal {
         return set;
     }
 
+    // Personal apps that are never switched off (disabled) by a swipe, the menu or a mode: without
+    // them the phone is hard to use, or Shelter could not switch them on again after a restart.
+    // Google Play services may be switched off: some people want exactly that.
+    public static Set<String> neverOff(Context context) {
+        Set<String> set = protectedApps(context);
+        set.remove("com.google.android.gms");
+        return set;
+    }
+
     static Bundle setLimit(Context context, String pkg, int minutes) {
         if (pkg == null || pkg.isEmpty()) return PlusCommands.error("Missing argument: package");
         if (minutes > 0 && protectedApps(context).contains(pkg)) {

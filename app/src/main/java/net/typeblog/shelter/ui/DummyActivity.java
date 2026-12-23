@@ -819,6 +819,9 @@ public class DummyActivity extends Activity {
     }
 
     private void registerAppToFreeze(String packageName) {
+        // On the keep-alive list, or "Never" on its Manage page: left alone here like everywhere else
+        if (net.typeblog.shelter.util.FreezeAutomation.getRule(packageName)
+                == net.typeblog.shelter.util.FreezeAutomation.RULE_NEVER) return;
         FreezeService.registerAppToFreeze(packageName);
         startService(new Intent(this, FreezeService.class));
     }

@@ -16,7 +16,13 @@ Fixed
 - "During meetings": switching it off, or deleting its mode, while a meeting runs no longer switches modes the next time you choose one there.
 - What Shelter watches for in the work profile (apps left, new apps, limits) goes on without a gap when Shelter is closed. Before, Android had to start it again each time.
 - Set-up guide: a step only counted as done when Shelter could see its setting, so a step you did not want held up the guide (issue 1). "Mark this step as done" ticks or skips it; under "Done" you can put it back. New: "No guide" (on my own, without steps and reminders) next to the goals.
-- Health check: it no longer counts it as an error when Android closes one half of Shelter while the other is telling it something.
+- Health check: it no longer counts it as an error when Android closes one half of Shelter while the other is telling it something, or when the phone was offline while Shelter looked for a new version.
+- With Shizuku running, one swipe to the left on the Personal tab could switch off Android's settings, Shizuku, or your phone, messages or home screen app. Shelter now leaves these on, also when a mode lists them among its personal apps.
+- Battery limits, "Stop all work apps" and "Updates in Download" let Shizuku (and a computer with adb) into the work profile and left it open, also with "Copy apps with Shizuku" off. It is now closed again when they are done, and once when you first open 2.1.2. Macros that use `main.background`, `main.stopWorkApps` and the like need "Copy apps with Shizuku" switched on.
+- "Auto Freeze when the screen locks" leaves the apps under "Keep alive" alone, and those set to "Never", as every other automatic freeze does.
+- Working calculator: the secret code has at most 15 digits, as many as the calculator takes. A longer one could be set, but never be typed.
+- Clean-up suggestions leave out keyboards: they are used every day without ever being opened, and were ticked for freezing.
+- The two clocks for a time span ("Freeze at", "Unfreeze at") say which time they set. On the page Two accounts, the row about the missing notification access comes and goes at once.
 
 Plus tab
 - Three small round buttons in the corner of the top card: "Shelter Plus by Essam" (the version and where the code is), "Support Shelter Plus", and "Report a problem" (GitHub's form with the phone's model filled in, or the health check first). A long press says what a button is.
@@ -138,7 +144,7 @@ A third tab, **Plus**, groups everything new by what you want to do. Search (the
 Every day
 - Modes: sets of work apps that switch together (work, weekend, kids...). By hand, from a Quick Settings tile or the widget, on a schedule, by a rule, by a `shelterplus://` link or an NFC tag. With Shizuku a mode can also switch personal apps. A kids mode locks Shelter, and only the owner can leave it.
 - Focus and screen time: focus sessions, daily limits per app (apps pause when the limit is reached and come back the next day), bedtime, a calendar mode, a weekly report, a 10-second countdown before unfreezing chosen apps.
-- Two accounts: a second copy of an app with a nickname, codes received by the second copy relayed to the personal side, a guide per app.
+- Two accounts: a second copy of an app with a nickname, a "Copy" button for verification codes that arrive on the personal side (to paste into the second copy), a guide per app.
 - Notifications: work notifications mirrored for your watch, muting work apps, a history, unread counts on the widget.
 
 Protect

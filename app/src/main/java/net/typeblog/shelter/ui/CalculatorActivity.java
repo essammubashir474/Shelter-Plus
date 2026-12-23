@@ -24,6 +24,8 @@ import java.math.RoundingMode;
 // Also the decoy shown when someone fails Shelter's lock.
 public class CalculatorActivity extends AppCompatActivity {
     public static final String PREF_CODE = "plus_calc_code";
+    // As many digits as it takes, so also the longest code
+    static final int MAX_DIGITS = 15;
 
     private TextView mDisplay;
     private final StringBuilder mInput = new StringBuilder();
@@ -167,7 +169,9 @@ public class CalculatorActivity extends AppCompatActivity {
                     mFresh = false;
                 }
                 if (k.equals(".") && mInput.indexOf(".") >= 0) return;
-                if (mInput.length() < 15) mInput.append(k);
+                // (Up to 2.1.1 a longer code could be set, and then never be typed)
+                if (mInput.length() < Math.max(MAX_DIGITS,
+                        LocalStorageManager.getInstance().getString(PREF_CODE, "").length())) mInput.append(k);
                 mTyped = true;
                 show(mInput.toString());
         }

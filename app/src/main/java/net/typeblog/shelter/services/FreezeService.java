@@ -108,6 +108,10 @@ public class FreezeService extends Service {
                 DevicePolicyManager dpm = getSystemService(DevicePolicyManager.class);
                 ComponentName adminComponent = new ComponentName(FreezeService.this, ShelterDeviceAdminReceiver.class);
                 for (String app : sAppToFreeze) {
+                    // On the keep-alive list, or "Never" on its Manage page: perhaps only since it
+                    // was opened, so this is looked at now
+                    if (net.typeblog.shelter.util.FreezeAutomation.getRule(app)
+                            == net.typeblog.shelter.util.FreezeAutomation.RULE_NEVER) continue;
                     boolean shouldFreeze = true;
                     UsageStats stats =  mUsageStats.get(app);
                     if (stats != null && mScreenLockTime - stats.getLastTimeUsed() <= APP_INACTIVE_TIMEOUT &&

@@ -22,9 +22,11 @@ or over another app's battery settings.
   and allow it when Shizuku asks). If not, the command fails at once with an error.
 * The ones that act on work apps (`main.moveIntoProfile`, `main.googleOnlyInProfile`,
   `main.background`, `main.standbyBucket`, `main.stopWorkApps`, `main.wakeLocks`) also need the
-  shell to be let into the work profile. Shelter does that when you use them from its own page, or
-  when **Settings › Copy apps with Shizuku** is on. Otherwise Shizuku reports that it may not
-  access the work profile.
+  shell to be let into the work profile. For a command that is so only while **Settings › Copy
+  apps with Shizuku** is on; otherwise Shizuku reports that it may not access the work profile.
+  (Shelter's own page lets the shell in for each action and closes the work profile again
+  afterwards. Up to 2.1.1 it stayed open after the first one, so that these commands then worked
+  without the setting too.)
 * If the command ends before it reaches Shizuku (a check failed: the app is not there, Shelter
   does not switch it off, no work profile, nothing to do), the answer is final: an error, or
   `ok=true` without `pending`. No event follows.

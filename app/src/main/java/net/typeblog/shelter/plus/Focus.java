@@ -60,6 +60,8 @@ public final class Focus {
     static final String PREF_CAL_SWITCHED = "plus_calendar_active_switched";
     static final String PREF_CAL_WOKE = "plus_calendar_active_woke";
     static final String PREF_CAL_FROZE = "plus_calendar_active_froze";
+    // When "During meetings" was switched off (named like the marks: the backup leaves them out)
+    private static final String PREF_CAL_OFF_AT = "plus_calendar_active_off_at";
     static final String ACTION_MIDNIGHT = "net.typeblog.shelter.plus.MIDNIGHT";
     static final String ACTION_FOCUS_END = "net.typeblog.shelter.plus.FOCUS_END";
     static final String ACTION_WEEKLY = "net.typeblog.shelter.plus.WEEKLY";
@@ -551,7 +553,8 @@ public final class Focus {
         for (ApplicationInfo info : Plus.userApps(context)) {
             UsageStats s = stats.get(info.packageName);
             long last = s == null ? 0 : s.getLastTimeUsed();
-            if (last < limit) {
+            // (A keyboard is used every day without ever being opened)
+            if (last < limit && !Utility.isInputMethod(context, info.packageName)) {
                 pkgs.add(info.packageName);
                 labels.add(net.typeblog.shelter.util.AppLocales.label(pm, info).toString());
                 times.add(new long[]{last});
@@ -679,13 +682,8 @@ public final class Focus {
     }
 
     static Bundle setCalendarMode(Context context, String modeId) {
-        Plus.store().setString(PREF_CAL_MODE, modeId == null ? "" : modeId);
-        if (modeId == null || modeId.isEmpty()) {
-            // A meeting that runs now is forgotten too: else it would seem to end the next time a
-            // mode is chosen here, and that would switch modes for nothing
-            Plus.store().setBoolean(PREF_CAL_ACTIVE, false);
-            Plus.store().setBoolean(PREF_CAL_SWITCHED, false);
-        } else {
+        String id = modeId == null ? "" : modeId;
+        if (!id.isEmpty()) {
             // Shelter reads the calendar of its own profile; as the profile owner it may allow itself
             try {
                 Plus.dpm(context).setPermissionGrantState(Plus.admin(context), context.getPackageName(),
@@ -695,6 +693,22 @@ public final class Focus {
                 DebugLog.e("Focus: could not allow calendar access", e);
             }
         }
+        // Off and on again within a few minutes, in a meeting that is still running and with the
+        // phone still in its mode: that meeting goes on counting. Otherwise (also when the mode was
+        // deleted, or 2.1.1 left a meeting noted) it is forgotten: it would seem to end at the next
+        // look, and that would switch modes for nothing.
+        if (calendarModeOn()) {
+            if (id.isEmpty()) Plus.store().setLong(PREF_CAL_OFF_AT, System.currentTimeMillis());
+        } else {
+            long off = System.currentTimeMillis() - Plus.store().getLong(PREF_CAL_OFF_AT, 0);
+            if (id.isEmpty() || off < 0 || off > 10 * 60_000L
+                    || !id.equals(Modes.current()) || !inCalendarEvent(context)) {
+                Plus.store().setBoolean(PREF_CAL_ACTIVE, false);
+                Plus.store().setBoolean(PREF_CAL_SWITCHED, false);
+            }
+        }
+        // Stored last, so that the watcher does not look before this is decided
+        Plus.store().setString(PREF_CAL_MODE, id);
         Watch.sync(context);
         return PlusCommands.ok();
     }

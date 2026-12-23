@@ -378,14 +378,20 @@ public class AppsPage extends PlusPage {
                 user = -1;
             }
             if (user < 0) return;
+            final boolean[] begun = {false};
             net.typeblog.shelter.util.ApkInstaller.install(getActivity(), Uri.fromFile(updates.get(which)), user, () -> {
+                begun[0] = true;
                 try {
-                    mWork.setShellAccessAllowed(true);
+                    net.typeblog.shelter.util.ShellDoor.begin(mWork, true);
                 } catch (Exception e) {
                     // The install reports it
                 }
-            }, (success, msg) -> message(getString(R.string.apps_updates_downloads),
-                    success ? getString(R.string.install_app_to_profile_success) : msg));
+            }, (success, msg) -> {
+                if (begun[0]) net.typeblog.shelter.util.ShellDoor.end(mWork);
+                if (!isAdded()) return;
+                message(getString(R.string.apps_updates_downloads),
+                        success ? getString(R.string.install_app_to_profile_success) : msg);
+            });
         });
     }
 }

@@ -58,7 +58,7 @@ New versions: Shelter Plus tells you when one is out (it asks you first), or use
 
 - **Needs** Android 7.0 or later. The lock for Shelter itself needs Android 9. A few features need the free helper app [Shizuku](https://github.com/RikkaApps/Shizuku); the app says so where it matters. Shelter Plus is not in Google Play.
 - **Private.** No ads, no analytics, no account. It goes online only for what needs it, such as looking for a new version or the ad filter: [the full list](docs/DETAILS.md#internet-access).
-- **Tested** on an Honor phone with MagicOS 11 (Android 17), where the original Shelter had [problems that this version fixes](docs/DETAILS.md#what-was-broken-and-what-changed), and on emulators with Android 7.0 to 16 (not 9). A user reports that it runs well on [One UI 9](https://github.com/essammubashir474/Shelter-Plus/issues/1). Much of what came with 2.1 has only been tested on emulators.
+- **Tested** on an Honor phone with MagicOS 11 (Android 17), where the original Shelter had [problems that this version fixes](docs/DETAILS.md#what-was-broken-and-what-changed), and on emulators with Android 7.0 to 16 (not 9). A user reports that it runs well on [One UI 9](https://github.com/essammubashir474/Shelter-Plus/issues/1). What is new since 2.1 has been tested on emulators, but hardly on real phones yet.
 - **Speaks** English, Arabic, Bengali, Chinese (simplified and traditional), Hindi, Indonesian, Portuguese (Brazil), Russian, Spanish, Turkish, Ukrainian and Urdu. [Help to improve a translation](docs/TRANSLATING.md).
 
 ## Everything else

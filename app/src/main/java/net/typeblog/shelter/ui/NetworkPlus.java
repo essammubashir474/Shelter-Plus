@@ -201,11 +201,11 @@ final class NetworkPlus {
                                 if (r != null && r.getBoolean("ok")) f.toast(f.getString(R.string.netplus_schedule_saved));
                             }, Math.max(0, to) / 60, Math.max(0, to) % 60, clock24) {
                                 {
-                                    setTitle(R.string.netplus_schedule_to);
+                                    PlusPage.sayAbove(this, f.getString(R.string.netplus_schedule_to));
                                 }
                             }.show(), Math.max(0, from) / 60, Math.max(0, from) % 60, clock24) {
                         {
-                            setTitle(R.string.netplus_schedule_from);
+                            PlusPage.sayAbove(this, f.getString(R.string.netplus_schedule_from));
                         }
                     }.show();
                 })

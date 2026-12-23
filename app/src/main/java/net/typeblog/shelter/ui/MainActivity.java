@@ -621,6 +621,7 @@ public class MainActivity extends AppCompatActivity {
                     DebugLog.e("Could not set up the screenshot link", e);
                 }
             }
+            net.typeblog.shelter.util.ShellDoor.closeIfOwed(mServiceWork);
             registerStartActivityProxies();
             startKiller();
             buildView();

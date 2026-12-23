@@ -17,6 +17,7 @@ import net.typeblog.shelter.plus.FeatAppCare;
 import net.typeblog.shelter.plus.Features;
 import net.typeblog.shelter.util.AppGroups;
 import net.typeblog.shelter.util.DebugLog;
+import net.typeblog.shelter.util.ShellDoor;
 import net.typeblog.shelter.util.ShizukuHelper;
 
 import java.util.ArrayList;
@@ -519,6 +520,8 @@ public class AppCarePage extends PlusPage {
                         };
                         if (add.isEmpty()) back.run();
                         else AppCareShell.setBackground(requireContext(), add, "restricted", (ok, msg) -> {
+                            // (Otherwise it ends with the second half, in result())
+                            if (!isAdded() || !ok || remove.isEmpty()) ShellDoor.end(mWork);
                             if (!isAdded()) return;
                             if (!ok) {
                                 message(getString(R.string.appcare_failed), msg);
@@ -804,21 +807,22 @@ public class AppCarePage extends PlusPage {
                 message(getString(R.string.appcare_shizuku), getString(R.string.appcare_shizuku_no_permission));
                 return;
             }
-            if (workProfile) {
-                try {
-                    // A work profile locks the shell out until its owner lets it in
-                    mWork.setShellAccessAllowed(true);
-                } catch (Exception e) {
-                    DebugLog.e("AppCare: could not let the shell into the work profile", e);
-                }
+            try {
+                // A work profile locks the shell out until its owner lets it in (closed again in
+                // result())
+                ShellDoor.begin(mWork, workProfile);
+            } catch (Exception e) {
+                DebugLog.e("AppCare: could not let the shell into the work profile", e);
             }
             toast(getString(R.string.appcare_working));
             then.run();
         });
     }
 
+    // The end of every action started with withShizuku()
     private AppCareShell.Done result(String doneText) {
         return (ok, msg) -> {
+            ShellDoor.end(mWork);
             if (!isAdded()) return;
             if (ok) toast(doneText);
             else message(getString(R.string.appcare_failed), msg == null || msg.isEmpty() ? "?" : msg);

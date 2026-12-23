@@ -53,17 +53,18 @@ public final class Link {
 
     // Main profile: a mode switched by a tile, link, schedule or rule: its personal apps,
     // through Shizuku if it is running and already allowed (no dialogs from the background)
-    private static void personalApps(String[] on, String[] off) {
+    private static void personalApps(Context context, String[] on, String[] off) {
         if (!net.typeblog.shelter.util.ShizukuHelper.isAvailable()
                 || !net.typeblog.shelter.util.ShizukuHelper.hasPermission()) {
             DebugLog.d("Modes: personal apps need Shizuku, which is not ready");
             return;
         }
         final int user = android.os.Process.myUid() / 100000;
+        final java.util.Set<String> never = LifePersonal.neverOff(context);
         net.typeblog.shelter.util.ShizukuHelper.runInShell("mode personal apps", shell -> {
             StringBuilder out = new StringBuilder();
             if (on != null) for (String p : on) out.append(shell.setAppEnabled(p, user, true));
-            if (off != null) for (String p : off) out.append(shell.setAppEnabled(p, user, false));
+            if (off != null) for (String p : off) if (!never.contains(p)) out.append(shell.setAppEnabled(p, user, false));
             return out.toString();
         }, (success, output) -> DebugLog.d("Modes: personal apps -> " + success + " " + output));
     }
@@ -86,7 +87,7 @@ public final class Link {
                     Api.emit(context, data.getString("event", "unknown"), data);
                     break;
                 case "personal_apps":
-                    personalApps(data.getStringArray("on"), data.getStringArray("off"));
+                    personalApps(context, data.getStringArray("on"), data.getStringArray("off"));
                     break;
                 default:
                     // The feature groups (FeatureGroup.handleLinkEvent): the first that knows it

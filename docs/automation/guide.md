@@ -234,7 +234,7 @@ The goal and what its steps depend on.
 
 No arguments.
 
-**Returns:** `goal` (text, empty if none was chosen), `ticked` (text list: steps marked as done by hand; from 2.1.2), `apps` (work apps), `keyboard` (package of the work profile's keyboard, or empty), `keyboardLabel`, `passwords` (package of the work profile's password manager, or empty), `strictStart`, `quarantined`, `deniedGroups`, `usageAccess`, `relay`, `muted`, `listener`, `filter`, `modes`, `kidsMode`, `limits`, `autoFreeze`, `separateLock` (1 a work lock of its own, 0 the screen lock, -1 unknown).
+**Returns:** `goal` (text, empty if none was chosen), `ticked` (text list: steps marked as done by hand; from 2.1.2), `apps` (work apps), `frozen` (how many of them are frozen), `keyboard` (package of the work profile's keyboard, or empty), `keyboardLabel`, `passwords` (package of the work profile's password manager, or empty), `strictStart`, `quarantined`, `deniedGroups`, `usageAccess`, `relay`, `muted`, `listener`, `link` (the link to the personal side is up right now; from 2.1.1), `filter`, `modes`, `kidsMode`, `limits`, `autoFreeze`, `separateLock` (1 a work lock of its own, 0 the screen lock, -1 unknown).
 **Access:** normal.
 
 ```sh

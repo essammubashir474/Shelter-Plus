@@ -95,6 +95,24 @@ public class DualPage extends PlusPage {
                     "com.miHoYo.GenshinImpact", "com.king.candycrushsaga"}},
     };
 
+    // Notification access given (or not) meanwhile: the page shows it when it comes back
+    private boolean mAway;
+
+    @Override
+    public void onPause() {
+        super.onPause();
+        mAway = true;
+    }
+
+    @Override
+    public void onResume() {
+        super.onResume();
+        if (mAway) {
+            mAway = false;
+            refresh();
+        }
+    }
+
     @Override
     protected void build(PreferenceScreen screen) {
         mWhatsApp = true;
@@ -169,11 +187,15 @@ public class DualPage extends PlusPage {
         boolean on = CodeRelay.enabled();
         toggle(code, R.string.dual_code_relay, R.string.dual_code_relay_desc, R.string.dual_code_relay_desc_short,
                 R.drawable.ic_p_sms, on && access, value -> {
-                    LocalStorageManager.getInstance().setBoolean(CodeRelay.PREF, value);
+                    // Without the access it counts only once the user goes on to give it: a switch
+                    // that shows off (it does, without the access) could not be switched off again
+                    boolean ask = value && !CodeRelay.hasAccess(requireContext());
+                    LocalStorageManager.getInstance().setBoolean(CodeRelay.PREF, value && !ask);
                     if (value) ensureNotifications(null);
-                    if (value && !CodeRelay.hasAccess(requireContext())) {
+                    if (ask) {
                         confirm(getString(R.string.dual_code_relay), getString(R.string.dual_code_access),
                                 getString(R.string.dual_code_open_settings), () -> {
+                                    LocalStorageManager.getInstance().setBoolean(CodeRelay.PREF, true);
                                     expectReturn();
                                     try {
                                         startActivity(CodeRelay.accessSettings(requireContext()));
@@ -181,6 +203,8 @@ public class DualPage extends PlusPage {
                                         startActivity(new Intent(android.provider.Settings.ACTION_NOTIFICATION_LISTENER_SETTINGS));
                                     }
                                 });
+                        // Not on yet, and the switch says so
+                        if (getView() != null) getView().post(this::refresh);
                     }
                     return true;
                 });

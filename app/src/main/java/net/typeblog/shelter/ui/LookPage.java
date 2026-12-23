@@ -132,7 +132,8 @@ public class LookPage extends PlusPage {
                 R.string.look_calculator_desc_short, R.drawable.ic_p_calculator,
                 store().getBoolean(Utility.PREF_WORKING_CALCULATOR, false), value -> {
                     if (value && store().getString(CalculatorActivity.PREF_CODE, "").isEmpty()) {
-                        input(getString(R.string.look_calc_code), getString(R.string.look_calc_code_hint), "", true, code -> {
+                        input(getString(R.string.look_calc_code), getString(R.string.look_calc_code_hint), "", true,
+                                CalculatorActivity.MAX_DIGITS, code -> {
                             if (code.length() < 3) {
                                 message(getString(R.string.look_calc_code), getString(R.string.look_calc_code_short));
                                 return;
@@ -152,7 +153,8 @@ public class LookPage extends PlusPage {
         if (!store().getString(CalculatorActivity.PREF_CODE, "").isEmpty()) {
             item(disguise, R.string.look_calc_code, R.string.look_calc_code_change, R.string.look_calc_code_change_short,
                     R.drawable.ic_p_lock, () ->
-                    input(getString(R.string.look_calc_code), getString(R.string.look_calc_code_hint), "", true, code -> {
+                    input(getString(R.string.look_calc_code), getString(R.string.look_calc_code_hint), "", true,
+                            CalculatorActivity.MAX_DIGITS, code -> {
                         if (code.length() >= 3) store().setString(CalculatorActivity.PREF_CODE, code);
                     }));
         }

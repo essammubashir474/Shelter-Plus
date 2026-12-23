@@ -364,7 +364,14 @@ public class ModesPage extends PlusPage {
         // Apps of the personal profile; freezing them needs Shizuku (they are disabled for a while)
         android.content.pm.PackageManager pm = requireContext().getPackageManager();
         List<android.content.pm.ApplicationInfo> infos = new ArrayList<>();
+        Set<String> current = new HashSet<>();
+        String[] p = mode.getStringArray("personal");
+        if (p != null) for (String s : p) current.add(s);
+        // Not offered, as they are never switched off. One chosen in an older version can be unticked.
+        Set<String> never = net.typeblog.shelter.plus.LifePersonal.neverOff(requireContext());
+        never.removeAll(current);
         for (android.content.pm.ApplicationInfo info : pm.getInstalledApplications(0)) {
+            if (never.contains(info.packageName)) continue;
             if ((info.flags & android.content.pm.ApplicationInfo.FLAG_SYSTEM) != 0
                     && (info.flags & android.content.pm.ApplicationInfo.FLAG_UPDATED_SYSTEM_APP) == 0) continue;
             if (info.packageName.equals(requireContext().getPackageName())) continue;
@@ -373,9 +380,6 @@ public class ModesPage extends PlusPage {
         infos.sort((x, y) -> pm.getApplicationLabel(x).toString().compareToIgnoreCase(pm.getApplicationLabel(y).toString()));
         String[] names = new String[infos.size()];
         boolean[] checked = new boolean[infos.size()];
-        Set<String> current = new HashSet<>();
-        String[] p = mode.getStringArray("personal");
-        if (p != null) for (String s : p) current.add(s);
         for (int i = 0; i < infos.size(); i++) {
             names[i] = pm.getApplicationLabel(infos.get(i)).toString();
             checked[i] = current.contains(infos.get(i).packageName);
@@ -507,13 +511,15 @@ public class ModesPage extends PlusPage {
             }
             return;
         }
+        final Set<String> never = f.getContext() == null ? new HashSet<>()
+                : net.typeblog.shelter.plus.LifePersonal.neverOff(f.getContext());
         ShizukuHelper.requestPermission(granted -> {
             if (!granted) return;
             final int user = android.os.Process.myUid() / 100000;
             ShizukuHelper.runInShell("mode personal apps", shell -> {
                 StringBuilder out = new StringBuilder();
                 if (on != null) for (String p : on) out.append(shell.setAppEnabled(p, user, true));
-                if (off != null) for (String p : off) out.append(shell.setAppEnabled(p, user, false));
+                if (off != null) for (String p : off) if (!never.contains(p)) out.append(shell.setAppEnabled(p, user, false));
                 return out.toString();
             }, (success, output) -> DebugLog.d("Modes: personal apps -> " + success + " " + output));
         });

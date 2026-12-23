@@ -152,7 +152,8 @@ public class ShizukuShellService extends IShizukuShell.Stub {
 
     @Override
     public String setAppEnabled(String packageName, int userId, boolean enabled) {
-        if (packageName == null || !PACKAGE_NAME.matcher(packageName).matches() || userId < 0) {
+        if (packageName == null || !PACKAGE_NAME.matcher(packageName).matches() || userId < 0
+                || (!enabled && NEVER_STOP.contains(packageName))) {
             return "-1\nInvalid arguments";
         }
         return run(java.util.Arrays.asList("pm", enabled ? "enable" : "disable-user",
@@ -246,7 +247,7 @@ public class ShizukuShellService extends IShizukuShell.Stub {
 
     private static final String OWN_PACKAGE = net.typeblog.shelter.BuildConfig.APPLICATION_ID;
 
-    // Apps that are never stopped: Shelter itself (its filter, alarms and safety features would
+    // Apps that are never stopped or switched off: Shelter itself (its filter, alarms and safety features would
     // stop with it), Shizuku (this very process), and the core of the system
     private static final java.util.Set<String> NEVER_STOP = new java.util.HashSet<>(java.util.Arrays.asList(
             OWN_PACKAGE, "moe.shizuku.privileged.api", "com.android.systemui", "com.android.phone",

@@ -477,11 +477,17 @@ public abstract class PlusPage extends WorkSettingsFragments.Base {
     }
 
     protected void input(CharSequence title, CharSequence hint, String initial, boolean number, StringAction done) {
+        input(title, hint, initial, number, 0, done);
+    }
+
+    // maxLength: 0 for any length
+    protected void input(CharSequence title, CharSequence hint, String initial, boolean number, int maxLength, StringAction done) {
         Context context = requireContext();
         EditText edit = new EditText(context);
         edit.setHint(hint);
         if (initial != null) edit.setText(initial);
         edit.setInputType(number ? InputType.TYPE_CLASS_NUMBER : InputType.TYPE_CLASS_TEXT);
+        if (maxLength > 0) edit.setFilters(new android.text.InputFilter[]{new android.text.InputFilter.LengthFilter(maxLength)});
         int pad = (int) (20 * getResources().getDisplayMetrics().density);
         android.widget.FrameLayout frame = new android.widget.FrameLayout(context);
         frame.setPadding(pad, pad / 2, pad, 0);
@@ -542,7 +548,16 @@ public abstract class PlusPage extends WorkSettingsFragments.Base {
 
     protected void pickTime(CharSequence title, int initialMinuteOfDay, IntAction done) {
         int initial = initialMinuteOfDay < 0 ? 22 * 60 : initialMinuteOfDay;
-        new android.app.TimePickerDialog(requireContext(), (view, h, m) -> done.pick(h * 60 + m),
-                initial / 60, initial % 60, android.text.format.DateFormat.is24HourFormat(requireContext())).show();
+        android.app.TimePickerDialog dialog = new android.app.TimePickerDialog(requireContext(),
+                (view, h, m) -> done.pick(h * 60 + m), initial / 60, initial % 60,
+                android.text.format.DateFormat.is24HourFormat(requireContext()));
+        sayAbove(dialog, title);
+        dialog.show();
+    }
+
+    // Often two clocks follow each other ("Freeze at", "Unfreeze at"), so each says what it sets.
+    // As a message: Android's style for this dialog never shows a title.
+    static void sayAbove(android.app.TimePickerDialog clock, CharSequence what) {
+        clock.setMessage(what);
     }
 }

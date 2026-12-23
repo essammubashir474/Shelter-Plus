@@ -397,6 +397,10 @@ public class HealthPage extends PlusPage {
         for (String l : tail) {
             if (!(l.contains("failed") || l.contains("Exception"))) continue;
             if (l.length() < 18 || !Character.isDigit(l.charAt(0))) continue;
+            // Offline, or GitHub did not answer: the check for a new version comes again by itself
+            if (l.contains("] Update") && l.contains("check failed")) continue;
+            // Android had closed the other half of Shelter: a new line comes by itself
+            if (l.contains("DeadObjectException") || l.contains("the personal side has closed")) continue;
             try {
                 java.util.Calendar c = java.util.Calendar.getInstance();
                 c.setTime(fmt.parse(l.substring(0, 18)));
